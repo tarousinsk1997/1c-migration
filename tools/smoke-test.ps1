@@ -67,21 +67,36 @@ $processor = Invoke-COMMethod $externalProcessors 'Create' @($ExternalProcessor,
 $mapping = Invoke-COMMethod $processor 'СоздатьТаблицуСоответствий'
 $analysis = Invoke-COMMethod $processor 'СоздатьТаблицуРезультатаАнализа'
 $journal = Invoke-COMMethod $processor 'СоздатьТаблицуЖурнала'
+$phasePlan = Invoke-COMMethod $processor 'СформироватьПланМиграции'
+$referenceMap = Invoke-COMMethod $processor 'СоздатьТаблицуКартыСсылок'
+$checkpoints = Invoke-COMMethod $processor 'СоздатьТаблицуКонтрольныхТочек'
+$migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
 $policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
 $connectors = Invoke-COMMethod $processor 'ПолучитьПорядокCOMСоединителей' @('Unknown.COMConnector')
 
 $mappingColumns = Get-COMProperty $mapping 'Columns'
 $analysisColumns = Get-COMProperty $analysis 'Columns'
 $journalColumns = Get-COMProperty $journal 'Columns'
+$referenceMapColumns = Get-COMProperty $referenceMap 'Columns'
+$checkpointColumns = Get-COMProperty $checkpoints 'Columns'
 
 $result = [pscustomobject]@{
     MappingColumns = Invoke-COMMethod $mappingColumns 'Count'
     AnalysisColumns = Invoke-COMMethod $analysisColumns 'Count'
     JournalColumns = Invoke-COMMethod $journalColumns 'Count'
+    MigrationPhases = Invoke-COMMethod $phasePlan 'Count'
+    ReferenceMapColumns = Invoke-COMMethod $referenceMapColumns 'Count'
+    CheckpointColumns = Invoke-COMMethod $checkpointColumns 'Count'
 }
 
-if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7) {
+if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
+    $result.MigrationPhases -ne 7 -or $result.ReferenceMapColumns -ne 7 -or $result.CheckpointColumns -ne 7) {
     throw "Runtime-smoke test вернул неожиданную структуру: $($result | ConvertTo-Json -Compress)"
+}
+
+if ((Get-COMProperty $migrationParameters 'РазмерПорции') -le 0 -or
+    -not (Get-COMProperty $migrationParameters 'ОстанавливатьПослеОшибкиФазы')) {
+    throw 'Нарушены безопасные параметры многофазной миграции.'
 }
 
 $loadMode = Get-COMProperty $policy 'ОбменДаннымиЗагрузка'
@@ -120,6 +135,15 @@ if ($FullPreflight) {
         throw "Read-only сверка количества не пройдена для $probeSourceName"
     }
 
+    $predefinedMapResult = Invoke-COMMethod $processor 'ПостроитьКартуПредопределенныхСсылок' @(
+        $connectionString, '', '', $COMConnector, $mapping, $preflight, 50)
+    $predefinedLinks = Get-COMProperty $predefinedMapResult 'Ссылки'
+    $predefinedHasErrors = Get-COMProperty $predefinedMapResult 'ЕстьОшибки'
+    $predefinedCount = Invoke-COMMethod $predefinedLinks 'Count'
+    if ($predefinedHasErrors -or $predefinedCount -eq 0) {
+        throw "Карта предопределенных ссылок на идентичной конфигурации не построена: ссылок=$predefinedCount, ошибки=$predefinedHasErrors"
+    }
+
     Invoke-COMMethod $processor 'ЗавершитьОперативныйЖурнал' @($true) | Out-Null
     $logLines = Get-Content -LiteralPath $logProbe -Encoding UTF8
     if ($logLines.Count -lt 4 -or ($logLines -join "`n") -match 'must-not-leak' -or
@@ -131,7 +155,7 @@ if ($FullPreflight) {
     }
     Remove-Item -LiteralPath $logProbe -Force
 
-    Write-Output "Полный preflight пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; счетчик $probeSourceName совпал"
+    Write-Output "Полный preflight пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; предопределенных ссылок=$predefinedCount; счетчик $probeSourceName совпал"
 }
 
 Write-Output "Runtime-smoke test пройден: $($result | ConvertTo-Json -Compress)"
