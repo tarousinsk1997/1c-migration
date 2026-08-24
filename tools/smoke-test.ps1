@@ -159,7 +159,7 @@ if ($FullPreflight) {
 
     $diagnosticJournal = Get-COMProperty $diagnostic 'Журнал'
     $clientLogPackage = Invoke-COMMethod $processor 'СформироватьПакетКлиентскихЖурналов' @(
-        $diagnosticJournal, 'client log smoke; Pwd=must-not-leak;', $true)
+        $diagnosticJournal, 'client log smoke; Pwd="alpha;secret-tail";Password="beta""quote;second-tail";', $true)
     $clientLogFiles = Get-COMProperty $clientLogPackage 'Файлы'
     $clientLogFileCount = Invoke-COMMethod $clientLogFiles 'Count'
     if ($clientLogFileCount -lt 2 -or (Get-COMProperty $clientLogPackage 'КоличествоОшибок') -ne 0) {
@@ -179,7 +179,7 @@ if ($FullPreflight) {
         for ($lineIndex = 0; $lineIndex -lt $clientLogLineCount; $lineIndex++) {
             $clientLogLine = Invoke-COMMethod $clientLogLines 'Get' @($lineIndex)
             $parsedClientLogLine = $clientLogLine | ConvertFrom-Json
-            if ($clientLogLine -match 'must-not-leak') {
+            if ($clientLogLine -match 'alpha|secret-tail|beta|second-tail') {
                 throw "Клиентский пакет не удалил тестовый секрет: $clientLogFileName"
             }
             if ($lineIndex -eq 0 -and $parsedClientLogLine.writer -ne 'client') {
@@ -234,10 +234,10 @@ if ($FullPreflight) {
     $redactionProbe = [System.IO.Path]::ChangeExtension(
         [System.IO.Path]::GetFullPath($ExternalProcessor), '.redaction-smoke.jsonl')
     Invoke-COMMethod $processor 'НачатьОперативныйЖурнал' @(
-        $redactionProbe, 'File="probe";Pwd=must-not-leak;') | Out-Null
+        $redactionProbe, 'File="probe";Pwd="must-not;leak";Password="second""secret;tail";') | Out-Null
     Invoke-COMMethod $processor 'ЗавершитьОперативныйЖурнал' @($true) | Out-Null
     $redactionText = Get-Content -LiteralPath $redactionProbe -Raw -Encoding UTF8
-    if ($redactionText -match 'must-not-leak' -or $redactionText -notmatch '<redacted>') {
+    if ($redactionText -match 'must-not|leak|second|secret|tail' -or $redactionText -notmatch '<redacted>') {
         throw "JSONL-журнал не прошел проверку удаления секретов: $redactionProbe"
     }
     Remove-Item -LiteralPath $redactionProbe -Force
