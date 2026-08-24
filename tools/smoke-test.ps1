@@ -96,6 +96,9 @@ if (-not $loadMode -or $repostDocuments -or $recalculateMovements -or
 }
 
 if ($FullPreflight) {
+    $logProbe = [System.IO.Path]::ChangeExtension(
+        [System.IO.Path]::GetFullPath($ExternalProcessor), '.smoke.jsonl')
+    Invoke-COMMethod $processor 'НачатьОперативныйЖурнал' @($logProbe, 'File="probe";Pwd=must-not-leak;') | Out-Null
     $preflight = Invoke-COMMethod $processor 'ВыполнитьПредварительныйАнализ' @(
         $connectionString, '', '', $COMConnector, $mapping)
     $preflightObjects = Get-COMProperty $preflight 'Объекты'
@@ -108,7 +111,27 @@ if ($FullPreflight) {
         throw "Полный preflight на идентичной конфигурации не пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибки=$preflightHasErrors"
     }
 
-    Write-Output "Полный preflight пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0"
+    $probeMetadata = Invoke-COMMethod $preflightObjects 'Get' @(0)
+    $probeSourceName = Get-COMProperty $probeMetadata 'ПолноеИмяИсточника'
+    $probeTargetName = Get-COMProperty $probeMetadata 'ПолноеИмяПриемника'
+    $probeCount = Invoke-COMMethod $processor 'ПолучитьКоличествоЗаписей' @(
+        $connectionString, $probeSourceName, $probeTargetName, '', '', $COMConnector)
+    if (-not (Get-COMProperty $probeCount 'Совпадает')) {
+        throw "Read-only сверка количества не пройдена для $probeSourceName"
+    }
+
+    Invoke-COMMethod $processor 'ЗавершитьОперативныйЖурнал' @($true) | Out-Null
+    $logLines = Get-Content -LiteralPath $logProbe -Encoding UTF8
+    if ($logLines.Count -lt 4 -or ($logLines -join "`n") -match 'must-not-leak' -or
+        ($logLines -join "`n") -notmatch '<redacted>') {
+        throw "Компактный JSONL-журнал не прошел проверку полноты или удаления секретов: $logProbe"
+    }
+    foreach ($logLine in $logLines) {
+        $null = $logLine | ConvertFrom-Json
+    }
+    Remove-Item -LiteralPath $logProbe -Force
+
+    Write-Output "Полный preflight пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; счетчик $probeSourceName совпал"
 }
 
 Write-Output "Runtime-smoke test пройден: $($result | ConvertTo-Json -Compress)"
