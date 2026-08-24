@@ -75,6 +75,10 @@ $checkpoints = Invoke-COMMethod $processor 'СоздатьТаблицуКонт
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
 $policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
 $connectors = Invoke-COMMethod $processor 'ПолучитьПорядокCOMСоединителей' @('Unknown.COMConnector')
+$fileConnectionProbe = Invoke-COMMethod $processor 'СформироватьСтрокуСоединенияИсточника' @(
+    '', '"C:\Bases\Quoted Path"')
+$serverConnectionProbe = Invoke-COMMethod $processor 'СформироватьСтрокуСоединенияИсточника' @(
+    '"server01"', '"accounting"')
 
 $mappingColumns = Get-COMProperty $mapping 'Columns'
 $analysisColumns = Get-COMProperty $analysis 'Columns'
@@ -105,6 +109,11 @@ if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.J
 if ((Get-COMProperty $migrationParameters 'РазмерПорции') -le 0 -or
     -not (Get-COMProperty $migrationParameters 'ОстанавливатьПослеОшибкиФазы')) {
     throw 'Нарушены безопасные параметры многофазной миграции.'
+}
+
+if ($fileConnectionProbe -ne 'File="C:\Bases\Quoted Path";' -or
+    $serverConnectionProbe -ne 'Srvr="server01";Ref="accounting";') {
+    throw "Неверно сформированы строки соединения: file=$fileConnectionProbe; server=$serverConnectionProbe"
 }
 
 $loadMode = Get-COMProperty $policy 'ОбменДаннымиЗагрузка'
@@ -146,6 +155,37 @@ if ($FullPreflight) {
 
     if ($preflightHasErrors -or $preflightObjectCount -eq 0) {
         throw "Полный preflight на идентичной конфигурации не пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибки=$preflightHasErrors"
+    }
+
+    $diagnosticJournal = Get-COMProperty $diagnostic 'Журнал'
+    $clientLogPackage = Invoke-COMMethod $processor 'СформироватьПакетКлиентскихЖурналов' @(
+        $diagnosticJournal, 'client log smoke; Pwd=must-not-leak;', $true)
+    $clientLogFiles = Get-COMProperty $clientLogPackage 'Файлы'
+    $clientLogFileCount = Invoke-COMMethod $clientLogFiles 'Count'
+    if ($clientLogFileCount -lt 2 -or (Get-COMProperty $clientLogPackage 'КоличествоОшибок') -ne 0) {
+        throw "Клиентский пакет JSONL неполон: файлов=$clientLogFileCount"
+    }
+    for ($fileIndex = 0; $fileIndex -lt $clientLogFileCount; $fileIndex++) {
+        $clientLogFile = Invoke-COMMethod $clientLogFiles 'Get' @($fileIndex)
+        $clientLogFileName = Get-COMProperty $clientLogFile 'ИмяФайла'
+        if ($clientLogFileName -match '[\\/]' -or $clientLogFileName -match '\.\.') {
+            throw "Клиентский пакет содержит небезопасное имя файла: $clientLogFileName"
+        }
+        $clientLogLines = Get-COMProperty $clientLogFile 'Строки'
+        $clientLogLineCount = Invoke-COMMethod $clientLogLines 'Count'
+        if ($clientLogLineCount -lt 3) {
+            throw "Клиентский JSONL-файл неполон: $clientLogFileName"
+        }
+        for ($lineIndex = 0; $lineIndex -lt $clientLogLineCount; $lineIndex++) {
+            $clientLogLine = Invoke-COMMethod $clientLogLines 'Get' @($lineIndex)
+            $parsedClientLogLine = $clientLogLine | ConvertFrom-Json
+            if ($clientLogLine -match 'must-not-leak') {
+                throw "Клиентский пакет не удалил тестовый секрет: $clientLogFileName"
+            }
+            if ($lineIndex -eq 0 -and $parsedClientLogLine.writer -ne 'client') {
+                throw "В заголовке клиентского журнала отсутствует writer=client: $clientLogFileName"
+            }
+        }
     }
 
     $probeMetadata = Invoke-COMMethod $preflightObjects 'Get' @(0)
