@@ -113,9 +113,15 @@ if (-not $loadMode -or $repostDocuments -or $recalculateMovements -or
 if ($FullPreflight) {
     $logProbe = [System.IO.Path]::ChangeExtension(
         [System.IO.Path]::GetFullPath($ExternalProcessor), '.smoke.jsonl')
-    Invoke-COMMethod $processor 'НачатьОперативныйЖурнал' @($logProbe, 'File="probe";Pwd=must-not-leak;') | Out-Null
-    $preflight = Invoke-COMMethod $processor 'ВыполнитьПредварительныйАнализ' @(
-        $connectionString, '', '', $COMConnector, $mapping)
+    $diagnostic = Invoke-COMMethod $processor 'ВыполнитьДиагностическийПрогон' @(
+        $connectionString, $logProbe, '', '', $COMConnector, $mapping, 50)
+    if (-not (Get-COMProperty $diagnostic 'РежимТолькоЧтение') -or
+        -not (Get-COMProperty $diagnostic 'ГотовностьКЗаписывающимФазам') -or
+        (Get-COMProperty $diagnostic 'ЕстьОшибки')) {
+        throw 'Read-only диагностический прогон на идентичной конфигурации завершился ошибкой.'
+    }
+
+    $preflight = Get-COMProperty $diagnostic 'ПредварительныйАнализ'
     $preflightObjects = Get-COMProperty $preflight 'Объекты'
     $preflightJournal = Get-COMProperty $preflight 'Журнал'
     $preflightHasErrors = Get-COMProperty $preflight 'ЕстьОшибки'
@@ -135,27 +141,35 @@ if ($FullPreflight) {
         throw "Read-only сверка количества не пройдена для $probeSourceName"
     }
 
-    $predefinedMapResult = Invoke-COMMethod $processor 'ПостроитьКартуПредопределенныхСсылок' @(
-        $connectionString, '', '', $COMConnector, $mapping, $preflight, 50)
-    $predefinedLinks = Get-COMProperty $predefinedMapResult 'Ссылки'
-    $predefinedHasErrors = Get-COMProperty $predefinedMapResult 'ЕстьОшибки'
+    $predefinedLinks = Get-COMProperty $diagnostic 'КартаПредопределенныхСсылок'
     $predefinedCount = Invoke-COMMethod $predefinedLinks 'Count'
-    if ($predefinedHasErrors -or $predefinedCount -eq 0) {
-        throw "Карта предопределенных ссылок на идентичной конфигурации не построена: ссылок=$predefinedCount, ошибки=$predefinedHasErrors"
+    $inventory = Get-COMProperty $diagnostic 'Инвентаризация'
+    $inventoryCount = Invoke-COMMethod $inventory 'Count'
+    if ($predefinedCount -eq 0 -or $inventoryCount -eq 0) {
+        throw "Диагностика на идентичной конфигурации неполна: ссылок=$predefinedCount, инвентаризация=$inventoryCount"
     }
 
-    Invoke-COMMethod $processor 'ЗавершитьОперативныйЖурнал' @($true) | Out-Null
     $logLines = Get-Content -LiteralPath $logProbe -Encoding UTF8
-    if ($logLines.Count -lt 4 -or ($logLines -join "`n") -match 'must-not-leak' -or
-        ($logLines -join "`n") -notmatch '<redacted>') {
-        throw "Компактный JSONL-журнал не прошел проверку полноты или удаления секретов: $logProbe"
+    if ($logLines.Count -lt 6) {
+        throw "Компактный JSONL-журнал диагностического прогона неполон: $logProbe"
     }
     foreach ($logLine in $logLines) {
         $null = $logLine | ConvertFrom-Json
     }
     Remove-Item -LiteralPath $logProbe -Force
 
-    Write-Output "Полный preflight пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; предопределенных ссылок=$predefinedCount; счетчик $probeSourceName совпал"
+    $redactionProbe = [System.IO.Path]::ChangeExtension(
+        [System.IO.Path]::GetFullPath($ExternalProcessor), '.redaction-smoke.jsonl')
+    Invoke-COMMethod $processor 'НачатьОперативныйЖурнал' @(
+        $redactionProbe, 'File="probe";Pwd=must-not-leak;') | Out-Null
+    Invoke-COMMethod $processor 'ЗавершитьОперативныйЖурнал' @($true) | Out-Null
+    $redactionText = Get-Content -LiteralPath $redactionProbe -Raw -Encoding UTF8
+    if ($redactionText -match 'must-not-leak' -or $redactionText -notmatch '<redacted>') {
+        throw "JSONL-журнал не прошел проверку удаления секретов: $redactionProbe"
+    }
+    Remove-Item -LiteralPath $redactionProbe -Force
+
+    Write-Output "Read-only диагностика пройдена: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; предопределенных ссылок=$predefinedCount; инвентаризация=$inventoryCount; счетчик $probeSourceName совпал"
 }
 
 Write-Output "Runtime-smoke test пройден: $($result | ConvertTo-Json -Compress)"

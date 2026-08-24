@@ -30,6 +30,7 @@
 			<ChildItems>
 				<Button name="ПроверитьПодключение" id="17"><Type>UsualButton</Type><CommandName>Form.Command.ПроверитьПодключение</CommandName><ExtendedTooltip name="ПроверитьПодключениеРасширеннаяПодсказка" id="18"/></Button>
 				<Button name="АнализМетаданных" id="19"><Type>UsualButton</Type><CommandName>Form.Command.АнализМетаданных</CommandName><ExtendedTooltip name="АнализМетаданныхРасширеннаяПодсказка" id="20"/></Button>
+				<Button name="ДиагностическийПрогон" id="27"><Type>UsualButton</Type><CommandName>Form.Command.ДиагностическийПрогон</CommandName><ExtendedTooltip name="ДиагностическийПрогонРасширеннаяПодсказка" id="28"/></Button>
 			</ChildItems>
 		</UsualGroup>
 		<InputField name="Протокол" id="21"><DataPath>Протокол</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Протокол</v8:content></v8:item></Title><MultiLine>true</MultiLine><Height>24</Height><ReadOnly>true</ReadOnly><ContextMenu name="ПротоколКонтекстноеМеню" id="22"/><ExtendedTooltip name="ПротоколРасширеннаяПодсказка" id="23"/></InputField>
@@ -45,5 +46,6 @@
 	<Commands>
 		<Command name="ПроверитьПодключение" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить подключение</v8:content></v8:item></Title><Action>ПроверитьПодключение</Action></Command>
 		<Command name="АнализМетаданных" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Анализ метаданных</v8:content></v8:item></Title><Action>АнализМетаданных</Action></Command>
+		<Command name="ДиагностическийПрогон" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностический прогон (без записи)</v8:content></v8:item></Title><Action>ДиагностическийПрогон</Action></Command>
 	</Commands>
 </Form>
