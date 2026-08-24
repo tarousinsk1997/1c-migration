@@ -23,6 +23,8 @@ if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
 }
 
 New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
+Remove-Item -LiteralPath $output -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue
 
 $arguments = @(
     'DESIGNER'
@@ -36,8 +38,9 @@ $arguments = @(
 )
 
 $process = Start-Process -FilePath $Platform -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden
-if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $output -PathType Leaf)) {
-    $details = if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Raw } else { '' }
+$details = if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Raw } else { '' }
+$logHasErrors = $details -match '(?im)Ошибка загрузки|Неверное свойство|Неизвестная версия|Ожидается символ'
+if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $output -PathType Leaf) -or $logHasErrors) {
     throw "Designer не собрал обработку (код $($process.ExitCode)).`n$details"
 }
 
