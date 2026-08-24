@@ -6,7 +6,9 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ExternalProcessor,
 
-    [string]$COMConnector = 'V85.COMConnector'
+    [string]$COMConnector = 'V85.COMConnector',
+
+    [switch]$FullPreflight
 )
 
 $ErrorActionPreference = 'Stop'
@@ -65,6 +67,8 @@ $processor = Invoke-COMMethod $externalProcessors 'Create' @($ExternalProcessor,
 $mapping = Invoke-COMMethod $processor 'СоздатьТаблицуСоответствий'
 $analysis = Invoke-COMMethod $processor 'СоздатьТаблицуРезультатаАнализа'
 $journal = Invoke-COMMethod $processor 'СоздатьТаблицуЖурнала'
+$policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
+$connectors = Invoke-COMMethod $processor 'ПолучитьПорядокCOMСоединителей' @('Unknown.COMConnector')
 
 $mappingColumns = Get-COMProperty $mapping 'Columns'
 $analysisColumns = Get-COMProperty $analysis 'Columns'
@@ -78,6 +82,33 @@ $result = [pscustomobject]@{
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7) {
     throw "Runtime-smoke test вернул неожиданную структуру: $($result | ConvertTo-Json -Compress)"
+}
+
+$loadMode = Get-COMProperty $policy 'ОбменДаннымиЗагрузка'
+$repostDocuments = Get-COMProperty $policy 'ПерепроводитьДокументы'
+$recalculateMovements = Get-COMProperty $policy 'ПересчитыватьДвижения'
+$fallbackConnector = Get-COMProperty $policy 'РезервныйCOMСоединитель'
+$connectorCount = Invoke-COMMethod $connectors 'Count'
+$v83Fallback = Invoke-COMMethod $connectors 'Get' @(1)
+if (-not $loadMode -or $repostDocuments -or $recalculateMovements -or
+    $fallbackConnector -ne 'V83.COMConnector' -or $connectorCount -lt 2 -or $v83Fallback -ne 'V83.COMConnector') {
+    throw 'Нарушена обязательная политика миграции: только режим загрузки, без перепроведения и пересчета движений.'
+}
+
+if ($FullPreflight) {
+    $preflight = Invoke-COMMethod $processor 'ВыполнитьПредварительныйАнализ' @(
+        $connectionString, '', '', $COMConnector, $mapping)
+    $preflightObjects = Get-COMProperty $preflight 'Объекты'
+    $preflightJournal = Get-COMProperty $preflight 'Журнал'
+    $preflightHasErrors = Get-COMProperty $preflight 'ЕстьОшибки'
+    $preflightObjectCount = Invoke-COMMethod $preflightObjects 'Count'
+    $preflightEventCount = Invoke-COMMethod $preflightJournal 'Count'
+
+    if ($preflightHasErrors -or $preflightObjectCount -eq 0) {
+        throw "Полный preflight на идентичной конфигурации не пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибки=$preflightHasErrors"
+    }
+
+    Write-Output "Полный preflight пройден: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0"
 }
 
 Write-Output "Runtime-smoke test пройден: $($result | ConvertTo-Json -Compress)"

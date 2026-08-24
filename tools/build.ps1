@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$InfoBase,
 
-    [string]$Platform = 'C:\Program Files\1cv8\8.5.1.1343\bin\1cv8.exe'
+    [string]$Platform = 'C:\Program Files\1cv8\8.3.27.2170\bin\1cv8.exe'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -43,4 +43,4 @@ if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $output -PathType L
 
 Write-Output $output
 
-& (Join-Path $PSScriptRoot 'smoke-test.ps1') -InfoBase $InfoBase -ExternalProcessor $output
+& (Join-Path $PSScriptRoot 'smoke-test.ps1') -InfoBase $InfoBase -ExternalProcessor $output -FullPreflight
