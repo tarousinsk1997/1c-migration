@@ -69,6 +69,7 @@ $analysis = Invoke-COMMethod $processor 'СоздатьТаблицуРезул�
 $journal = Invoke-COMMethod $processor 'СоздатьТаблицуЖурнала'
 $phasePlan = Invoke-COMMethod $processor 'СформироватьПланМиграции'
 $referenceMap = Invoke-COMMethod $processor 'СоздатьТаблицуКартыСсылок'
+$staticValueMap = Invoke-COMMethod $processor 'СоздатьТаблицуКартыСтатическихЗначений'
 $checkpoints = Invoke-COMMethod $processor 'СоздатьТаблицуКонтрольныхТочек'
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
 $policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
@@ -78,6 +79,7 @@ $mappingColumns = Get-COMProperty $mapping 'Columns'
 $analysisColumns = Get-COMProperty $analysis 'Columns'
 $journalColumns = Get-COMProperty $journal 'Columns'
 $referenceMapColumns = Get-COMProperty $referenceMap 'Columns'
+$staticValueMapColumns = Get-COMProperty $staticValueMap 'Columns'
 $checkpointColumns = Get-COMProperty $checkpoints 'Columns'
 
 $result = [pscustomobject]@{
@@ -86,11 +88,13 @@ $result = [pscustomobject]@{
     JournalColumns = Invoke-COMMethod $journalColumns 'Count'
     MigrationPhases = Invoke-COMMethod $phasePlan 'Count'
     ReferenceMapColumns = Invoke-COMMethod $referenceMapColumns 'Count'
+    StaticValueMapColumns = Invoke-COMMethod $staticValueMapColumns 'Count'
     CheckpointColumns = Invoke-COMMethod $checkpointColumns 'Count'
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
-    $result.MigrationPhases -ne 7 -or $result.ReferenceMapColumns -ne 7 -or $result.CheckpointColumns -ne 7) {
+    $result.MigrationPhases -ne 8 -or $result.ReferenceMapColumns -ne 7 -or
+    $result.StaticValueMapColumns -ne 7 -or $result.CheckpointColumns -ne 7) {
     throw "Runtime-smoke test вернул неожиданную структуру: $($result | ConvertTo-Json -Compress)"
 }
 
@@ -143,10 +147,12 @@ if ($FullPreflight) {
 
     $predefinedLinks = Get-COMProperty $diagnostic 'КартаПредопределенныхСсылок'
     $predefinedCount = Invoke-COMMethod $predefinedLinks 'Count'
+    $staticValues = Get-COMProperty $diagnostic 'КартаСтатическихЗначений'
+    $staticValueCount = Invoke-COMMethod $staticValues 'Count'
     $inventory = Get-COMProperty $diagnostic 'Инвентаризация'
     $inventoryCount = Invoke-COMMethod $inventory 'Count'
-    if ($predefinedCount -eq 0 -or $inventoryCount -eq 0) {
-        throw "Диагностика на идентичной конфигурации неполна: ссылок=$predefinedCount, инвентаризация=$inventoryCount"
+    if ($staticValueCount -eq 0 -or $predefinedCount -eq 0 -or $inventoryCount -eq 0) {
+        throw "Диагностика на идентичной конфигурации неполна: статических значений=$staticValueCount, ссылок=$predefinedCount, инвентаризация=$inventoryCount"
     }
 
     $logLines = Get-Content -LiteralPath $logProbe -Encoding UTF8
@@ -169,7 +175,7 @@ if ($FullPreflight) {
     }
     Remove-Item -LiteralPath $redactionProbe -Force
 
-    Write-Output "Read-only диагностика пройдена: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; предопределенных ссылок=$predefinedCount; инвентаризация=$inventoryCount; счетчик $probeSourceName совпал"
+    Write-Output "Read-only диагностика пройдена: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; статических значений=$staticValueCount; предопределенных ссылок=$predefinedCount; инвентаризация=$inventoryCount; счетчик $probeSourceName совпал"
 }
 
 Write-Output "Runtime-smoke test пройден: $($result | ConvertTo-Json -Compress)"
