@@ -70,6 +70,7 @@ $journal = Invoke-COMMethod $processor 'СоздатьТаблицуЖурнал
 $phasePlan = Invoke-COMMethod $processor 'СформироватьПланМиграции'
 $referenceMap = Invoke-COMMethod $processor 'СоздатьТаблицуКартыСсылок'
 $staticValueMap = Invoke-COMMethod $processor 'СоздатьТаблицуКартыСтатическихЗначений'
+$valueCheck = Invoke-COMMethod $processor 'СоздатьТаблицуПроверкиЗначений'
 $checkpoints = Invoke-COMMethod $processor 'СоздатьТаблицуКонтрольныхТочек'
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
 $policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
@@ -80,6 +81,7 @@ $analysisColumns = Get-COMProperty $analysis 'Columns'
 $journalColumns = Get-COMProperty $journal 'Columns'
 $referenceMapColumns = Get-COMProperty $referenceMap 'Columns'
 $staticValueMapColumns = Get-COMProperty $staticValueMap 'Columns'
+$valueCheckColumns = Get-COMProperty $valueCheck 'Columns'
 $checkpointColumns = Get-COMProperty $checkpoints 'Columns'
 
 $result = [pscustomobject]@{
@@ -89,12 +91,14 @@ $result = [pscustomobject]@{
     MigrationPhases = Invoke-COMMethod $phasePlan 'Count'
     ReferenceMapColumns = Invoke-COMMethod $referenceMapColumns 'Count'
     StaticValueMapColumns = Invoke-COMMethod $staticValueMapColumns 'Count'
+    ValueCheckColumns = Invoke-COMMethod $valueCheckColumns 'Count'
     CheckpointColumns = Invoke-COMMethod $checkpointColumns 'Count'
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
-    $result.MigrationPhases -ne 8 -or $result.ReferenceMapColumns -ne 7 -or
-    $result.StaticValueMapColumns -ne 7 -or $result.CheckpointColumns -ne 7) {
+    $result.MigrationPhases -ne 9 -or $result.ReferenceMapColumns -ne 7 -or
+    $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 6 -or
+    $result.CheckpointColumns -ne 7) {
     throw "Runtime-smoke test вернул неожиданную структуру: $($result | ConvertTo-Json -Compress)"
 }
 
@@ -115,10 +119,18 @@ if (-not $loadMode -or $repostDocuments -or $recalculateMovements -or
 }
 
 if ($FullPreflight) {
-    $logProbe = [System.IO.Path]::ChangeExtension(
-        [System.IO.Path]::GetFullPath($ExternalProcessor), '.smoke.jsonl')
+    $artifactDirectory = [System.IO.Path]::GetDirectoryName(
+        [System.IO.Path]::GetFullPath($ExternalProcessor))
+    $logProbe = [System.IO.Path]::GetFullPath(
+        [System.IO.Path]::Combine($artifactDirectory, 'COMMigrator.smoke-logs'))
+    if ([System.IO.Path]::GetDirectoryName($logProbe) -ne $artifactDirectory) {
+        throw "Небезопасный путь каталога smoke-журналов: $logProbe"
+    }
+    if (Test-Path -LiteralPath $logProbe) {
+        Remove-Item -LiteralPath $logProbe -Recurse -Force
+    }
     $diagnostic = Invoke-COMMethod $processor 'ВыполнитьДиагностическийПрогон' @(
-        $connectionString, $logProbe, '', '', $COMConnector, $mapping, 50)
+        $connectionString, $logProbe, '', '', $COMConnector, $mapping, 50, 2, 3)
     if (-not (Get-COMProperty $diagnostic 'РежимТолькоЧтение') -or
         -not (Get-COMProperty $diagnostic 'ГотовностьКЗаписывающимФазам') -or
         (Get-COMProperty $diagnostic 'ЕстьОшибки')) {
@@ -151,18 +163,33 @@ if ($FullPreflight) {
     $staticValueCount = Invoke-COMMethod $staticValues 'Count'
     $inventory = Get-COMProperty $diagnostic 'Инвентаризация'
     $inventoryCount = Invoke-COMMethod $inventory 'Count'
-    if ($staticValueCount -eq 0 -or $predefinedCount -eq 0 -or $inventoryCount -eq 0) {
-        throw "Диагностика на идентичной конфигурации неполна: статических значений=$staticValueCount, ссылок=$predefinedCount, инвентаризация=$inventoryCount"
+    $valueCheckResult = Get-COMProperty $diagnostic 'ПроверкаЗначений'
+    $valueCheckCount = Invoke-COMMethod $valueCheckResult 'Count'
+    if ($staticValueCount -eq 0 -or $predefinedCount -eq 0 -or
+        $inventoryCount -eq 0 -or $valueCheckCount -eq 0) {
+        throw "Диагностика на идентичной конфигурации неполна: статических значений=$staticValueCount, ссылок=$predefinedCount, инвентаризация=$inventoryCount, таблиц данных=$valueCheckCount"
     }
 
-    $logLines = Get-Content -LiteralPath $logProbe -Encoding UTF8
-    if ($logLines.Count -lt 6) {
-        throw "Компактный JSONL-журнал диагностического прогона неполон: $logProbe"
+    $logFiles = @(Get-ChildItem -LiteralPath $logProbe -Filter '*.jsonl' -File)
+    $requiredPrefixes = @(
+        '00-diagnostic-summary-', '00-diagnostic-events-', '02-preflight-',
+        '03-static-values-', '04-predefined-references-', '05-inventory-',
+        '06-data-dry-run-')
+    foreach ($requiredPrefix in $requiredPrefixes) {
+        if (-not ($logFiles.Name | Where-Object { $_.StartsWith($requiredPrefix) })) {
+            throw "В комплекте журналов отсутствует файл с префиксом $requiredPrefix"
+        }
     }
-    foreach ($logLine in $logLines) {
-        $null = $logLine | ConvertFrom-Json
+    foreach ($logFile in $logFiles) {
+        $logLines = Get-Content -LiteralPath $logFile.FullName -Encoding UTF8
+        if ($logLines.Count -lt 3) {
+            throw "Фазовый JSONL-журнал неполон: $($logFile.FullName)"
+        }
+        foreach ($logLine in $logLines) {
+            $null = $logLine | ConvertFrom-Json
+        }
     }
-    Remove-Item -LiteralPath $logProbe -Force
+    Remove-Item -LiteralPath $logProbe -Recurse -Force
 
     $redactionProbe = [System.IO.Path]::ChangeExtension(
         [System.IO.Path]::GetFullPath($ExternalProcessor), '.redaction-smoke.jsonl')
@@ -175,7 +202,7 @@ if ($FullPreflight) {
     }
     Remove-Item -LiteralPath $redactionProbe -Force
 
-    Write-Output "Read-only диагностика пройдена: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; статических значений=$staticValueCount; предопределенных ссылок=$predefinedCount; инвентаризация=$inventoryCount; счетчик $probeSourceName совпал"
+    Write-Output "Read-only диагностика пройдена: объектов=$preflightObjectCount, событий=$preflightEventCount, ошибок=0; статических значений=$staticValueCount; предопределенных ссылок=$predefinedCount; инвентаризация=$inventoryCount; таблиц данных=$valueCheckCount; счетчик $probeSourceName совпал"
 }
 
 Write-Output "Runtime-smoke test пройден: $($result | ConvertTo-Json -Compress)"
