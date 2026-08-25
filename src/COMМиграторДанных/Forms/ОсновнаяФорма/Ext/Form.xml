@@ -58,6 +58,7 @@
 		<UsualGroup name="Диагностики" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностики (без записи)</v8:content></v8:item></Title><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="ДиагностикиРасширеннаяПодсказка" id="16"/>
 			<ChildItems>
 				<Button name="ПроверитьПодключение" id="17"><Type>UsualButton</Type><CommandName>Form.Command.ПроверитьПодключение</CommandName><ExtendedTooltip name="ПроверитьПодключениеРасширеннаяПодсказка" id="18"/></Button>
+				<Button name="ПроверитьРасширения" id="82"><Type>UsualButton</Type><CommandName>Form.Command.ПроверитьРасширения</CommandName><ExtendedTooltip name="ПроверитьРасширенияРасширеннаяПодсказка" id="83"/></Button>
 				<Button name="АнализМетаданных" id="19"><Type>UsualButton</Type><CommandName>Form.Command.АнализМетаданных</CommandName><ExtendedTooltip name="АнализМетаданныхРасширеннаяПодсказка" id="20"/></Button>
 				<Button name="СтатическиеЗначения" id="29"><Type>UsualButton</Type><CommandName>Form.Command.СтатическиеЗначения</CommandName><ExtendedTooltip name="СтатическиеЗначенияРасширеннаяПодсказка" id="30"/></Button>
 				<Button name="ПредопределенныеСсылки" id="31"><Type>UsualButton</Type><CommandName>Form.Command.ПредопределенныеСсылки</CommandName><ExtendedTooltip name="ПредопределенныеСсылкиРасширеннаяПодсказка" id="32"/></Button>
@@ -116,5 +117,6 @@
 		<Command name="СканироватьДамп" id="17"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: только пути</v8:content></v8:item></Title><Action>СканироватьДамп</Action></Command>
 		<Command name="ОблегченнаяПроверкаЗначений" id="18"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Облегченный dry-run (100 строк)</v8:content></v8:item></Title><Action>ОблегченнаяПроверкаЗначений</Action></Command>
 		<Command name="СканироватьДампСИсходниками" id="19"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: с исходниками</v8:content></v8:item></Title><Action>СканироватьДампСИсходниками</Action></Command>
+		<Command name="ПроверитьРасширения" id="20"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить работу расширений</v8:content></v8:item></Title><Action>ПроверитьРасширения</Action></Command>
 	</Commands>
 </Form>

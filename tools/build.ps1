@@ -3,7 +3,9 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$InfoBase,
 
-    [string]$Platform = 'C:\Program Files\1cv8\8.3.27.2170\bin\1cv8.exe'
+    [string]$Platform = 'C:\Program Files\1cv8\8.3.27.2170\bin\1cv8.exe',
+
+    [switch]$FullPreflight
 )
 
 $ErrorActionPreference = 'Stop'
@@ -90,12 +92,26 @@ $lightDryRunAction = if ($null -ne $lightDryRunCommand) {
 } else {
     $null
 }
+
+$extensionsCheckCommand = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='ПроверитьРасширения']")
+$extensionsCheckAction = if ($null -ne $extensionsCheckCommand) {
+    $extensionsCheckCommand.SelectSingleNode("*[local-name()='Action']")
+} else {
+    $null
+}
+if ($null -eq $extensionsCheckAction -or
+    $extensionsCheckAction.InnerText -ne 'ПроверитьРасширения') {
+    throw 'На основной форме отсутствует отдельная команда проверки работоспособности расширений.'
+}
 if ($null -eq $lightDryRunAction -or
     $lightDryRunAction.InnerText -ne 'ОблегченнаяПроверкаЗначений') {
     throw 'На основной форме отсутствует отдельная команда облегченного dry-run.'
 }
 
 $formModuleText = Get-Content -LiteralPath $formModule -Raw -Encoding UTF8
+$allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
+    ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 }) -join "`n"
 $directNewPropertyPattern = 'Новый\s+[\p{L}\p{N}_]+\([^()\r\n;]*\)\s*\.'
 $invalidDirectNewCalls = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
     ForEach-Object {
@@ -129,6 +145,9 @@ $unsupportedThinClientCalls = [regex]::Matches(
 if ($unsupportedThinClientCalls.Count -gt 0) {
     throw 'Модуль формы содержит недоступный в тонком клиенте вызов ЗагРег().'
 }
+if ($formModuleText -match '(?im)^\s*Заголовок\s*=\s*Новый\s+') {
+    throw 'Локальная переменная Заголовок конфликтует со стандартным свойством управляемой формы.'
+}
 $requiredDumpModuleMarkers = @(
     'Асинх Процедура СканироватьДамп',
     'Асинх Процедура СканироватьДампСИсходниками',
@@ -141,11 +160,20 @@ $requiredDumpModuleMarkers = @(
     'thin-client-binary-to-server',
     'containsSourceCode',
     'requiresSourceExtraction',
+    'scannerVersion", "1.3.0-form',
+    'not-stored-paths-only',
+    'ПолучитьСписокФайловНаКлиенте',
+    'durationsSeconds',
+    'ХешированиеДанных(ХешФункция.SHA256)',
     'ОблегченнаяПроверкаЗначений',
-    'dry-run-light'
+    'dry-run-light',
+    'IT_ДКПС_ДиагностикаРасширения.ПроверитьРаботоспособность()',
+    'Документы.ПоступлениеТоваровУслуг.ПустаяСсылка()',
+    'ПланыСчетов.Хозрасчетный.ДневнаяРеализацияФизЛицо',
+    'УникальныеМетаданныеИнициализированы'
 )
 foreach ($requiredMarker in $requiredDumpModuleMarkers) {
-    if (-not $formModuleText.Contains($requiredMarker)) {
+    if (-not $allModuleText.Contains($requiredMarker)) {
         throw "Модуль формы не содержит обязательную часть сканера дампа: $requiredMarker"
     }
 }
@@ -174,4 +202,11 @@ if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $output -PathType L
 
 Write-Output $output
 
-& (Join-Path $PSScriptRoot 'smoke-test.ps1') -InfoBase $InfoBase -ExternalProcessor $output -FullPreflight
+$smokeParameters = @{
+    InfoBase = $InfoBase
+    ExternalProcessor = $output
+}
+if ($FullPreflight) {
+    $smokeParameters.FullPreflight = $true
+}
+& (Join-Path $PSScriptRoot 'smoke-test.ps1') @smokeParameters

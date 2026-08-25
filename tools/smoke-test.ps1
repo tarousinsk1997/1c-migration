@@ -64,6 +64,22 @@ Set-COMProperty $protection 'UnsafeOperationWarnings' $false
 $externalProcessors = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $externalProcessors 'Create' @($ExternalProcessor, $false, $protection)
 
+$extensionCheck = Invoke-COMMethod $processor 'ВыполнитьПроверкуРаботоспособностиРасширений'
+$extensionsReady = Get-COMProperty $extensionCheck 'Успешно'
+$checkedExtensions = Get-COMProperty $extensionCheck 'Проверки'
+$checkedExtensionCount = Invoke-COMMethod $checkedExtensions 'Count'
+if (-not $extensionsReady -or $checkedExtensionCount -ne 2) {
+    throw "Проверка фактической работоспособности двух расширений не пройдена: готовность=$extensionsReady; проверок=$checkedExtensionCount"
+}
+for ($extensionIndex = 0; $extensionIndex -lt $checkedExtensionCount; $extensionIndex++) {
+    $checkedExtension = Invoke-COMMethod $checkedExtensions 'Get' @($extensionIndex)
+    if (-not (Get-COMProperty $checkedExtension 'Успешно') -or
+        -not (Get-COMProperty $checkedExtension 'КодРасширенияВызван') -or
+        -not (Get-COMProperty $checkedExtension 'УникальныеМетаданныеИнициализированы')) {
+        throw "Расширение не прошло runtime-проверку: $(Get-COMProperty $checkedExtension 'ИмяРасширения')"
+    }
+}
+
 $mapping = Invoke-COMMethod $processor 'СоздатьТаблицуСоответствий'
 $analysis = Invoke-COMMethod $processor 'СоздатьТаблицуРезультатаАнализа'
 $journal = Invoke-COMMethod $processor 'СоздатьТаблицуЖурнала'
