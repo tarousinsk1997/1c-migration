@@ -110,6 +110,25 @@ $invalidDirectNewCalls = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src
 if ($invalidDirectNewCalls) {
     throw "Нельзя сразу обращаться к свойствам объектов, объявленных через Новый:`n$($invalidDirectNewCalls -join "`n")"
 }
+$localProcedureNames = [regex]::Matches(
+    $formModuleText,
+    '(?im)^\s*(?:Асинх\s+)?Процедура\s+([\p{L}\p{N}_]+)\s*\(') |
+    ForEach-Object { $_.Groups[1].Value } |
+    Sort-Object -Unique
+$awaitedLocalProcedures = foreach ($procedureName in $localProcedureNames) {
+    if ($formModuleText -match ('(?im)\bЖдать\s+' + [regex]::Escape($procedureName) + '\s*\(')) {
+        $procedureName
+    }
+}
+if ($awaitedLocalProcedures) {
+    throw "Оператор Ждать обращается к процедуре как к функции: $($awaitedLocalProcedures -join ', ')"
+}
+$unsupportedThinClientCalls = [regex]::Matches(
+    $formModuleText,
+    '(?im)\bЗагРег\s*\(')
+if ($unsupportedThinClientCalls.Count -gt 0) {
+    throw 'Модуль формы содержит недоступный в тонком клиенте вызов ЗагРег().'
+}
 $requiredDumpModuleMarkers = @(
     'Асинх Процедура СканироватьДамп',
     'Асинх Процедура СканироватьДампСИсходниками',
