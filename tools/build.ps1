@@ -11,6 +11,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $source = Join-Path $projectRoot 'src\COMМиграторДанных.xml'
 $formSource = Join-Path $projectRoot 'src\COMМиграторДанных\Forms\ОсновнаяФорма\Ext\Form.xml'
+$formModule = Join-Path $projectRoot 'src\COMМиграторДанных\Forms\ОсновнаяФорма\Ext\Form\Module.bsl'
 $buildDirectory = Join-Path $projectRoot 'build'
 $output = Join-Path $buildDirectory 'COMМиграторДанных.epf'
 $log = Join-Path $buildDirectory 'designer-build.log'
@@ -25,6 +26,10 @@ if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
 
 if (-not (Test-Path -LiteralPath $formSource -PathType Leaf)) {
     throw "XML основной формы обработки не найден: $formSource"
+}
+
+if (-not (Test-Path -LiteralPath $formModule -PathType Leaf)) {
+    throw "Модуль основной формы обработки не найден: $formModule"
 }
 
 $formDocument = [xml](Get-Content -LiteralPath $formSource -Raw -Encoding UTF8)
@@ -44,6 +49,72 @@ if ($null -eq $objectType -or
     $objectType.InnerText -ne 'cfg:ExternalDataProcessorObject.COMМиграторДанных' -or
     $null -eq $mainAttribute -or $mainAttribute.InnerText -ne 'true') {
     throw 'Основная форма должна содержать основной реквизит Объект типа ExternalDataProcessorObject.COMМиграторДанных.'
+}
+
+$requiredDumpAttributes = @('КаталогКастомногоДампа', 'КаталогТиповогоДампа')
+foreach ($requiredAttribute in $requiredDumpAttributes) {
+    $attributeNode = $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']/*[local-name()='Attributes']/*[local-name()='Attribute' and @name='$requiredAttribute']")
+    if ($null -eq $attributeNode) {
+        throw "На основной форме отсутствует реквизит сканирования дампа: $requiredAttribute"
+    }
+}
+
+$dumpScanCommand = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='СканироватьДамп']")
+$dumpScanAction = if ($null -ne $dumpScanCommand) {
+    $dumpScanCommand.SelectSingleNode("*[local-name()='Action']")
+} else {
+    $null
+}
+if ($null -eq $dumpScanAction -or $dumpScanAction.InnerText -ne 'СканироватьДамп') {
+    throw 'На основной форме отсутствует отдельная команда СканироватьДамп.'
+}
+
+$dumpSourcesCommand = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='СканироватьДампСИсходниками']")
+$dumpSourcesAction = if ($null -ne $dumpSourcesCommand) {
+    $dumpSourcesCommand.SelectSingleNode("*[local-name()='Action']")
+} else {
+    $null
+}
+if ($null -eq $dumpSourcesAction -or
+    $dumpSourcesAction.InnerText -ne 'СканироватьДампСИсходниками') {
+    throw 'На основной форме отсутствует команда дельты с исходниками.'
+}
+
+$lightDryRunCommand = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='ОблегченнаяПроверкаЗначений']")
+$lightDryRunAction = if ($null -ne $lightDryRunCommand) {
+    $lightDryRunCommand.SelectSingleNode("*[local-name()='Action']")
+} else {
+    $null
+}
+if ($null -eq $lightDryRunAction -or
+    $lightDryRunAction.InnerText -ne 'ОблегченнаяПроверкаЗначений') {
+    throw 'На основной форме отсутствует отдельная команда облегченного dry-run.'
+}
+
+$formModuleText = Get-Content -LiteralPath $formModule -Raw -Encoding UTF8
+$requiredDumpModuleMarkers = @(
+    'Асинх Процедура СканироватьДамп',
+    'Асинх Процедура СканироватьДампСИсходниками',
+    'СформироватьЖурналДельтыДамповНаКлиенте',
+    'УровеньСжатияZIP.Максимальный',
+    'all-differences-paths-only',
+    'all-differences-with-sources',
+    'typical/<path>; custom/<path>',
+    '#Если ТолстыйКлиентУправляемоеПриложение Или ТолстыйКлиентОбычноеПриложение Тогда',
+    'thin-client-binary-to-server',
+    'containsSourceCode',
+    'requiresSourceExtraction',
+    'ОблегченнаяПроверкаЗначений',
+    'dry-run-light'
+)
+foreach ($requiredMarker in $requiredDumpModuleMarkers) {
+    if (-not $formModuleText.Contains($requiredMarker)) {
+        throw "Модуль формы не содержит обязательную часть сканера дампа: $requiredMarker"
+    }
 }
 
 New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null

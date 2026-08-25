@@ -165,9 +165,13 @@ if ($FullPreflight) {
     if ($clientLogFileCount -lt 2 -or (Get-COMProperty $clientLogPackage 'КоличествоОшибок') -ne 0) {
         throw "Клиентский пакет JSONL неполон: файлов=$clientLogFileCount"
     }
+    $compactLogFound = $false
     for ($fileIndex = 0; $fileIndex -lt $clientLogFileCount; $fileIndex++) {
         $clientLogFile = Invoke-COMMethod $clientLogFiles 'Get' @($fileIndex)
         $clientLogFileName = Get-COMProperty $clientLogFile 'ИмяФайла'
+        if ($clientLogFileName.StartsWith('00-diagnostic-compact-')) {
+            $compactLogFound = $true
+        }
         if ($clientLogFileName -match '[\\/]' -or $clientLogFileName -match '\.\.') {
             throw "Клиентский пакет содержит небезопасное имя файла: $clientLogFileName"
         }
@@ -186,6 +190,67 @@ if ($FullPreflight) {
                 throw "В заголовке клиентского журнала отсутствует writer=client: $clientLogFileName"
             }
         }
+    }
+    if (-not $compactLogFound) {
+        throw 'В клиентском пакете отсутствует компактный диагностический журнал.'
+    }
+
+    $dryRunLogDirectory = Join-Path $logProbe 'dry-run'
+    New-Item -ItemType Directory -Path $dryRunLogDirectory -Force | Out-Null
+    $dryRunLogPathArgument = [string]$dryRunLogDirectory
+    $dryRunId = 'smoke' + [guid]::NewGuid().ToString('N')
+    $dryRunProcessor = Invoke-COMMethod $externalProcessors 'Create' @(
+        $ExternalProcessor, $false, $protection)
+    $dryRunMapping = Invoke-COMMethod $dryRunProcessor 'СоздатьТаблицуСоответствий'
+    $dryRunPreflight = Invoke-COMMethod $dryRunProcessor 'ВыполнитьПредварительныйАнализ' @(
+        $connectionString, '', '', $COMConnector, $dryRunMapping)
+    $dryRunStateBefore = Invoke-COMMethod $dryRunProcessor 'СостояниеПромежуточногоЖурналаDryRun'
+    $dryRunStateBeforeText = "active=$(Get-COMProperty $dryRunStateBefore 'Активен'); path=$(Get-COMProperty $dryRunStateBefore 'ПутьТекущейЧасти'); catalog=$(Get-COMProperty $dryRunStateBefore 'Каталог')"
+    $dryRunProbe = Invoke-COMMethod $dryRunProcessor 'ВыполнитьПроверкуПереносимостиЗначенийСЖурналом' @(
+        $connectionString, '', '', $COMConnector, $dryRunMapping,
+        $dryRunPreflight, 1, 1, $true, $dryRunLogPathArgument, $dryRunId, 10)
+    $dryRunProbeHasErrors = Get-COMProperty $dryRunProbe 'ЕстьОшибки'
+    $dryRunRequestedDirectory = Get-COMProperty $dryRunProbe 'ЗапрошенныйКаталогПромежуточныхЖурналов'
+    $dryRunRequestedId = Get-COMProperty $dryRunProbe 'ЗапрошенныйИдентификаторЗапуска'
+    $dryRunWasStarted = Get-COMProperty $dryRunProbe 'ПромежуточныйЖурналНачат'
+    $dryRunLastPart = Get-COMProperty $dryRunProbe 'ПутьПоследнейЧастиDryRun'
+    $dryRunLogState = Invoke-COMMethod $dryRunProcessor 'СостояниеПромежуточногоЖурналаDryRun'
+    if (Get-COMProperty $dryRunLogState 'Активен') {
+        throw 'Промежуточный журнал dry-run остался активен после завершения.'
+    }
+    $dryRunLogFiles = @(Get-ChildItem -LiteralPath $dryRunLogDirectory -File -Filter '*.jsonl')
+    if ($dryRunLogFiles.Count -ne 1 -or
+        $dryRunLogFiles[0].Name -notmatch "^06-data-dry-run-$dryRunId-\d{8}-\d{6}-part-0001\.jsonl$") {
+        $dryRunStateAfterText = "active=$(Get-COMProperty $dryRunLogState 'Активен'); path=$(Get-COMProperty $dryRunLogState 'ПутьТекущейЧасти'); catalog=$(Get-COMProperty $dryRunLogState 'Каталог')"
+        throw "Промежуточный журнал dry-run имеет неожиданный состав: $($dryRunLogFiles.Name -join ', '); before=[$dryRunStateBeforeText]; after=[$dryRunStateAfterText]; directory=$dryRunLogDirectory; requestedDirectory=$dryRunRequestedDirectory; requestedId=$dryRunRequestedId; started=$dryRunWasStarted; lastPart=$dryRunLastPart"
+    }
+    $dryRunLines = @(Get-Content -LiteralPath $dryRunLogFiles[0].FullName -Encoding UTF8)
+    if ($dryRunLines.Count -lt 3) {
+        throw "Промежуточный журнал dry-run неполон: $($dryRunLogFiles[0].FullName)"
+    }
+    $dryRunHeader = $dryRunLines[0] | ConvertFrom-Json
+    $dryRunFooter = $dryRunLines[-1] | ConvertFrom-Json
+    if ($dryRunHeader.writer -ne 'server-live' -or
+        $dryRunHeader.runId -ne $dryRunId -or
+        $dryRunHeader.rotationIntervalSeconds -ne 600 -or
+        -not $dryRunFooter.runCompleted) {
+        throw "Неверные header/footer промежуточного журнала dry-run: $($dryRunLogFiles[0].FullName)"
+    }
+    foreach ($dryRunLine in $dryRunLines) {
+        $null = $dryRunLine | ConvertFrom-Json
+    }
+
+    $compactOnlyPackage = Invoke-COMMethod $processor 'СформироватьПакетКлиентскихЖурналов' @(
+        $diagnosticJournal, 'compact-only smoke', $true, $true)
+    $compactOnlyFiles = Get-COMProperty $compactOnlyPackage 'Файлы'
+    $compactOnlyFileCount = Invoke-COMMethod $compactOnlyFiles 'Count'
+    if ($compactOnlyFileCount -ne 1) {
+        throw "Компактный клиентский пакет должен содержать один файл: файлов=$compactOnlyFileCount"
+    }
+    $compactOnlyFile = Invoke-COMMethod $compactOnlyFiles 'Get' @(0)
+    $compactOnlyName = Get-COMProperty $compactOnlyFile 'ИмяФайла'
+    if (-not $compactOnlyName.StartsWith('00-diagnostic-compact-')) {
+        throw "Компактный клиентский пакет содержит неожидаемый файл: $compactOnlyName"
     }
 
     $probeMetadata = Invoke-COMMethod $preflightObjects 'Get' @(0)
