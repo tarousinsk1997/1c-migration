@@ -96,6 +96,20 @@ if ($null -eq $lightDryRunAction -or
 }
 
 $formModuleText = Get-Content -LiteralPath $formModule -Raw -Encoding UTF8
+$directNewPropertyPattern = 'Новый\s+[\p{L}\p{N}_]+\([^()\r\n;]*\)\s*\.'
+$invalidDirectNewCalls = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
+    ForEach-Object {
+        $lineNumber = 0
+        Get-Content -LiteralPath $_.FullName -Encoding UTF8 | ForEach-Object {
+            $lineNumber++
+            if ($_ -match $directNewPropertyPattern) {
+                "{0}:{1}: {2}" -f $_.FullName, $lineNumber, $_.Trim()
+            }
+        }
+    }
+if ($invalidDirectNewCalls) {
+    throw "Нельзя сразу обращаться к свойствам объектов, объявленных через Новый:`n$($invalidDirectNewCalls -join "`n")"
+}
 $requiredDumpModuleMarkers = @(
     'Асинх Процедура СканироватьДамп',
     'Асинх Процедура СканироватьДампСИсходниками',
