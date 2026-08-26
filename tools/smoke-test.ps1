@@ -116,10 +116,20 @@ $result = [pscustomobject]@{
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
-    $result.MigrationPhases -ne 9 -or $result.ReferenceMapColumns -ne 7 -or
+    $result.MigrationPhases -ne 10 -or $result.ReferenceMapColumns -ne 7 -or
     $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 6 -or
     $result.CheckpointColumns -ne 7) {
     throw "Runtime-smoke test вернул неожиданную структуру: $($result | ConvertTo-Json -Compress)"
+}
+
+$systemDataProbe = Invoke-COMMethod $processor 'ВыполнитьДиагностикуСистемныхДанных' @(
+    $connectionString, '', '', $COMConnector)
+$systemDataChecked = Get-COMProperty $systemDataProbe 'Проверено'
+$systemDataHasErrors = Get-COMProperty $systemDataProbe 'ЕстьОшибки'
+$systemDataJournal = Get-COMProperty $systemDataProbe 'Журнал'
+$systemDataEvents = Invoke-COMMethod $systemDataJournal 'Count'
+if ($systemDataChecked -ne 7 -or $systemDataHasErrors -or $systemDataEvents -lt 8) {
+    throw "Диагностика системных данных не пройдена: каналов=$systemDataChecked; событий=$systemDataEvents; ошибки=$systemDataHasErrors"
 }
 
 if ((Get-COMProperty $migrationParameters 'РазмерПорции') -le 0 -or
@@ -294,7 +304,7 @@ if ($FullPreflight) {
     $logFiles = @(Get-ChildItem -LiteralPath $logProbe -Filter '*.jsonl' -File)
     $requiredPrefixes = @(
         '00-diagnostic-summary-', '00-diagnostic-events-', '02-preflight-',
-        '03-static-values-', '04-predefined-references-', '05-inventory-',
+        '03-static-values-', '04-predefined-references-', '05-inventory-', '05-system-data-',
         '06-data-dry-run-')
     foreach ($requiredPrefix in $requiredPrefixes) {
         if (-not ($logFiles.Name | Where-Object { $_.StartsWith($requiredPrefix) })) {
