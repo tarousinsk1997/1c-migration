@@ -216,7 +216,7 @@ if ($FullPreflight) {
 
     $diagnosticJournal = Get-COMProperty $diagnostic 'Журнал'
     $clientLogPackage = Invoke-COMMethod $processor 'СформироватьПакетКлиентскихЖурналов' @(
-        $diagnosticJournal, 'client log smoke; Pwd="alpha;secret-tail";Password="beta""quote;second-tail";', $true)
+        $diagnosticJournal, 'client log smoke; Pwd="alpha;secret-tail";Password="beta""quote;second-tail";Usr="smoke-user-secret";User="second-user-secret";', $true)
     $clientLogFiles = Get-COMProperty $clientLogPackage 'Файлы'
     $clientLogFileCount = Invoke-COMMethod $clientLogFiles 'Count'
     if ($clientLogFileCount -lt 2 -or (Get-COMProperty $clientLogPackage 'КоличествоОшибок') -ne 0) {
@@ -240,7 +240,7 @@ if ($FullPreflight) {
         for ($lineIndex = 0; $lineIndex -lt $clientLogLineCount; $lineIndex++) {
             $clientLogLine = Invoke-COMMethod $clientLogLines 'Get' @($lineIndex)
             $parsedClientLogLine = $clientLogLine | ConvertFrom-Json
-            if ($clientLogLine -match 'alpha|secret-tail|beta|second-tail') {
+            if ($clientLogLine -match 'alpha|secret-tail|beta|second-tail|smoke-user-secret|second-user-secret') {
                 throw "Клиентский пакет не удалил тестовый секрет: $clientLogFileName"
             }
             if ($lineIndex -eq 0 -and $parsedClientLogLine.writer -ne 'client') {

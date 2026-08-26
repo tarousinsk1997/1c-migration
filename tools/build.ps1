@@ -197,6 +197,30 @@ foreach ($requiredMarker in $requiredDumpModuleMarkers) {
     }
 }
 
+$forbiddenSystemDataMarkers = @(
+    'ИменаИсточника=',
+    'ИменаПриемника=',
+    'Выборка.User',
+    'Выборка.Пользователь',
+    'Выборка.ObjectKey',
+    'Выборка.SettingsKey',
+    'ОписаниеПользователя.Name',
+    'ОписаниеПользователя.UUID',
+    'Пользователи[Индекс].Имя',
+    'ПримерыИсточника=',
+    'ПримерыПриемника='
+)
+foreach ($forbiddenMarker in $forbiddenSystemDataMarkers) {
+    if ($allModuleText.Contains($forbiddenMarker)) {
+        throw "SystemData содержит запрещенное журналирование идентификаторов: $forbiddenMarker"
+    }
+}
+if (-not $allModuleText.Contains('<redacted-raw-user-data>') -or
+    -not $allModuleText.Contains('<redacted-user-key>') -or
+    -not $allModuleText.Contains('ЭтоСобытиеЧувствительныхДанныхПользователя')) {
+    throw 'Отсутствует обязательное обезличивание событий Справочник.Пользователи.'
+}
+
 New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
 Remove-Item -LiteralPath $output -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue
