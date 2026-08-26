@@ -108,6 +108,17 @@ if ($null -eq $extensionsCheckAction -or
     $extensionsCheckAction.InnerText -ne 'ПроверитьРасширения') {
     throw 'На основной форме отсутствует отдельная команда проверки работоспособности расширений.'
 }
+$restorePredefinedCommand = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='ВосстановитьПредопределенныеДанные']")
+$restorePredefinedAction = if ($null -ne $restorePredefinedCommand) {
+    $restorePredefinedCommand.SelectSingleNode("*[local-name()='Action']")
+} else {
+    $null
+}
+if ($null -eq $restorePredefinedAction -or
+    $restorePredefinedAction.InnerText -ne 'ВосстановитьПредопределенныеДанные') {
+    throw 'На основной форме отсутствует отдельная команда восстановления предопределённых данных.'
+}
 if ($null -eq $lightDryRunAction -or
     $lightDryRunAction.InnerText -ne 'ОблегченнаяПроверкаЗначений') {
     throw 'На основной форме отсутствует отдельная команда облегченного dry-run.'
@@ -189,7 +200,10 @@ $requiredDumpModuleMarkers = @(
     'Метаданные.ПланыВидовХарактеристик.ВидыСубконтоХозрасчетные.Тип',
     'СравнитьМинимальнуюЕмкость',
     'МиграторПредопределенные',
-    'УникальныеМетаданныеИнициализированы'
+    'УникальныеМетаданныеИнициализированы',
+    'ВосстановитьПредопределенныеДанныеБСП',
+    'СтандартныеПодсистемыСервер.ВосстановитьПредопределенныеЭлементы()',
+    'Для проверки запустите отдельную диагностику'
 )
 foreach ($requiredMarker in $requiredDumpModuleMarkers) {
     if (-not $allModuleText.Contains($requiredMarker)) {

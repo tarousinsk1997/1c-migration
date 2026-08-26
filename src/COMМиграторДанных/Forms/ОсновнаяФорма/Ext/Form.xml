@@ -73,6 +73,7 @@
 		</UsualGroup>
 		<UsualGroup name="ФазыМиграции" id="37"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Фазы миграции (запись)</v8:content></v8:item></Title><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>StrongSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="ФазыМиграцииРасширеннаяПодсказка" id="38"/>
 			<ChildItems>
+				<Button name="ВосстановитьПредопределенныеДанные" id="91"><Type>UsualButton</Type><CommandName>Form.Command.ВосстановитьПредопределенныеДанные</CommandName><ExtendedTooltip name="ВосстановитьПредопределенныеДанныеРасширеннаяПодсказка" id="92"/></Button>
 				<Button name="СозданиеСсылочныхОбъектов" id="39"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.СозданиеСсылочныхОбъектов</CommandName><ExtendedTooltip name="СозданиеСсылочныхОбъектовРасширеннаяПодсказка" id="40"/></Button>
 				<Button name="ЗаполнениеОбъектов" id="41"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.ЗаполнениеОбъектов</CommandName><ExtendedTooltip name="ЗаполнениеОбъектовРасширеннаяПодсказка" id="42"/></Button>
 				<Button name="ПереносКонстант" id="43"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.ПереносКонстант</CommandName><ExtendedTooltip name="ПереносКонстантРасширеннаяПодсказка" id="44"/></Button>
@@ -124,5 +125,6 @@
 		<Command name="ПроверитьРасширения" id="20"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить работу расширений</v8:content></v8:item></Title><Action>ПроверитьРасширения</Action></Command>
 		<Command name="СистемныеДанные" id="21"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Системные данные</v8:content></v8:item></Title><Action>СистемныеДанные</Action></Command>
 		<Command name="ВыгрузитьФормыИМакеты" id="22"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: формы и макеты кастомных объектов</v8:content></v8:item></Title><Action>ВыгрузитьФормыИМакеты</Action></Command>
+		<Command name="ВосстановитьПредопределенныеДанные" id="23"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстановить предопределённые данные</v8:content></v8:item></Title><Action>ВосстановитьПредопределенныеДанные</Action></Command>
 	</Commands>
 </Form>
