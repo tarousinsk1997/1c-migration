@@ -217,7 +217,9 @@ foreach ($forbiddenMarker in $forbiddenSystemDataMarkers) {
 }
 if (-not $allModuleText.Contains('<redacted-raw-user-data>') -or
     -not $allModuleText.Contains('<redacted-user-key>') -or
-    -not $allModuleText.Contains('ЭтоСобытиеЧувствительныхДанныхПользователя')) {
+    -not $allModuleText.Contains('<redacted-field-value>') -or
+    -not $allModuleText.Contains('ЭтоСобытиеЧувствительныхДанныхПользователя') -or
+    -not $allModuleText.Contains('ЭтоФазаДанныхБезЗначенийВЖурнале')) {
     throw 'Отсутствует обязательное обезличивание событий Справочник.Пользователи.'
 }
 
