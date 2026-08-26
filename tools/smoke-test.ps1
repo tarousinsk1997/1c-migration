@@ -69,7 +69,19 @@ $extensionsReady = Get-COMProperty $extensionCheck 'Успешно'
 $checkedExtensions = Get-COMProperty $extensionCheck 'Проверки'
 $checkedExtensionCount = Invoke-COMMethod $checkedExtensions 'Count'
 if (-not $extensionsReady -or $checkedExtensionCount -ne 2) {
-    throw "Проверка фактической работоспособности двух расширений не пройдена: готовность=$extensionsReady; проверок=$checkedExtensionCount"
+    $extensionDiagnostics = @()
+    for ($extensionIndex = 0; $extensionIndex -lt $checkedExtensionCount; $extensionIndex++) {
+        $checkedExtension = Invoke-COMMethod $checkedExtensions 'Get' @($extensionIndex)
+        $extensionDiagnostics += [pscustomobject]@{
+            Name = Get-COMProperty $checkedExtension 'ИмяРасширения'
+            Success = Get-COMProperty $checkedExtension 'Успешно'
+            CodeCalled = Get-COMProperty $checkedExtension 'КодРасширенияВызван'
+            MetadataInitialized = Get-COMProperty $checkedExtension 'УникальныеМетаданныеИнициализированы'
+            Error = Get-COMProperty $checkedExtension 'Ошибка'
+            Details = Get-COMProperty $checkedExtension 'Подробности'
+        }
+    }
+    throw "Проверка фактической работоспособности двух расширений не пройдена: $($extensionDiagnostics | ConvertTo-Json -Compress -Depth 3)"
 }
 for ($extensionIndex = 0; $extensionIndex -lt $checkedExtensionCount; $extensionIndex++) {
     $checkedExtension = Invoke-COMMethod $checkedExtensions 'Get' @($extensionIndex)
@@ -130,6 +142,25 @@ $systemDataJournal = Get-COMProperty $systemDataProbe 'Журнал'
 $systemDataEvents = Invoke-COMMethod $systemDataJournal 'Count'
 if ($systemDataChecked -ne 7 -or $systemDataHasErrors -or $systemDataEvents -lt 8) {
     throw "Диагностика системных данных не пройдена: каналов=$systemDataChecked; событий=$systemDataEvents; ошибки=$systemDataHasErrors"
+}
+$systemDataLogArguments = [object[]]::new(1)
+$systemDataLogArguments[0] = $systemDataJournal
+$systemDataLogText = Invoke-COMMethod $processor 'СформироватьТекстЖурнала' $systemDataLogArguments
+if ($systemDataLogText -notmatch '"details"' -or
+    $systemDataLogText -notmatch 'ИсточникКоличество=' -or
+    $systemDataLogText -notmatch 'ПровереноКаналов=7') {
+    throw 'Информационные события системной диагностики не сохранили поле details.'
+}
+
+$connectionProbe = Invoke-COMMethod $processor 'ВыполнитьДиагностикуПодключения' @(
+    $connectionString, '', '', '', $COMConnector)
+$connectionProbeJournal = Get-COMProperty $connectionProbe 'Журнал'
+$connectionLogArguments = [object[]]::new(1)
+$connectionLogArguments[0] = $connectionProbeJournal
+$connectionLogText = Invoke-COMMethod $processor 'СформироватьТекстЖурнала' $connectionLogArguments
+if ($connectionLogText -notmatch 'ВерсияКонфигурацииИсточника=' -or
+    $connectionLogText -notmatch '"details"') {
+    throw 'Журнал проверки подключения не сохранил версию конфигурации источника.'
 }
 
 if ((Get-COMProperty $migrationParameters 'РазмерПорции') -le 0 -or

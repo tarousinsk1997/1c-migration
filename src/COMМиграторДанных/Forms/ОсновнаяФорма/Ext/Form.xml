@@ -54,6 +54,7 @@
 				<CheckBoxField name="ИгнорироватьФормыПриСканированииДампов" id="84"><DataPath>ИгнорироватьФормыПриСканированииДампов</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Игнорировать UI-формы</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ИгнорироватьФормыПриСканированииДамповКонтекстноеМеню" id="85"/><ExtendedTooltip name="ИгнорироватьФормыПриСканированииДамповРасширеннаяПодсказка" id="86"/></CheckBoxField>
 				<Button name="СканироватьДамп" id="76"><Type>UsualButton</Type><CommandName>Form.Command.СканироватьДамп</CommandName><ExtendedTooltip name="СканироватьДампРасширеннаяПодсказка" id="77"/></Button>
 				<Button name="СканироватьДампСИсходниками" id="80"><Type>UsualButton</Type><CommandName>Form.Command.СканироватьДампСИсходниками</CommandName><ExtendedTooltip name="СканироватьДампСИсходникамиРасширеннаяПодсказка" id="81"/></Button>
+				<Button name="ВыгрузитьФормыИМакеты" id="89"><Type>UsualButton</Type><CommandName>Form.Command.ВыгрузитьФормыИМакеты</CommandName><ExtendedTooltip name="ВыгрузитьФормыИМакетыРасширеннаяПодсказка" id="90"/></Button>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="Диагностики" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностики (без записи)</v8:content></v8:item></Title><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="ДиагностикиРасширеннаяПодсказка" id="16"/>
@@ -122,5 +123,6 @@
 		<Command name="СканироватьДампСИсходниками" id="19"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: с исходниками</v8:content></v8:item></Title><Action>СканироватьДампСИсходниками</Action></Command>
 		<Command name="ПроверитьРасширения" id="20"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить работу расширений</v8:content></v8:item></Title><Action>ПроверитьРасширения</Action></Command>
 		<Command name="СистемныеДанные" id="21"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Системные данные</v8:content></v8:item></Title><Action>СистемныеДанные</Action></Command>
+		<Command name="ВыгрузитьФормыИМакеты" id="22"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: формы и макеты кастомных объектов</v8:content></v8:item></Title><Action>ВыгрузитьФормыИМакеты</Action></Command>
 	</Commands>
 </Form>
