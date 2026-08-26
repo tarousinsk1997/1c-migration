@@ -53,7 +53,11 @@ if ($null -eq $objectType -or
     throw 'Основная форма должна содержать основной реквизит Объект типа ExternalDataProcessorObject.COMМиграторДанных.'
 }
 
-$requiredDumpAttributes = @('КаталогКастомногоДампа', 'КаталогТиповогоДампа')
+$requiredDumpAttributes = @(
+    'КаталогКастомногоДампа',
+    'КаталогТиповогоДампа',
+    'ИгнорироватьФормыПриСканированииДампов'
+)
 foreach ($requiredAttribute in $requiredDumpAttributes) {
     $attributeNode = $formDocument.SelectSingleNode(
         "/*[local-name()='Form']/*[local-name()='Attributes']/*[local-name()='Attribute' and @name='$requiredAttribute']")
@@ -160,7 +164,12 @@ $requiredDumpModuleMarkers = @(
     'thin-client-binary-to-server',
     'containsSourceCode',
     'requiresSourceExtraction',
-    'scannerVersion", "1.3.0-form',
+    'scannerVersion", "1.4.1-source-filter',
+    'formsExcluded',
+    'helpExcluded',
+    'serviceDumpArtifactsExcluded',
+    'nonFormLogicIncluded',
+    'ФайлДампаРазрешенФильтромФормКлиент',
     'not-stored-paths-only',
     'ПолучитьСписокФайловНаКлиенте',
     'durationsSeconds',

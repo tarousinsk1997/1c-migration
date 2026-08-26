@@ -51,6 +51,7 @@
 						<Button name="ВыбратьКаталогТиповогоДампа" id="74"><Type>UsualButton</Type><CommandName>Form.Command.ВыбратьКаталогТиповогоДампа</CommandName><ExtendedTooltip name="ВыбратьКаталогТиповогоДампаРасширеннаяПодсказка" id="75"/></Button>
 					</ChildItems>
 				</UsualGroup>
+				<CheckBoxField name="ИгнорироватьФормыПриСканированииДампов" id="84"><DataPath>ИгнорироватьФормыПриСканированииДампов</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Игнорировать UI-формы</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ИгнорироватьФормыПриСканированииДамповКонтекстноеМеню" id="85"/><ExtendedTooltip name="ИгнорироватьФормыПриСканированииДамповРасширеннаяПодсказка" id="86"/></CheckBoxField>
 				<Button name="СканироватьДамп" id="76"><Type>UsualButton</Type><CommandName>Form.Command.СканироватьДамп</CommandName><ExtendedTooltip name="СканироватьДампРасширеннаяПодсказка" id="77"/></Button>
 				<Button name="СканироватьДампСИсходниками" id="80"><Type>UsualButton</Type><CommandName>Form.Command.СканироватьДампСИсходниками</CommandName><ExtendedTooltip name="СканироватьДампСИсходникамиРасширеннаяПодсказка" id="81"/></Button>
 			</ChildItems>
@@ -96,6 +97,7 @@
 		<Attribute name="ИмяБазы" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Имя базы / каталог</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
 		<Attribute name="КаталогКастомногоДампа" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Каталог кастомного XML-дампа</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
 		<Attribute name="КаталогТиповогоДампа" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Каталог типового XML-дампа</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="ИгнорироватьФормыПриСканированииДампов" id="11"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Игнорировать UI-формы</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПроверитьПодключение" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить подключение</v8:content></v8:item></Title><Action>ПроверитьПодключение</Action></Command>
