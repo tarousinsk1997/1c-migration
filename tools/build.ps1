@@ -119,12 +119,90 @@ if ($null -eq $restorePredefinedAction -or
     $restorePredefinedAction.InnerText -ne 'ВосстановитьПредопределенныеДанные') {
     throw 'На основной форме отсутствует отдельная команда восстановления предопределённых данных.'
 }
+$referenceShellsCommand = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='СозданиеСсылочныхОбъектов']")
+$referenceShellsAction = if ($null -ne $referenceShellsCommand) {
+    $referenceShellsCommand.SelectSingleNode("*[local-name()='Action']")
+} else {
+    $null
+}
+if ($null -eq $referenceShellsAction -or
+    $referenceShellsAction.InnerText -ne 'СозданиеСсылочныхОбъектов') {
+    throw 'Первая записывающая фаза не подключена к форме.'
+}
+$requiredWriteCommands = @{
+    'ЗаполнениеОбъектов' = 'ЗаполнениеОбъектов'
+    'ПереносКонстант' = 'ПереносКонстант'
+    'ПродоваяМиграция' = 'ПродоваяМиграция'
+}
+foreach ($writeCommandName in $requiredWriteCommands.Keys) {
+    $writeCommand = $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='$writeCommandName']")
+    $writeAction = if ($null -ne $writeCommand) {
+        $writeCommand.SelectSingleNode("*[local-name()='Action']")
+    } else {
+        $null
+    }
+    if ($null -eq $writeAction -or
+        $writeAction.InnerText -ne $requiredWriteCommands[$writeCommandName]) {
+        throw "Записывающая команда $writeCommandName не подключена к собственной процедуре формы."
+    }
+}
+$fullTestCommand = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='ПолныйТест']")
+$fullTestAction = if ($null -ne $fullTestCommand) {
+    $fullTestCommand.SelectSingleNode("*[local-name()='Action']")
+} else {
+    $null
+}
+if ($null -eq $fullTestAction -or $fullTestAction.InnerText -ne 'ПолныйТест') {
+    throw 'На основной форме отсутствует команда «Полный тест».'
+}
+$requiredDiagnosticCommands = @(
+    'СостояниеРегистров',
+    'РегистрацияИзменений',
+    'Нумерация'
+)
+foreach ($requiredDiagnosticCommand in $requiredDiagnosticCommands) {
+    $diagnosticCommand = $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='$requiredDiagnosticCommand']")
+    $diagnosticAction = if ($null -ne $diagnosticCommand) {
+        $diagnosticCommand.SelectSingleNode("*[local-name()='Action']")
+    } else {
+        $null
+    }
+    if ($null -eq $diagnosticAction -or
+        $diagnosticAction.InnerText -ne $requiredDiagnosticCommand) {
+        throw "На основной форме отсутствует отдельная диагностическая команда $requiredDiagnosticCommand."
+    }
+}
 if ($null -eq $lightDryRunAction -or
     $lightDryRunAction.InnerText -ne 'ОблегченнаяПроверкаЗначений') {
     throw 'На основной форме отсутствует отдельная команда облегченного dry-run.'
 }
 
 $formModuleText = Get-Content -LiteralPath $formModule -Raw -Encoding UTF8
+if ($formModuleText -notmatch 'ПолныйТестНаСервере\(КаталогПолногоТеста\)' -or
+    $formModuleText -notmatch 'СформироватьСтрокуСоединенияИсточника\(\),\s*КаталогПолногоТеста' -or
+    $formModuleText -notmatch 'Не Результат\.ЕстьОшибки,\s*Истина\)') {
+    throw 'Полный тест формы не включает потоковые фазовые журналы и компактный итог без дублей.'
+}
+$diagnosticRows = @(
+    $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']//*[local-name()='UsualGroup' and @name='ДиагностикиСтрока1']"),
+    $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']//*[local-name()='UsualGroup' and @name='ДиагностикиСтрока2']")
+)
+if ($diagnosticRows -contains $null) {
+    throw 'Диагностические кнопки не разложены по строкам.'
+}
+foreach ($diagnosticRow in $diagnosticRows) {
+    $buttonsInRow = @($diagnosticRow.SelectNodes(
+        "./*[local-name()='ChildItems']/*[local-name()='Button']"))
+    if ($buttonsInRow.Count -gt 7) {
+        throw "В строке диагностик $($diagnosticRow.name) больше семи кнопок."
+    }
+}
 $allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
     ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 }) -join "`n"
 $directNewPropertyPattern = 'Новый\s+[\p{L}\p{N}_]+\([^()\r\n;]*\)\s*\.'
@@ -208,6 +286,54 @@ $requiredDumpModuleMarkers = @(
     'ПодготовитьОбъектыПредопределенныхДанных',
     'ПолучитьСостояниеПредопределенныхДанных',
     'КоличествоЧастичноЗаполненныхОбъектов',
+    'ПолучитьКаноническоеИмяПредопределенныхДанныхИсточника',
+    'Источник.GetPredefinedValueFullName(СсылкаИсточника)',
+    '.ДвиженияССубконто',
+    'СубконтоРегистраБухгалтерии',
+    'ЕстьОшибкиФазы',
+    'независимые read-only фазы будут продолжены',
+    'ИсточникДиагностическогоПрогона = ПодключитьсяКИсточнику(',
+    'ПолучитьИлиОткрытьИсточник',
+    'ОткрытьИсточникДляДиагностики',
+    'ИсточникДиагностическойФазы',
+    'Процедура ПолныйТест',
+    'Процедура СостояниеРегистров',
+    'Процедура РегистрацияИзменений',
+    'Процедура Нумерация',
+    'XMLRoundtripПроверено',
+    'ДвоичныхДанныхSHA256Проверено',
+    'ВычислитьSHA256ДвоичныхДанных',
+    'Выборка.Settings',
+    'COM-соединение с источником открыто один раз',
+    '"Inventory"',
+    'СоздатьТаблицуПакетовЗаписи',
+    'СоздатьКонтекстЗаписывающихФаз',
+    'СоздатьТаблицуСостоянияРегистров',
+    'ВыполнитьДиагностикуСостоянияРегистров',
+    'GetTotalsUsing()',
+    'ПолучитьИспользованиеИтогов()',
+    'GetMinTotalsPeriod()',
+    'ПолучитьМинимальныйПериодРассчитанныхИтогов()',
+    'ПолучитьМаксимальныйПериодРассчитанныхИтогов()',
+    '"RegisterState"',
+    'СоздатьТаблицуРегистрацииИзменений',
+    'ВыполнитьДиагностикуРегистрацииИзменений',
+    'Источник.ExchangePlans.SelectChanges(',
+    'ВыборкаИзменений.Get()',
+    'УдалениеОбъекта',
+    '"ExchangeChanges"',
+    'СоздатьТаблицуСостоянияНумерации',
+    'ВыполнитьДиагностикуНумерации',
+    'внутренний следующий номер не запрашивался',
+    '"Numbering"',
+    'ПроверитьВложенноеЗначениеХранилища',
+    'ВыполнитьСамопроверкуВложенногоХранилищаЗначения',
+    'ЗначениеВСтрокуВнутр(Значение)',
+    'КонтрольнаяСуммаИсточник',
+    'ЗаписьРазрешена',
+    'ВосстановитьЧастичноЗаполненныеПредопределенныеДанные',
+    'ОбновлениеИнформационнойБазы.УдалитьДанные',
+    'ПроверитьПолнотуПредопределенныхДанных',
     'Менеджер.УстановитьОбновлениеПредопределенныхДанных(',
     'Менеджер.УстановитьИнициализациюПредопределенныхДанных(Ложь)',
     'ИнициализироватьПредопределенныеДанные()',
@@ -216,7 +342,7 @@ $requiredDumpModuleMarkers = @(
     'Метаданные.ПланыВидовРасчета',
     'УстановитьПривилегированныйРежим(Истина)',
     'УстановитьПривилегированныйРежим(Ложь)',
-    'Для проверки запустите отдельную диагностику'
+    'Для контроля сопоставления с источником запустите отдельную диагностику'
 )
 foreach ($requiredMarker in $requiredDumpModuleMarkers) {
     if (-not $allModuleText.Contains($requiredMarker)) {
@@ -251,7 +377,10 @@ if (-not $allModuleText.Contains('<redacted-raw-user-data>') -or
 }
 
 New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
-Remove-Item -LiteralPath $output -Force -ErrorAction SilentlyContinue
+$candidateOutput = [System.IO.Path]::Combine(
+    $buildDirectory,
+    [System.IO.Path]::GetFileNameWithoutExtension($output) + '.candidate.epf')
+Remove-Item -LiteralPath $candidateOutput -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue
 
 $arguments = @(
@@ -261,16 +390,19 @@ $arguments = @(
     '/DisableStartupDialogs'
     '/LoadExternalDataProcessorOrReportFromFiles'
     $source
-    $output
+    $candidateOutput
     "/Out$log"
 )
 
 $process = Start-Process -FilePath $Platform -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden
 $details = if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Raw } else { '' }
 $logHasErrors = $details -match '(?im)Ошибка загрузки|Неверное свойство|Неизвестная версия|Ожидается символ'
-if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $output -PathType Leaf) -or $logHasErrors) {
+if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $candidateOutput -PathType Leaf) -or $logHasErrors) {
+    Remove-Item -LiteralPath $candidateOutput -Force -ErrorAction SilentlyContinue
     throw "Designer не собрал обработку (код $($process.ExitCode)).`n$details"
 }
+
+Move-Item -LiteralPath $candidateOutput -Destination $output -Force
 
 Write-Output $output
 

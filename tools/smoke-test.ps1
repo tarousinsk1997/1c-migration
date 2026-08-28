@@ -100,6 +100,12 @@ $referenceMap = Invoke-COMMethod $processor 'СоздатьТаблицуКар�
 $staticValueMap = Invoke-COMMethod $processor 'СоздатьТаблицуКартыСтатическихЗначений'
 $valueCheck = Invoke-COMMethod $processor 'СоздатьТаблицуПроверкиЗначений'
 $checkpoints = Invoke-COMMethod $processor 'СоздатьТаблицуКонтрольныхТочек'
+$writeBatches = Invoke-COMMethod $processor 'СоздатьТаблицуПакетовЗаписи'
+$registerState = Invoke-COMMethod $processor 'СоздатьТаблицуСостоянияРегистров'
+$exchangeChanges = Invoke-COMMethod $processor 'СоздатьТаблицуРегистрацииИзменений'
+$numberingState = Invoke-COMMethod $processor 'СоздатьТаблицуСостоянияНумерации'
+$writeContext = Invoke-COMMethod $processor 'СоздатьКонтекстЗаписывающихФаз' @('smoke-token')
+$valueStorageSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуВложенногоХранилищаЗначения'
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
 $policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
 $connectors = Invoke-COMMethod $processor 'ПолучитьПорядокCOMСоединителей' @('Unknown.COMConnector')
@@ -115,6 +121,10 @@ $referenceMapColumns = Get-COMProperty $referenceMap 'Columns'
 $staticValueMapColumns = Get-COMProperty $staticValueMap 'Columns'
 $valueCheckColumns = Get-COMProperty $valueCheck 'Columns'
 $checkpointColumns = Get-COMProperty $checkpoints 'Columns'
+$writeBatchColumns = Get-COMProperty $writeBatches 'Columns'
+$registerStateColumns = Get-COMProperty $registerState 'Columns'
+$exchangeChangesColumns = Get-COMProperty $exchangeChanges 'Columns'
+$numberingStateColumns = Get-COMProperty $numberingState 'Columns'
 
 $result = [pscustomobject]@{
     MappingColumns = Invoke-COMMethod $mappingColumns 'Count'
@@ -125,12 +135,27 @@ $result = [pscustomobject]@{
     StaticValueMapColumns = Invoke-COMMethod $staticValueMapColumns 'Count'
     ValueCheckColumns = Invoke-COMMethod $valueCheckColumns 'Count'
     CheckpointColumns = Invoke-COMMethod $checkpointColumns 'Count'
+    WriteBatchColumns = Invoke-COMMethod $writeBatchColumns 'Count'
+    RegisterStateColumns = Invoke-COMMethod $registerStateColumns 'Count'
+    ExchangeChangesColumns = Invoke-COMMethod $exchangeChangesColumns 'Count'
+    NumberingStateColumns = Invoke-COMMethod $numberingStateColumns 'Count'
+    ValueStorageSelfTestStorages = Get-COMProperty $valueStorageSelfTest 'ХранилищПроверено'
+    ValueStorageSelfTestNested = Get-COMProperty $valueStorageSelfTest 'ВложенныхЗначенийПроверено'
+    ValueStorageSelfTestBinarySHA256 = Get-COMProperty $valueStorageSelfTest 'ДвоичныхДанныхSHA256Проверено'
+    WriteContextAllowed = Get-COMProperty $writeContext 'ЗаписьРазрешена'
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
-    $result.MigrationPhases -ne 10 -or $result.ReferenceMapColumns -ne 7 -or
-    $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 6 -or
-    $result.CheckpointColumns -ne 7) {
+    $result.MigrationPhases -ne 20 -or $result.ReferenceMapColumns -ne 7 -or
+    $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 12 -or
+    $result.CheckpointColumns -ne 7 -or $result.WriteBatchColumns -ne 16 -or
+    $result.RegisterStateColumns -ne 16 -or
+    $result.ExchangeChangesColumns -ne 11 -or
+    $result.NumberingStateColumns -ne 11 -or
+    $result.ValueStorageSelfTestStorages -ne 2 -or
+    $result.ValueStorageSelfTestNested -lt 9 -or
+    $result.ValueStorageSelfTestBinarySHA256 -ne 1 -or
+    $result.WriteContextAllowed) {
     throw "Runtime-smoke test вернул неожиданную структуру: $($result | ConvertTo-Json -Compress)"
 }
 
@@ -152,6 +177,21 @@ if ($systemDataLogText -notmatch '"details"' -or
     throw 'Информационные события системной диагностики не сохранили поле details.'
 }
 
+# Повторяем серверный путь отдельной кнопки формы: один свежий источник
+# передается в preflight и выбранную фазу, не пересекая границу клиент/сервер.
+$singlePhaseSource = Invoke-COMMethod $processor 'ОткрытьИсточникДляДиагностики' @(
+    $connectionString, '', '', $COMConnector)
+$singlePhaseMapping = Invoke-COMMethod $processor 'СоздатьТаблицуСоответствий'
+$singlePhasePreflight = Invoke-COMMethod $processor 'ВыполнитьПредварительныйАнализ' @(
+    $connectionString, '', '', $COMConnector, $singlePhaseMapping, $singlePhaseSource)
+$singlePhaseSystemData = Invoke-COMMethod $processor 'ВыполнитьДиагностикуСистемныхДанных' @(
+    $connectionString, '', '', $COMConnector, $singlePhaseSource)
+if ((Get-COMProperty $singlePhasePreflight 'ЕстьОшибки') -or
+    (Get-COMProperty $singlePhaseSystemData 'ЕстьОшибки') -or
+    (Get-COMProperty $singlePhaseSystemData 'Проверено') -ne 7) {
+    throw 'Отдельная диагностическая фаза не смогла переиспользовать один явно переданный COM-источник.'
+}
+
 $connectionProbe = Invoke-COMMethod $processor 'ВыполнитьДиагностикуПодключения' @(
     $connectionString, '', '', '', $COMConnector)
 $connectionProbeJournal = Get-COMProperty $connectionProbe 'Журнал'
@@ -164,8 +204,21 @@ if ($connectionLogText -notmatch 'ВерсияКонфигурацииИсточ
 }
 
 if ((Get-COMProperty $migrationParameters 'РазмерПорции') -le 0 -or
-    -not (Get-COMProperty $migrationParameters 'ОстанавливатьПослеОшибкиФазы')) {
+    (Get-COMProperty $migrationParameters 'ОстанавливатьПослеОшибкиФазы')) {
     throw 'Нарушены безопасные параметры многофазной миграции.'
+}
+
+# Публичная записывающая фаза обязана отказаться от записи, если источник и
+# текущая база совпадают. Этот probe не изменяет данные и одновременно
+# подтверждает доступность runtime API проверки строки соединения.
+$writeGuardLogDirectory = Join-Path ([System.IO.Path]::GetTempPath()) '1c-migrator-write-guard'
+$writeGuardContext = Invoke-COMMethod $processor 'ВыполнитьСозданиеСсылочныхОбъектов' @(
+    $connectionString, '', '', $COMConnector, $mapping, '', $writeGuardLogDirectory)
+if (-not (Get-COMProperty $writeGuardContext 'ЕстьОшибки') -or
+    (Get-COMProperty $writeGuardContext 'ЗаписьРазрешена') -or
+    (Get-COMProperty $writeGuardContext 'СтрокСоздано') -ne 0 -or
+    (Get-COMProperty $writeGuardContext 'ОшибкаЗапуска') -notmatch 'источник совпадает') {
+    throw 'Защита записывающей фазы не заблокировала запись источника в самого себя.'
 }
 
 if ($fileConnectionProbe -ne 'File="C:\Bases\Quoted Path";' -or
@@ -200,7 +253,7 @@ if ($FullPreflight) {
     if (-not (Get-COMProperty $diagnostic 'РежимТолькоЧтение') -or
         -not (Get-COMProperty $diagnostic 'ГотовностьКЗаписывающимФазам') -or
         (Get-COMProperty $diagnostic 'ЕстьОшибки')) {
-        throw 'Read-only диагностический прогон на идентичной конфигурации завершился ошибкой.'
+        throw 'Полный тест на идентичной конфигурации завершился ошибкой.'
     }
 
     $preflight = Get-COMProperty $diagnostic 'ПредварительныйАнализ'
@@ -226,7 +279,8 @@ if ($FullPreflight) {
     for ($fileIndex = 0; $fileIndex -lt $clientLogFileCount; $fileIndex++) {
         $clientLogFile = Invoke-COMMethod $clientLogFiles 'Get' @($fileIndex)
         $clientLogFileName = Get-COMProperty $clientLogFile 'ИмяФайла'
-        if ($clientLogFileName.StartsWith('00-diagnostic-compact-')) {
+        $isCompactLog = $clientLogFileName.StartsWith('00-diagnostic-compact-')
+        if ($isCompactLog) {
             $compactLogFound = $true
         }
         if ($clientLogFileName -match '[\\/]' -or $clientLogFileName -match '\.\.') {
@@ -234,7 +288,8 @@ if ($FullPreflight) {
         }
         $clientLogLines = Get-COMProperty $clientLogFile 'Строки'
         $clientLogLineCount = Invoke-COMMethod $clientLogLines 'Count'
-        if ($clientLogLineCount -lt 3) {
+        $minimumLineCount = if ($isCompactLog) { 2 } else { 3 }
+        if ($clientLogLineCount -lt $minimumLineCount) {
             throw "Клиентский JSONL-файл неполон: $clientLogFileName"
         }
         for ($lineIndex = 0; $lineIndex -lt $clientLogLineCount; $lineIndex++) {
@@ -245,6 +300,10 @@ if ($FullPreflight) {
             }
             if ($lineIndex -eq 0 -and $parsedClientLogLine.writer -ne 'client') {
                 throw "В заголовке клиентского журнала отсутствует writer=client: $clientLogFileName"
+            }
+            if ($isCompactLog -and $parsedClientLogLine.type -eq 'event' -and
+                $parsedClientLogLine.level -eq 'Информация') {
+                throw "Компактный журнал содержит подробное информационное событие: $clientLogFileName"
             }
         }
     }
@@ -336,20 +395,55 @@ if ($FullPreflight) {
     $requiredPrefixes = @(
         '00-diagnostic-summary-', '00-diagnostic-events-', '02-preflight-',
         '03-static-values-', '04-predefined-references-', '05-inventory-', '05-system-data-',
+        '05-register-state-', '05-exchange-changes-', '05-numbering-',
         '06-data-dry-run-')
     foreach ($requiredPrefix in $requiredPrefixes) {
         if (-not ($logFiles.Name | Where-Object { $_.StartsWith($requiredPrefix) })) {
             throw "В комплекте журналов отсутствует файл с префиксом $requiredPrefix"
         }
     }
+    $eventSources = @{}
+    $duplicateEventCount = 0
+    $sharedConnectionEventCount = 0
     foreach ($logFile in $logFiles) {
         $logLines = Get-Content -LiteralPath $logFile.FullName -Encoding UTF8
         if ($logLines.Count -lt 3) {
             throw "Фазовый JSONL-журнал неполон: $($logFile.FullName)"
         }
-        foreach ($logLine in $logLines) {
-            $null = $logLine | ConvertFrom-Json
+        $liveHeader = $logLines[0] | ConvertFrom-Json
+        if ($liveHeader.writer -ne 'server-live') {
+            throw "В заголовке потокового журнала отсутствует writer=server-live: $($logFile.FullName)"
         }
+        foreach ($logLine in $logLines) {
+            $logRecord = $logLine | ConvertFrom-Json
+            if ($logRecord.type -eq 'event') {
+                $eventSignature = @(
+                    $logRecord.phase,
+                    $logRecord.level,
+                    $logRecord.metadataObject,
+                    $logRecord.objectKey,
+                    $logRecord.message,
+                    $logRecord.details
+                ) -join ([char]31)
+                if ($eventSources.ContainsKey($eventSignature)) {
+                    if ($eventSources[$eventSignature] -ne $logFile.FullName) {
+                        $duplicateEventCount++
+                    }
+                } else {
+                    $eventSources[$eventSignature] = $logFile.FullName
+                }
+                if ($logRecord.phase -eq 'ПолныйТест' -and
+                    $logRecord.details -match 'COM-соединение с источником открыто один раз') {
+                    $sharedConnectionEventCount++
+                }
+            }
+        }
+    }
+    if ($duplicateEventCount -ne 0) {
+        throw "Комплект журналов содержит бесполезные межфайловые дубли событий: $duplicateEventCount"
+    }
+    if ($sharedConnectionEventCount -ne 1) {
+        throw "Полный тест не подтвердил единственное общее COM-соединение: событий=$sharedConnectionEventCount"
     }
     Remove-Item -LiteralPath $logProbe -Recurse -Force
 

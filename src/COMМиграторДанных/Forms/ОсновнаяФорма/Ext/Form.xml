@@ -57,29 +57,40 @@
 				<Button name="ВыгрузитьФормыИМакеты" id="89"><Type>UsualButton</Type><CommandName>Form.Command.ВыгрузитьФормыИМакеты</CommandName><ExtendedTooltip name="ВыгрузитьФормыИМакетыРасширеннаяПодсказка" id="90"/></Button>
 			</ChildItems>
 		</UsualGroup>
-		<UsualGroup name="Диагностики" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностики (без записи)</v8:content></v8:item></Title><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="ДиагностикиРасширеннаяПодсказка" id="16"/>
+		<UsualGroup name="Диагностики" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностики (без записи)</v8:content></v8:item></Title><Group>Vertical</Group><Behavior>Usual</Behavior><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="ДиагностикиРасширеннаяПодсказка" id="16"/>
 			<ChildItems>
-				<Button name="ПроверитьПодключение" id="17"><Type>UsualButton</Type><CommandName>Form.Command.ПроверитьПодключение</CommandName><ExtendedTooltip name="ПроверитьПодключениеРасширеннаяПодсказка" id="18"/></Button>
-				<Button name="ПроверитьРасширения" id="82"><Type>UsualButton</Type><CommandName>Form.Command.ПроверитьРасширения</CommandName><ExtendedTooltip name="ПроверитьРасширенияРасширеннаяПодсказка" id="83"/></Button>
-				<Button name="АнализМетаданных" id="19"><Type>UsualButton</Type><CommandName>Form.Command.АнализМетаданных</CommandName><ExtendedTooltip name="АнализМетаданныхРасширеннаяПодсказка" id="20"/></Button>
-				<Button name="СтатическиеЗначения" id="29"><Type>UsualButton</Type><CommandName>Form.Command.СтатическиеЗначения</CommandName><ExtendedTooltip name="СтатическиеЗначенияРасширеннаяПодсказка" id="30"/></Button>
-				<Button name="ПредопределенныеСсылки" id="31"><Type>UsualButton</Type><CommandName>Form.Command.ПредопределенныеСсылки</CommandName><ExtendedTooltip name="ПредопределенныеСсылкиРасширеннаяПодсказка" id="32"/></Button>
-				<Button name="Инвентаризация" id="33"><Type>UsualButton</Type><CommandName>Form.Command.Инвентаризация</CommandName><ExtendedTooltip name="ИнвентаризацияРасширеннаяПодсказка" id="34"/></Button>
-				<Button name="СистемныеДанные" id="87"><Type>UsualButton</Type><CommandName>Form.Command.СистемныеДанные</CommandName><ExtendedTooltip name="СистемныеДанныеРасширеннаяПодсказка" id="88"/></Button>
-				<Button name="ОблегченнаяПроверкаЗначений" id="78"><Type>UsualButton</Type><CommandName>Form.Command.ОблегченнаяПроверкаЗначений</CommandName><ExtendedTooltip name="ОблегченнаяПроверкаЗначенийРасширеннаяПодсказка" id="79"/></Button>
-				<Button name="ПроверкаЗначений" id="35"><Type>UsualButton</Type><CommandName>Form.Command.ПроверкаЗначений</CommandName><ExtendedTooltip name="ПроверкаЗначенийРасширеннаяПодсказка" id="36"/></Button>
-				<Button name="ДиагностическийПрогон" id="27"><Type>UsualButton</Type><CommandName>Form.Command.ДиагностическийПрогон</CommandName><ExtendedTooltip name="ДиагностическийПрогонРасширеннаяПодсказка" id="28"/></Button>
+				<UsualGroup name="ДиагностикиСтрока1" id="99"><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>None</Representation><ShowTitle>false</ShowTitle><ExtendedTooltip name="ДиагностикиСтрока1РасширеннаяПодсказка" id="100"/>
+					<ChildItems>
+						<Button name="ПроверитьПодключение" id="17"><Type>UsualButton</Type><CommandName>Form.Command.ПроверитьПодключение</CommandName><ExtendedTooltip name="ПроверитьПодключениеРасширеннаяПодсказка" id="18"/></Button>
+						<Button name="ПроверитьРасширения" id="82"><Type>UsualButton</Type><CommandName>Form.Command.ПроверитьРасширения</CommandName><ExtendedTooltip name="ПроверитьРасширенияРасширеннаяПодсказка" id="83"/></Button>
+						<Button name="АнализМетаданных" id="19"><Type>UsualButton</Type><CommandName>Form.Command.АнализМетаданных</CommandName><ExtendedTooltip name="АнализМетаданныхРасширеннаяПодсказка" id="20"/></Button>
+						<Button name="СтатическиеЗначения" id="29"><Type>UsualButton</Type><CommandName>Form.Command.СтатическиеЗначения</CommandName><ExtendedTooltip name="СтатическиеЗначенияРасширеннаяПодсказка" id="30"/></Button>
+						<Button name="ПредопределенныеСсылки" id="31"><Type>UsualButton</Type><CommandName>Form.Command.ПредопределенныеСсылки</CommandName><ExtendedTooltip name="ПредопределенныеСсылкиРасширеннаяПодсказка" id="32"/></Button>
+						<Button name="СистемныеДанные" id="87"><Type>UsualButton</Type><CommandName>Form.Command.СистемныеДанные</CommandName><ExtendedTooltip name="СистемныеДанныеРасширеннаяПодсказка" id="88"/></Button>
+						<Button name="СостояниеРегистров" id="93"><Type>UsualButton</Type><CommandName>Form.Command.СостояниеРегистров</CommandName><ExtendedTooltip name="СостояниеРегистровРасширеннаяПодсказка" id="94"/></Button>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ДиагностикиСтрока2" id="101"><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>None</Representation><ShowTitle>false</ShowTitle><ExtendedTooltip name="ДиагностикиСтрока2РасширеннаяПодсказка" id="102"/>
+					<ChildItems>
+						<Button name="РегистрацияИзменений" id="95"><Type>UsualButton</Type><CommandName>Form.Command.РегистрацияИзменений</CommandName><ExtendedTooltip name="РегистрацияИзмененийРасширеннаяПодсказка" id="96"/></Button>
+						<Button name="Нумерация" id="97"><Type>UsualButton</Type><CommandName>Form.Command.Нумерация</CommandName><ExtendedTooltip name="НумерацияРасширеннаяПодсказка" id="98"/></Button>
+						<Button name="Инвентаризация" id="33"><Type>UsualButton</Type><CommandName>Form.Command.Инвентаризация</CommandName><ExtendedTooltip name="ИнвентаризацияРасширеннаяПодсказка" id="34"/></Button>
+						<Button name="ОблегченнаяПроверкаЗначений" id="78"><Type>UsualButton</Type><CommandName>Form.Command.ОблегченнаяПроверкаЗначений</CommandName><ExtendedTooltip name="ОблегченнаяПроверкаЗначенийРасширеннаяПодсказка" id="79"/></Button>
+						<Button name="ПроверкаЗначений" id="35"><Type>UsualButton</Type><CommandName>Form.Command.ПроверкаЗначений</CommandName><ExtendedTooltip name="ПроверкаЗначенийРасширеннаяПодсказка" id="36"/></Button>
+						<Button name="ПолныйТест" id="27"><Type>UsualButton</Type><CommandName>Form.Command.ПолныйТест</CommandName><ExtendedTooltip name="ПолныйТестРасширеннаяПодсказка" id="28"/></Button>
+					</ChildItems>
+				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="ФазыМиграции" id="37"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Фазы миграции (запись)</v8:content></v8:item></Title><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>StrongSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="ФазыМиграцииРасширеннаяПодсказка" id="38"/>
 			<ChildItems>
 				<Button name="ВосстановитьПредопределенныеДанные" id="91"><Type>UsualButton</Type><CommandName>Form.Command.ВосстановитьПредопределенныеДанные</CommandName><ExtendedTooltip name="ВосстановитьПредопределенныеДанныеРасширеннаяПодсказка" id="92"/></Button>
-				<Button name="СозданиеСсылочныхОбъектов" id="39"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.СозданиеСсылочныхОбъектов</CommandName><ExtendedTooltip name="СозданиеСсылочныхОбъектовРасширеннаяПодсказка" id="40"/></Button>
-				<Button name="ЗаполнениеОбъектов" id="41"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.ЗаполнениеОбъектов</CommandName><ExtendedTooltip name="ЗаполнениеОбъектовРасширеннаяПодсказка" id="42"/></Button>
-				<Button name="ПереносКонстант" id="43"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.ПереносКонстант</CommandName><ExtendedTooltip name="ПереносКонстантРасширеннаяПодсказка" id="44"/></Button>
+				<Button name="СозданиеСсылочныхОбъектов" id="39"><Type>UsualButton</Type><CommandName>Form.Command.СозданиеСсылочныхОбъектов</CommandName><ExtendedTooltip name="СозданиеСсылочныхОбъектовРасширеннаяПодсказка" id="40"/></Button>
+				<Button name="ЗаполнениеОбъектов" id="41"><Type>UsualButton</Type><CommandName>Form.Command.ЗаполнениеОбъектов</CommandName><ExtendedTooltip name="ЗаполнениеОбъектовРасширеннаяПодсказка" id="42"/></Button>
+				<Button name="ПереносКонстант" id="43"><Type>UsualButton</Type><CommandName>Form.Command.ПереносКонстант</CommandName><ExtendedTooltip name="ПереносКонстантРасширеннаяПодсказка" id="44"/></Button>
 				<Button name="ПереносРегистров" id="45"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.ПереносРегистров</CommandName><ExtendedTooltip name="ПереносРегистровРасширеннаяПодсказка" id="46"/></Button>
 				<Button name="ИтоговаяВалидация" id="47"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.ИтоговаяВалидация</CommandName><ExtendedTooltip name="ИтоговаяВалидацияРасширеннаяПодсказка" id="48"/></Button>
-				<Button name="ПродоваяМиграция" id="49"><Type>UsualButton</Type><Enabled>false</Enabled><CommandName>Form.Command.ПродоваяМиграция</CommandName><ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/></Button>
+				<Button name="ПродоваяМиграция" id="49"><Type>UsualButton</Type><CommandName>Form.Command.ПродоваяМиграция</CommandName><ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/></Button>
 			</ChildItems>
 		</UsualGroup>
 		<InputField name="Протокол" id="21"><DataPath>Протокол</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Протокол</v8:content></v8:item></Title><MultiLine>true</MultiLine><Height>24</Height><ReadOnly>true</ReadOnly><ContextMenu name="ПротоколКонтекстноеМеню" id="22"/><ExtendedTooltip name="ПротоколРасширеннаяПодсказка" id="23"/></InputField>
@@ -104,27 +115,30 @@
 	</Attributes>
 	<Commands>
 		<Command name="ПроверитьПодключение" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить подключение</v8:content></v8:item></Title><Action>ПроверитьПодключение</Action></Command>
-		<Command name="АнализМетаданных" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Анализ метаданных</v8:content></v8:item></Title><Action>АнализМетаданных</Action></Command>
-		<Command name="ДиагностическийПрогон" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностический прогон (без записи)</v8:content></v8:item></Title><Action>ДиагностическийПрогон</Action></Command>
-		<Command name="СтатическиеЗначения" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Статические значения</v8:content></v8:item></Title><Action>СтатическиеЗначения</Action></Command>
-		<Command name="ПредопределенныеСсылки" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Предопределенные ссылки</v8:content></v8:item></Title><Action>ПредопределенныеСсылки</Action></Command>
-		<Command name="Инвентаризация" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Инвентаризация</v8:content></v8:item></Title><Action>Инвентаризация</Action></Command>
-		<Command name="ПроверкаЗначений" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Dry-run данных</v8:content></v8:item></Title><Action>ПроверкаЗначений</Action></Command>
-		<Command name="СозданиеСсылочныхОбъектов" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>1. Ссылочные объекты</v8:content></v8:item></Title><Action>НедоступнаяФазаМиграции</Action></Command>
-		<Command name="ЗаполнениеОбъектов" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>2. Заполнение объектов</v8:content></v8:item></Title><Action>НедоступнаяФазаМиграции</Action></Command>
-		<Command name="ПереносКонстант" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>3. Константы</v8:content></v8:item></Title><Action>НедоступнаяФазаМиграции</Action></Command>
+		<Command name="АнализМетаданных" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>0. Анализ метаданных</v8:content></v8:item></Title><Action>АнализМетаданных</Action></Command>
+		<Command name="ПолныйТест" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Полный тест (без записи)</v8:content></v8:item></Title><Action>ПолныйТест</Action></Command>
+		<Command name="СтатическиеЗначения" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>1. Статические значения</v8:content></v8:item></Title><Action>СтатическиеЗначения</Action></Command>
+		<Command name="ПредопределенныеСсылки" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>2. Предопределенные ссылки</v8:content></v8:item></Title><Action>ПредопределенныеСсылки</Action></Command>
+		<Command name="Инвентаризация" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>7. Инвентаризация</v8:content></v8:item></Title><Action>Инвентаризация</Action></Command>
+		<Command name="ПроверкаЗначений" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>8б. Полный dry-run данных</v8:content></v8:item></Title><Action>ПроверкаЗначений</Action></Command>
+		<Command name="СозданиеСсылочныхОбъектов" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>1. Оболочки ссылочных объектов</v8:content></v8:item></Title><Action>СозданиеСсылочныхОбъектов</Action></Command>
+		<Command name="ЗаполнениеОбъектов" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>2. Данные объектов</v8:content></v8:item></Title><Action>ЗаполнениеОбъектов</Action></Command>
+		<Command name="ПереносКонстант" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>3. Константы</v8:content></v8:item></Title><Action>ПереносКонстант</Action></Command>
 		<Command name="ПереносРегистров" id="11"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>4. Регистры</v8:content></v8:item></Title><Action>НедоступнаяФазаМиграции</Action></Command>
 		<Command name="ИтоговаяВалидация" id="12"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>5. Итоговая валидация</v8:content></v8:item></Title><Action>НедоступнаяФазаМиграции</Action></Command>
-		<Command name="ПродоваяМиграция" id="13"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продовая миграция</v8:content></v8:item></Title><Action>НедоступнаяФазаМиграции</Action></Command>
+		<Command name="ПродоваяМиграция" id="13"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Полный тест записи (базовый)</v8:content></v8:item></Title><Action>ПродоваяМиграция</Action></Command>
 		<Command name="ВыбратьКаталогЖурналов" id="14"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать папку…</v8:content></v8:item></Title><Action>ВыбратьКаталогЖурналов</Action></Command>
 		<Command name="ВыбратьКаталогКастомногоДампа" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать папку…</v8:content></v8:item></Title><Action>ВыбратьКаталогКастомногоДампа</Action></Command>
 		<Command name="ВыбратьКаталогТиповогоДампа" id="16"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать папку…</v8:content></v8:item></Title><Action>ВыбратьКаталогТиповогоДампа</Action></Command>
 		<Command name="СканироватьДамп" id="17"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: только пути</v8:content></v8:item></Title><Action>СканироватьДамп</Action></Command>
-		<Command name="ОблегченнаяПроверкаЗначений" id="18"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Облегченный dry-run (100 строк)</v8:content></v8:item></Title><Action>ОблегченнаяПроверкаЗначений</Action></Command>
+		<Command name="ОблегченнаяПроверкаЗначений" id="18"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>8а. Облегченный dry-run (100 строк)</v8:content></v8:item></Title><Action>ОблегченнаяПроверкаЗначений</Action></Command>
 		<Command name="СканироватьДампСИсходниками" id="19"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: с исходниками</v8:content></v8:item></Title><Action>СканироватьДампСИсходниками</Action></Command>
 		<Command name="ПроверитьРасширения" id="20"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить работу расширений</v8:content></v8:item></Title><Action>ПроверитьРасширения</Action></Command>
-		<Command name="СистемныеДанные" id="21"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Системные данные</v8:content></v8:item></Title><Action>СистемныеДанные</Action></Command>
+		<Command name="СистемныеДанные" id="21"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>3. Системные данные</v8:content></v8:item></Title><Action>СистемныеДанные</Action></Command>
 		<Command name="ВыгрузитьФормыИМакеты" id="22"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дельта: формы и макеты кастомных объектов</v8:content></v8:item></Title><Action>ВыгрузитьФормыИМакеты</Action></Command>
 		<Command name="ВосстановитьПредопределенныеДанные" id="23"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстановить предопределённые данные</v8:content></v8:item></Title><Action>ВосстановитьПредопределенныеДанные</Action></Command>
+		<Command name="СостояниеРегистров" id="24"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>4. Состояние итогов регистров</v8:content></v8:item></Title><Action>СостояниеРегистров</Action></Command>
+		<Command name="РегистрацияИзменений" id="25"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>5. Регистрация изменений</v8:content></v8:item></Title><Action>РегистрацияИзменений</Action></Command>
+		<Command name="Нумерация" id="26"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>6. Нумерация</v8:content></v8:item></Title><Action>Нумерация</Action></Command>
 	</Commands>
 </Form>
