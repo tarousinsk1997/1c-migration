@@ -81,8 +81,7 @@ if ($null -eq $objectType -or
 
 $requiredDumpAttributes = @(
     'КаталогКастомногоДампа',
-    'КаталогТиповогоДампа',
-    'ИгнорироватьФормыПриСканированииДампов'
+    'КаталогТиповогоДампа'
 )
 foreach ($requiredAttribute in $requiredDumpAttributes) {
     $attributeNode = $formDocument.SelectSingleNode(
@@ -90,6 +89,11 @@ foreach ($requiredAttribute in $requiredDumpAttributes) {
     if ($null -eq $attributeNode) {
         throw "На основной форме отсутствует реквизит сканирования дампа: $requiredAttribute"
     }
+}
+$obsoleteDumpFlag = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']/*[local-name()='Attributes']/*[local-name()='Attribute' and @name='ИгнорироватьФормыПриСканированииДампов']")
+if ($null -ne $obsoleteDumpFlag) {
+    throw 'Устаревший общий флаг UI конфликтует с четырьмя явными режимами сканирования.'
 }
 
 $requiredWriteResumeAttributes = @(
@@ -132,6 +136,26 @@ $dumpSourcesAction = if ($null -ne $dumpSourcesCommand) {
 if ($null -eq $dumpSourcesAction -or
     $dumpSourcesAction.InnerText -ne 'СканироватьДампСИсходниками') {
     throw 'На основной форме отсутствует команда дельты с исходниками.'
+}
+
+$requiredDumpCommands = @{
+    'СканироватьДамп' = 'СканироватьДамп'
+    'СканироватьДампСИсходниками' = 'СканироватьДампСИсходниками'
+    'ВыгрузитьЛогикуИДанные' = 'ВыгрузитьЛогикуИДанные'
+    'ВыгрузитьФормыИМакеты' = 'ВыгрузитьФормыИМакеты'
+}
+foreach ($dumpCommandName in $requiredDumpCommands.Keys) {
+    $dumpCommand = $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']/*[local-name()='Commands']/*[local-name()='Command' and @name='$dumpCommandName']")
+    $dumpAction = if ($null -ne $dumpCommand) {
+        $dumpCommand.SelectSingleNode("*[local-name()='Action']")
+    } else {
+        $null
+    }
+    if ($null -eq $dumpAction -or
+        $dumpAction.InnerText -ne $requiredDumpCommands[$dumpCommandName]) {
+        throw "Команда клиентского сканирования $dumpCommandName не подключена к форме."
+    }
 }
 
 $lightDryRunCommand = $formDocument.SelectSingleNode(
@@ -376,21 +400,28 @@ if ($unsupportedThinClientCalls.Count -gt 0) {
 if ($formModuleText -match '(?im)^\s*Заголовок\s*=\s*Новый\s+') {
     throw 'Локальная переменная Заголовок конфликтует со стандартным свойством управляемой формы.'
 }
+if ($formModuleText.Contains('РассчитатьSHA256ДвоичныхДанныхНаСервере')) {
+    throw 'Клиентский сканер дампов не должен отправлять локальные файлы на сервер ради SHA-256.'
+}
 $requiredDumpModuleMarkers = @(
     'Асинх Процедура СканироватьДамп',
     'Асинх Процедура СканироватьДампСИсходниками',
+    'Асинх Процедура ВыгрузитьЛогикуИДанные',
     'Асинх Процедура ВыгрузитьФормыИМакеты',
     'СформироватьЖурналДельтыДамповНаКлиенте',
     'УровеньСжатияZIP.Максимальный',
-    'all-differences-paths-only',
-    'all-differences-with-sources',
+    'paths-only',
+    'all-sources',
+    'logic-and-data',
+    'forms-and-templates',
     'typical/<path>; custom/<path>',
     '#Если ТолстыйКлиентУправляемоеПриложение Или ТолстыйКлиентОбычноеПриложение Тогда',
-    'thin-client-binary-to-server',
+    'thin-client-omitted-no-server-calls',
     'containsSourceCode',
     'requiresSourceExtraction',
-    'scannerVersion", "1.5.0-own-object-forms',
+    'scannerVersion", "1.7.0-four-client-modes',
     'formsExcluded',
+    'templatesExcluded',
     'ownObjectFormsIncluded',
     'ownObjectFullDefinitionIncluded',
     'formsAndTemplatesOnly',
@@ -398,6 +429,11 @@ $requiredDumpModuleMarkers = @(
     'serviceDumpArtifactsExcluded',
     'nonFormLogicIncluded',
     'ФайлДампаРазрешенФильтромФормКлиент',
+    'ОтобратьФормыСправочниковИДокументовНаКлиенте',
+    'ПолучитьОтобранныеПутиФормИМакетовНаКлиенте',
+    'ИмяФормыЗаканчиваетсяЦифройНаКлиенте',
+    'ПолучитьДобавленныеITРеквизитыФормыНаКлиенте',
+    'formBinExcluded',
     'not-stored-paths-only',
     'ПолучитьСписокФайловНаКлиенте',
     'durationsSeconds',
