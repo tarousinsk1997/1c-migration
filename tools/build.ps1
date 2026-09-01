@@ -363,8 +363,37 @@ foreach ($writeRow in $writeRows) {
         throw "В строке записывающих фаз $($writeRow.name) больше семи кнопок."
     }
 }
+$lastWriteRowButtons = @($writeRows[2].SelectNodes(
+    "./*[local-name()='ChildItems']/*[local-name()='Button']"))
+$lastWriteRowButtonNames = @($lastWriteRowButtons | ForEach-Object { $_.name })
+$finalValidationButtonIndex = [array]::IndexOf($lastWriteRowButtonNames, 'ИтоговаяВалидация')
+$platformUsersButtonIndex = [array]::IndexOf($lastWriteRowButtonNames, 'ПереносПользователейИБ')
+if ($finalValidationButtonIndex -lt 0 -or $platformUsersButtonIndex -lt 0 -or
+    $finalValidationButtonIndex -gt $platformUsersButtonIndex) {
+    throw 'На форме PlatformUsers должна находиться после FinalValidation в последней строке записывающих фаз.'
+}
 $allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
     ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 }) -join "`n"
+$requiredWriteFixMarkers = @(
+    'СовпадаетЗанятыйМаксимум',
+    'ОжидаемоеСубконто.Количество() = 0',
+    'phaseOrderVersion", 2',
+    '22-platform-users'
+)
+foreach ($requiredMarker in $requiredWriteFixMarkers) {
+    if (-not $objectModuleText.Contains($requiredMarker)) {
+        throw "Объектный модуль не содержит обязательную коррекцию записывающей фазы: $requiredMarker"
+    }
+}
+$finalValidationOrderMarker = 'Результат.Добавить("FinalValidation")'
+$platformUsersOrderMarker = 'Результат.Добавить("PlatformUsers")'
+$finalValidationOrderIndex = $objectModuleText.IndexOf($finalValidationOrderMarker)
+$platformUsersOrderIndex = $objectModuleText.IndexOf($platformUsersOrderMarker)
+if ($finalValidationOrderIndex -lt 0 -or $platformUsersOrderIndex -lt 0 -or
+    $finalValidationOrderIndex -gt $platformUsersOrderIndex -or
+    $objectModuleText.Contains('PlatformUsers.ФазовыйReadBack')) {
+    throw 'PlatformUsers должна оставаться последней фазой после FinalValidation без фиктивного предварительного read-back.'
+}
 $directNewPropertyPattern = 'Новый\s+[\p{L}\p{N}_]+\([^()\r\n;]*\)\s*\.'
 $invalidDirectNewCalls = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
     ForEach-Object {

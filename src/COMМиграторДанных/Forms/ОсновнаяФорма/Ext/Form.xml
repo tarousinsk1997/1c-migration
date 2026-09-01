@@ -115,12 +115,12 @@
 						<Button name="ВалидацияСостоянияНумерации" id="119"><Type>UsualButton</Type><CommandName>Form.Command.ВалидацияСостоянияНумерации</CommandName><ExtendedTooltip name="ВалидацияСостоянияНумерацииРасширеннаяПодсказка" id="120"/></Button>
 						<Button name="ПереносСистемныхХранилищ" id="121"><Type>UsualButton</Type><CommandName>Form.Command.ПереносСистемныхХранилищ</CommandName><ExtendedTooltip name="ПереносСистемныхХранилищРасширеннаяПодсказка" id="122"/></Button>
 						<Button name="ПереносАдминистративныхДанных" id="123"><Type>UsualButton</Type><CommandName>Form.Command.ПереносАдминистративныхДанных</CommandName><ExtendedTooltip name="ПереносАдминистративныхДанныхРасширеннаяПодсказка" id="124"/></Button>
-						<Button name="ПереносПользователейИБ" id="125"><Type>UsualButton</Type><CommandName>Form.Command.ПереносПользователейИБ</CommandName><ExtendedTooltip name="ПереносПользователейИБРасширеннаяПодсказка" id="126"/></Button>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="ФазыМиграцииСтрока3" id="127"><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>None</Representation><ShowTitle>false</ShowTitle><ExtendedTooltip name="ФазыМиграцииСтрока3РасширеннаяПодсказка" id="128"/>
 					<ChildItems>
 						<Button name="ИтоговаяВалидация" id="47"><Type>UsualButton</Type><CommandName>Form.Command.ИтоговаяВалидация</CommandName><ExtendedTooltip name="ИтоговаяВалидацияРасширеннаяПодсказка" id="48"/></Button>
+						<Button name="ПереносПользователейИБ" id="125"><Type>UsualButton</Type><CommandName>Form.Command.ПереносПользователейИБ</CommandName><ExtendedTooltip name="ПереносПользователейИБРасширеннаяПодсказка" id="126"/></Button>
 						<Button name="ПродоваяМиграция" id="49"><Type>UsualButton</Type><CommandName>Form.Command.ПродоваяМиграция</CommandName><ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/></Button>
 					</ChildItems>
 				</UsualGroup>
@@ -186,7 +186,7 @@
 		<Command name="ВалидацияСостоянияНумерации" id="33"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>9. Состояние нумерации</v8:content></v8:item></Title><Action>ВалидацияСостоянияНумерации</Action></Command>
 		<Command name="ПереносСистемныхХранилищ" id="34"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>10. Системные хранилища</v8:content></v8:item></Title><Action>ПереносСистемныхХранилищ</Action></Command>
 		<Command name="ПереносАдминистративныхДанных" id="35"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>11. Административные данные</v8:content></v8:item></Title><Action>ПереносАдминистративныхДанных</Action></Command>
-		<Command name="ПереносПользователейИБ" id="36"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>11а. Пользователи ИБ</v8:content></v8:item></Title><Action>ПереносПользователейИБ</Action></Command>
+		<Command name="ПереносПользователейИБ" id="36"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>13. Пользователи ИБ</v8:content></v8:item></Title><Action>ПереносПользователейИБ</Action></Command>
 		<Command name="ВыбратьЖурналПродолжения" id="37"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать JSONL…</v8:content></v8:item></Title><Action>ВыбратьЖурналПродолжения</Action></Command>
 		<Command name="ПродолжитьПолныйТестЗаписи" id="38"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжить полный тест записи</v8:content></v8:item></Title><Action>ПродолжитьПолныйТестЗаписи</Action></Command>
 		<Command name="ВыгрузитьФормыИМакеты" id="39"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Только формы и макеты</v8:content></v8:item></Title><Action>ВыгрузитьФормыИМакеты</Action></Command>
