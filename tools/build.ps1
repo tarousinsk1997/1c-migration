@@ -632,6 +632,17 @@ if (-not $allModuleText.Contains('<redacted-raw-user-data>') -or
     -not $allModuleText.Contains('ЭтоФазаДанныхБезЗначенийВЖурнале')) {
     throw 'Отсутствует обязательное обезличивание прикладных или платформенных пользователей.'
 }
+$requiredSensitiveCatalogs = @(
+    'Справочник.Организации'
+    'Справочник.ФизическиеЛица'
+    'Справочник.Сотрудники'
+    'Справочник.БанковскиеСчета'
+)
+foreach ($requiredSensitiveCatalog in $requiredSensitiveCatalogs) {
+    if (-not $allModuleText.Contains($requiredSensitiveCatalog)) {
+        throw "Отсутствует обязательное обезличивание чувствительного справочника: $requiredSensitiveCatalog"
+    }
+}
 
 New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
 $candidateOutput = [System.IO.Path]::Combine(
