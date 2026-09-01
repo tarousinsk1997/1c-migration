@@ -8,7 +8,9 @@ param(
 
     [string]$COMConnector = 'V85.COMConnector',
 
-    [switch]$FullPreflight
+    [switch]$FullPreflight,
+
+    [switch]$UseFullXDTO
 )
 
 $ErrorActionPreference = 'Stop'
@@ -63,6 +65,7 @@ Set-COMProperty $protection 'UnsafeOperationWarnings' $false
 
 $externalProcessors = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $externalProcessors 'Create' @($ExternalProcessor, $false, $protection)
+Invoke-COMMethod $processor 'УстановитьИспользованиеПолногоXDTO' @([bool]$UseFullXDTO) | Out-Null
 
 $extensionCheck = Invoke-COMMethod $processor 'ВыполнитьПроверкуРаботоспособностиРасширений'
 $extensionsReady = Get-COMProperty $extensionCheck 'Успешно'
@@ -146,11 +149,12 @@ $result = [pscustomobject]@{
     ValueStorageSelfTestNested = Get-COMProperty $valueStorageSelfTest 'ВложенныхЗначенийПроверено'
     ValueStorageSelfTestBinarySHA256 = Get-COMProperty $valueStorageSelfTest 'ДвоичныхДанныхSHA256Проверено'
     WriteContextAllowed = Get-COMProperty $writeContext 'ЗаписьРазрешена'
+    FullXDTOEnabled = Invoke-COMMethod $processor 'ИспользованиеПолногоXDTOРазрешено'
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
     $result.MigrationPhases -ne 22 -or $result.ReferenceMapColumns -ne 7 -or
-    $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 12 -or
+    $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 13 -or
     $result.CheckpointColumns -ne 7 -or $result.WriteBatchColumns -ne 16 -or
     $result.RegisterStateColumns -ne 27 -or
     $result.ExchangeChangesColumns -ne 16 -or
@@ -159,7 +163,7 @@ if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.J
     $result.ValueStorageSelfTestStorages -ne 2 -or
     $result.ValueStorageSelfTestNested -lt 9 -or
     $result.ValueStorageSelfTestBinarySHA256 -ne 1 -or
-    $result.WriteContextAllowed) {
+    $result.WriteContextAllowed -or $result.FullXDTOEnabled -ne [bool]$UseFullXDTO) {
     throw "Runtime-smoke test вернул неожиданную структуру: $($result | ConvertTo-Json -Compress)"
 }
 
@@ -187,6 +191,24 @@ if ($systemDataLogText -notmatch '"details"' -or
 $singlePhaseSource = Invoke-COMMethod $processor 'ОткрытьИсточникДляДиагностики' @(
     $connectionString, '', '', $COMConnector)
 $singlePhaseMapping = Invoke-COMMethod $processor 'СоздатьТаблицуСоответствий'
+$typeDescriptionSelfTest = Invoke-COMMethod $processor `
+    'ВыполнитьСамопроверкуОписанияТиповБезПолногоXDTO' @(
+        $singlePhaseSource, $singlePhaseMapping)
+if ((Get-COMProperty $typeDescriptionSelfTest 'ТиповПроверено') -le 0 -or
+    (Get-COMProperty $typeDescriptionSelfTest 'Ошибок') -ne 0 -or
+    (Get-COMProperty $typeDescriptionSelfTest 'ПолныйXDTOИспользован')) {
+    throw 'Ручное преобразование ОписанияТипов без полного XDTO не прошло smoke-test.'
+}
+$fullXDTOSelfTest = Invoke-COMMethod $processor `
+    'ВыполнитьСамопроверкуПолногоXDTO' @($singlePhaseSource)
+if ($UseFullXDTO) {
+    if (-not (Get-COMProperty $fullXDTOSelfTest 'Выполнено') -or
+        -not (Get-COMProperty $fullXDTOSelfTest 'Совпало')) {
+        throw 'Включенный полный XDTO не прошел smoke-test ОписанияТипов.'
+    }
+} elseif ((Get-COMProperty $fullXDTOSelfTest 'Выполнено')) {
+    throw 'Полный XDTO был выполнен при выключенном флаге.'
+}
 $singlePhasePreflight = Invoke-COMMethod $processor 'ВыполнитьПредварительныйАнализ' @(
     $connectionString, '', '', $COMConnector, $singlePhaseMapping, $singlePhaseSource)
 $singlePhaseSystemData = Invoke-COMMethod $processor 'ВыполнитьДиагностикуСистемныхДанных' @(
@@ -219,7 +241,9 @@ $connectionProbeJournal = Get-COMProperty $connectionProbe 'Журнал'
 $connectionLogArguments = [object[]]::new(1)
 $connectionLogArguments[0] = $connectionProbeJournal
 $connectionLogText = Invoke-COMMethod $processor 'СформироватьТекстЖурнала' $connectionLogArguments
-if ($connectionLogText -notmatch 'ВерсияКонфигурацииИсточника=' -or
+$expectedXDTOFlag = if ($UseFullXDTO) { 'true' } else { 'false' }
+if ($connectionLogText -notmatch ('"fullXDTOEnabled"\s*:\s*' + $expectedXDTOFlag) -or
+    $connectionLogText -notmatch 'ВерсияКонфигурацииИсточника=' -or
     $connectionLogText -notmatch '"details"') {
     throw 'Журнал проверки подключения не сохранил версию конфигурации источника.'
 }

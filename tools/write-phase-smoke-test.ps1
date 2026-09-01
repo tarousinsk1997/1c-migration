@@ -19,12 +19,14 @@ param(
 
     [string]$TargetPassword = '',
 
-    [ValidateSet('ReferenceShells', 'ObjectData', 'Constants', 'Registers', 'RegisterInventory', 'Recalculations', 'RegisterTotals', 'Sequences', 'ExchangeRegistrations', 'NumberingState', 'SystemStorages', 'AdministrativeData', 'PlatformUsers', 'Full')]
+    [ValidateSet('ReferenceShells', 'ObjectData', 'Constants', 'Registers', 'RegisterInventory', 'Recalculations', 'RegisterTotals', 'Sequences', 'ExchangeRegistrations', 'NumberingState', 'SystemStorages', 'AdministrativeData', 'PlatformUsers', 'FinalValidation', 'Full')]
     [string]$Phase = 'ReferenceShells',
 
     [switch]$SeedSyntheticCatalog,
 
     [switch]$SeedSuppliedProfileIdentity,
+
+    [switch]$UseFullXDTO,
 
     [string]$SyntheticCatalogName = 'Валюты'
 )
@@ -217,6 +219,7 @@ Set-COMProperty $protection 'UnsafeOperationWarnings' $false
 $externalProcessors = Get-COMProperty $target 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $externalProcessors 'Create' @(
     $ExternalProcessor, $false, $protection)
+Invoke-COMMethod $processor 'УстановитьИспользованиеПолногоXDTO' @([bool]$UseFullXDTO) | Out-Null
 
 function Invoke-WritePhase {
     param([string]$LogDirectory)
@@ -283,6 +286,11 @@ function Invoke-WritePhase {
             $sourceConnectionString, $SourceUser, $SourcePassword, $COMConnector, $mapping,
             '', $LogDirectory, $source)
     }
+    if ($Phase -eq 'FinalValidation') {
+        return Invoke-COMMethod $processor 'ВыполнитьИтоговуюВалидациюЗаписи' @(
+            $sourceConnectionString, $SourceUser, $SourcePassword, $COMConnector, $mapping,
+            '', $LogDirectory, $source)
+    }
     if ($Phase -eq 'Full') {
         return Invoke-COMMethod $processor 'ВыполнитьБазовыйПолныйТестЗаписи' @(
             $sourceConnectionString, $SourceUser, $SourcePassword, $COMConnector, $mapping,
@@ -320,6 +328,7 @@ function Get-WriteStats {
     $systemStorages = Get-COMProperty $Result 'SystemStorages'
     $administrativeData = Get-COMProperty $Result 'AdministrativeData'
     $platformUsers = Get-COMProperty $Result 'PlatformUsers'
+	$finalValidation = Get-COMProperty $Result 'FinalValidation'
     return [pscustomobject]@{
         Read = (Get-COMProperty $shells 'СтрокПрочитано') +
             (Get-COMProperty $objectData 'СтрокПрочитано') +
@@ -331,7 +340,8 @@ function Get-WriteStats {
             (Get-COMProperty $numberingState 'СтрокПрочитано') +
             (Get-COMProperty $systemStorages 'СтрокПрочитано') +
             (Get-COMProperty $administrativeData 'СтрокПрочитано') +
-            (Get-COMProperty $platformUsers 'СтрокПрочитано')
+            (Get-COMProperty $platformUsers 'СтрокПрочитано') +
+			(Get-COMProperty $finalValidation 'СтрокПрочитано')
         Created = (Get-COMProperty $shells 'СтрокСоздано') +
             (Get-COMProperty $objectData 'СтрокСоздано') +
             (Get-COMProperty $constants 'СтрокСоздано') +
@@ -366,7 +376,8 @@ function Get-WriteStats {
             (Get-COMProperty $numberingState 'ОшибокЗаписи') +
             (Get-COMProperty $systemStorages 'ОшибокЗаписи') +
             (Get-COMProperty $administrativeData 'ОшибокЗаписи') +
-            (Get-COMProperty $platformUsers 'ОшибокЗаписи')
+            (Get-COMProperty $platformUsers 'ОшибокЗаписи') +
+			(Get-COMProperty $finalValidation 'ОшибокЗаписи')
         Allowed = (Get-COMProperty $shells 'ЗаписьРазрешена') -and
             (Get-COMProperty $objectData 'ЗаписьРазрешена') -and
             (Get-COMProperty $constants 'ЗаписьРазрешена') -and
@@ -378,7 +389,8 @@ function Get-WriteStats {
             (Get-COMProperty $numberingState 'ЗаписьРазрешена') -and
             (Get-COMProperty $systemStorages 'ЗаписьРазрешена') -and
             (Get-COMProperty $administrativeData 'ЗаписьРазрешена') -and
-            (Get-COMProperty $platformUsers 'ЗаписьРазрешена')
+            (Get-COMProperty $platformUsers 'ЗаписьРазрешена') -and
+			(Get-COMProperty $finalValidation 'ЗаписьРазрешена')
     }
 }
 
@@ -423,6 +435,10 @@ if ($SeedSuppliedProfileIdentity) {
 
 $logText = (Get-ChildItem -LiteralPath $runRoot -Recurse -File -Filter '*.jsonl' |
     ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 }) -join "`n"
+$expectedXDTOFlag = if ($UseFullXDTO) { 'true' } else { 'false' }
+if ($logText -notmatch ('"fullXDTOEnabled"\s*:\s*' + $expectedXDTOFlag)) {
+    throw 'В write-журналах отсутствует фактическое значение режима полного XDTO.'
+}
 if ($logText -match '(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b' -or
     $logText -match '(?i)(Код|Наименование|fieldValue|rawValue)=') {
     throw 'В write-журналах обнаружен фактический UUID или значение поля.'
@@ -432,6 +448,7 @@ if ($logText -match '(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a
     Source = $sourcePath
     Target = $targetPath
     Phase = $Phase
+    FullXDTOEnabled = [bool]$UseFullXDTO
     FirstRead = $firstRead
     FirstCreated = $firstCreated
     FirstDeleted = $firstDeleted
