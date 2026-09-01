@@ -104,6 +104,7 @@ $writeBatches = Invoke-COMMethod $processor 'СоздатьТаблицуПак�
 $registerState = Invoke-COMMethod $processor 'СоздатьТаблицуСостоянияРегистров'
 $exchangeChanges = Invoke-COMMethod $processor 'СоздатьТаблицуРегистрацииИзменений'
 $numberingState = Invoke-COMMethod $processor 'СоздатьТаблицуСостоянияНумерации'
+$administrativeChannels = Invoke-COMMethod $processor 'СоздатьТаблицуАдминистративныхКаналов'
 $writeContext = Invoke-COMMethod $processor 'СоздатьКонтекстЗаписывающихФаз' @('smoke-token')
 $valueStorageSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуВложенногоХранилищаЗначения'
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
@@ -125,6 +126,7 @@ $writeBatchColumns = Get-COMProperty $writeBatches 'Columns'
 $registerStateColumns = Get-COMProperty $registerState 'Columns'
 $exchangeChangesColumns = Get-COMProperty $exchangeChanges 'Columns'
 $numberingStateColumns = Get-COMProperty $numberingState 'Columns'
+$administrativeChannelColumns = Get-COMProperty $administrativeChannels 'Columns'
 
 $result = [pscustomobject]@{
     MappingColumns = Invoke-COMMethod $mappingColumns 'Count'
@@ -139,6 +141,7 @@ $result = [pscustomobject]@{
     RegisterStateColumns = Invoke-COMMethod $registerStateColumns 'Count'
     ExchangeChangesColumns = Invoke-COMMethod $exchangeChangesColumns 'Count'
     NumberingStateColumns = Invoke-COMMethod $numberingStateColumns 'Count'
+    AdministrativeChannelColumns = Invoke-COMMethod $administrativeChannelColumns 'Count'
     ValueStorageSelfTestStorages = Get-COMProperty $valueStorageSelfTest 'ХранилищПроверено'
     ValueStorageSelfTestNested = Get-COMProperty $valueStorageSelfTest 'ВложенныхЗначенийПроверено'
     ValueStorageSelfTestBinarySHA256 = Get-COMProperty $valueStorageSelfTest 'ДвоичныхДанныхSHA256Проверено'
@@ -146,12 +149,13 @@ $result = [pscustomobject]@{
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
-    $result.MigrationPhases -ne 20 -or $result.ReferenceMapColumns -ne 7 -or
+    $result.MigrationPhases -ne 22 -or $result.ReferenceMapColumns -ne 7 -or
     $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 12 -or
     $result.CheckpointColumns -ne 7 -or $result.WriteBatchColumns -ne 16 -or
-    $result.RegisterStateColumns -ne 16 -or
-    $result.ExchangeChangesColumns -ne 11 -or
+    $result.RegisterStateColumns -ne 27 -or
+    $result.ExchangeChangesColumns -ne 16 -or
     $result.NumberingStateColumns -ne 11 -or
+    $result.AdministrativeChannelColumns -ne 11 -or
     $result.ValueStorageSelfTestStorages -ne 2 -or
     $result.ValueStorageSelfTestNested -lt 9 -or
     $result.ValueStorageSelfTestBinarySHA256 -ne 1 -or
@@ -173,7 +177,8 @@ $systemDataLogArguments[0] = $systemDataJournal
 $systemDataLogText = Invoke-COMMethod $processor 'СформироватьТекстЖурнала' $systemDataLogArguments
 if ($systemDataLogText -notmatch '"details"' -or
     $systemDataLogText -notmatch 'ИсточникКоличество=' -or
-    $systemDataLogText -notmatch 'ПровереноКаналов=7') {
+    $systemDataLogText -notmatch 'ПровереноКаналов=7' -or
+    $systemDataLogText -notmatch 'НастройкиПоУмолчанию') {
     throw 'Информационные события системной диагностики не сохранили поле details.'
 }
 
@@ -186,10 +191,26 @@ $singlePhasePreflight = Invoke-COMMethod $processor 'ВыполнитьПред�
     $connectionString, '', '', $COMConnector, $singlePhaseMapping, $singlePhaseSource)
 $singlePhaseSystemData = Invoke-COMMethod $processor 'ВыполнитьДиагностикуСистемныхДанных' @(
     $connectionString, '', '', $COMConnector, $singlePhaseSource)
+$singlePhaseAdministrativeState = Invoke-COMMethod $processor 'ВыполнитьДиагностикуАдминистративныхКаналов' @(
+    $connectionString, '', '', $COMConnector, $singlePhasePreflight,
+    $singlePhaseMapping, $singlePhaseSource)
+$singlePhaseAdministrativeChannels = Get-COMProperty $singlePhaseAdministrativeState 'Каналы'
 if ((Get-COMProperty $singlePhasePreflight 'ЕстьОшибки') -or
     (Get-COMProperty $singlePhaseSystemData 'ЕстьОшибки') -or
-    (Get-COMProperty $singlePhaseSystemData 'Проверено') -ne 7) {
-    throw 'Отдельная диагностическая фаза не смогла переиспользовать один явно переданный COM-источник.'
+    (Get-COMProperty $singlePhaseSystemData 'Проверено') -ne 7 -or
+    (Get-COMProperty $singlePhaseAdministrativeState 'ЕстьОшибки') -or
+    (Invoke-COMMethod $singlePhaseAdministrativeChannels 'Count') -ne 15) {
+    $administrativeJournal = Get-COMProperty $singlePhaseAdministrativeState 'Журнал'
+    $administrativeLogArguments = [object[]]::new(1)
+    $administrativeLogArguments[0] = $administrativeJournal
+    $administrativeLogText = Invoke-COMMethod $processor 'СформироватьТекстЖурнала' $administrativeLogArguments
+    throw ('Отдельная диагностическая фаза не смогла переиспользовать один явно переданный COM-источник. ' +
+        'preflightErrors=' + (Get-COMProperty $singlePhasePreflight 'ЕстьОшибки') +
+        '; systemErrors=' + (Get-COMProperty $singlePhaseSystemData 'ЕстьОшибки') +
+        '; systemChecked=' + (Get-COMProperty $singlePhaseSystemData 'Проверено') +
+        '; administrativeErrors=' + (Get-COMProperty $singlePhaseAdministrativeState 'ЕстьОшибки') +
+        '; administrativeChannels=' + (Invoke-COMMethod $singlePhaseAdministrativeChannels 'Count') +
+        '; administrativeLog=' + $administrativeLogText)
 }
 
 $connectionProbe = Invoke-COMMethod $processor 'ВыполнитьДиагностикуПодключения' @(
@@ -396,6 +417,7 @@ if ($FullPreflight) {
         '00-diagnostic-summary-', '00-diagnostic-events-', '02-preflight-',
         '03-static-values-', '04-predefined-references-', '05-inventory-', '05-system-data-',
         '05-register-state-', '05-exchange-changes-', '05-numbering-',
+        '05-administrative-state-',
         '06-data-dry-run-')
     foreach ($requiredPrefix in $requiredPrefixes) {
         if (-not ($logFiles.Name | Where-Object { $_.StartsWith($requiredPrefix) })) {

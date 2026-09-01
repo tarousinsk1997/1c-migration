@@ -14,6 +14,8 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $source = Join-Path $projectRoot 'src\COMМиграторДанных.xml'
 $formSource = Join-Path $projectRoot 'src\COMМиграторДанных\Forms\ОсновнаяФорма\Ext\Form.xml'
 $formModule = Join-Path $projectRoot 'src\COMМиграторДанных\Forms\ОсновнаяФорма\Ext\Form\Module.bsl'
+$objectModule = Join-Path $projectRoot 'src\COMМиграторДанных\Ext\ObjectModule.bsl'
+$equivalenceRules = Join-Path $projectRoot 'WRITE-EQUIVALENCE-RULES.md'
 $buildDirectory = Join-Path $projectRoot 'build'
 $output = Join-Path $buildDirectory 'COMМиграторДанных.epf'
 $log = Join-Path $buildDirectory 'designer-build.log'
@@ -32,6 +34,30 @@ if (-not (Test-Path -LiteralPath $formSource -PathType Leaf)) {
 
 if (-not (Test-Path -LiteralPath $formModule -PathType Leaf)) {
     throw "Модуль основной формы обработки не найден: $formModule"
+}
+
+if (-not (Test-Path -LiteralPath $equivalenceRules -PathType Leaf)) {
+    throw "Канонический реестр эквивалентности записи не найден: $equivalenceRules"
+}
+
+$equivalenceText = Get-Content -LiteralPath $equivalenceRules -Raw -Encoding UTF8
+$requiredEquivalenceChannels = @(
+    'ReferenceShells',
+    'ObjectData',
+    'Константы',
+    'Регистры, перерасчеты и итоги',
+    'Последовательности',
+    'Регистрации изменений планов обмена',
+    'Нумерация',
+    'Системные хранилища настроек',
+    'Регламентные задания',
+    'История данных',
+    'Платформенные пользователи ИБ'
+)
+foreach ($requiredChannel in $requiredEquivalenceChannels) {
+    if (-not $equivalenceText.Contains($requiredChannel)) {
+        throw "В WRITE-EQUIVALENCE-RULES.md не описан канал: $requiredChannel"
+    }
 }
 
 $formDocument = [xml](Get-Content -LiteralPath $formSource -Raw -Encoding UTF8)
@@ -64,6 +90,24 @@ foreach ($requiredAttribute in $requiredDumpAttributes) {
     if ($null -eq $attributeNode) {
         throw "На основной форме отсутствует реквизит сканирования дампа: $requiredAttribute"
     }
+}
+
+$requiredWriteResumeAttributes = @(
+    'РазмерБатчаРегистров',
+    'ПродолжатьЗапись',
+    'ПутьЖурналаПродолжения'
+)
+foreach ($requiredAttribute in $requiredWriteResumeAttributes) {
+    $attributeNode = $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']/*[local-name()='Attributes']/*[local-name()='Attribute' and @name='$requiredAttribute']")
+    if ($null -eq $attributeNode) {
+        throw "На основной форме отсутствует реквизит продолжения записи: $requiredAttribute"
+    }
+}
+$batchSizeField = $formDocument.SelectSingleNode(
+    "/*[local-name()='Form']//*[local-name()='InputField' and @name='РазмерБатчаРегистров']")
+if ($null -eq $batchSizeField) {
+    throw 'На основной форме отсутствует поле ввода размера батча независимых регистров.'
 }
 
 $dumpScanCommand = $formDocument.SelectSingleNode(
@@ -133,7 +177,19 @@ if ($null -eq $referenceShellsAction -or
 $requiredWriteCommands = @{
     'ЗаполнениеОбъектов' = 'ЗаполнениеОбъектов'
     'ПереносКонстант' = 'ПереносКонстант'
+    'ПереносРегистров' = 'ПереносРегистров'
+    'ИнвентаризацияЗаписейРегистров' = 'ИнвентаризацияЗаписейРегистров'
+	'ПереносПерерасчетов' = 'ПереносПерерасчетов'
+    'ПересчетИтоговРегистров' = 'ПересчетИтоговРегистров'
+    'ПереносПоследовательностей' = 'ПереносПоследовательностей'
+    'ПереносРегистрацийИзменений' = 'ПереносРегистрацийИзменений'
+    'ВалидацияСостоянияНумерации' = 'ВалидацияСостоянияНумерации'
+    'ПереносСистемныхХранилищ' = 'ПереносСистемныхХранилищ'
+    'ПереносАдминистративныхДанных' = 'ПереносАдминистративныхДанных'
+    'ПереносПользователейИБ' = 'ПереносПользователейИБ'
     'ПродоваяМиграция' = 'ПродоваяМиграция'
+    'ВыбратьЖурналПродолжения' = 'ВыбратьЖурналПродолжения'
+    'ПродолжитьПолныйТестЗаписи' = 'ПродолжитьПолныйТестЗаписи'
 }
 foreach ($writeCommandName in $requiredWriteCommands.Keys) {
     $writeCommand = $formDocument.SelectSingleNode(
@@ -161,7 +217,8 @@ if ($null -eq $fullTestAction -or $fullTestAction.InnerText -ne 'ПолныйТ�
 $requiredDiagnosticCommands = @(
     'СостояниеРегистров',
     'РегистрацияИзменений',
-    'Нумерация'
+    'Нумерация',
+    'АдминистративныеКаналы'
 )
 foreach ($requiredDiagnosticCommand in $requiredDiagnosticCommands) {
     $diagnosticCommand = $formDocument.SelectSingleNode(
@@ -182,6 +239,64 @@ if ($null -eq $lightDryRunAction -or
 }
 
 $formModuleText = Get-Content -LiteralPath $formModule -Raw -Encoding UTF8
+$objectModuleText = Get-Content -LiteralPath $objectModule -Raw -Encoding UTF8
+if ($formModuleText -notmatch 'РазмерБатчаРегистров\s*=\s*5000\s*;' -or
+    $formModuleText -notmatch 'ПутьЖурналаПродолжения,\s*РазмерБатчаРегистров\)' -or
+    $objectModuleText -notmatch 'independentRegisterBatchSize' -or
+    $objectModuleText -notmatch 'configuredBatchSize') {
+    throw 'Размер батча независимых регистров не проходит от формы в фазу и checkpoint-журнал.'
+}
+
+# Привилегированный режим действует только в пределах серверного вызова.
+# Поэтому каждый серверный вход формы и каждый экспортный вход объектного
+# модуля обязан включать его первой исполняемой строкой. Явный сброс внутри
+# обработки запрещен: он может выключить режим у внешнего вызывающего кода.
+$formModuleLines = @(Get-Content -LiteralPath $formModule -Encoding UTF8)
+for ($lineIndex = 0; $lineIndex -lt $formModuleLines.Count; $lineIndex++) {
+    if ($formModuleLines[$lineIndex] -notmatch '^\s*&НаСервере(?:БезКонтекста)?\s*$') {
+        continue
+    }
+    $declarationIndex = $lineIndex + 1
+    while ($declarationIndex -lt $formModuleLines.Count -and
+        $formModuleLines[$declarationIndex] -notmatch '^\s*(?:Функция|Процедура)\s+') {
+        $declarationIndex++
+    }
+    $signatureEndIndex = $declarationIndex
+    while ($signatureEndIndex -lt $formModuleLines.Count -and
+        $formModuleLines[$signatureEndIndex] -notmatch '\)\s*$') {
+        $signatureEndIndex++
+    }
+    $firstStatementIndex = $signatureEndIndex + 1
+    while ($firstStatementIndex -lt $formModuleLines.Count -and
+        [string]::IsNullOrWhiteSpace($formModuleLines[$firstStatementIndex])) {
+        $firstStatementIndex++
+    }
+    if ($firstStatementIndex -ge $formModuleLines.Count -or
+        $formModuleLines[$firstStatementIndex].Trim() -ne 'УстановитьПривилегированныйРежим(Истина);') {
+        throw "Серверный вход формы в строке $($lineIndex + 1) не включает привилегированный режим первой командой."
+    }
+}
+
+$objectModuleLines = @(Get-Content -LiteralPath $objectModule -Encoding UTF8)
+for ($lineIndex = 0; $lineIndex -lt $objectModuleLines.Count; $lineIndex++) {
+    if ($objectModuleLines[$lineIndex] -notmatch 'Экспорт\s*$') {
+        continue
+    }
+    $firstStatementIndex = $lineIndex + 1
+    while ($firstStatementIndex -lt $objectModuleLines.Count -and
+        [string]::IsNullOrWhiteSpace($objectModuleLines[$firstStatementIndex])) {
+        $firstStatementIndex++
+    }
+    if ($firstStatementIndex -ge $objectModuleLines.Count -or
+        $objectModuleLines[$firstStatementIndex].Trim() -ne 'УстановитьПривилегированныйРежим(Истина);') {
+        throw "Экспортный серверный вход объектного модуля в строке $($lineIndex + 1) не включает привилегированный режим первой командой."
+    }
+}
+if ($formModuleText.Contains('УстановитьПривилегированныйРежим(Ложь)') -or
+    $objectModuleText.Contains('УстановитьПривилегированныйРежим(Ложь)') -or
+    $objectModuleText.Contains('SetPrivilegedMode(Ложь)')) {
+    throw 'В обработке запрещен преждевременный сброс привилегированного режима.'
+}
 if ($formModuleText -notmatch 'ПолныйТестНаСервере\(КаталогПолногоТеста\)' -or
     $formModuleText -notmatch 'СформироватьСтрокуСоединенияИсточника\(\),\s*КаталогПолногоТеста' -or
     $formModuleText -notmatch 'Не Результат\.ЕстьОшибки,\s*Истина\)') {
@@ -201,6 +316,24 @@ foreach ($diagnosticRow in $diagnosticRows) {
         "./*[local-name()='ChildItems']/*[local-name()='Button']"))
     if ($buttonsInRow.Count -gt 7) {
         throw "В строке диагностик $($diagnosticRow.name) больше семи кнопок."
+    }
+}
+$writeRows = @(
+    $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']//*[local-name()='UsualGroup' and @name='ФазыМиграцииСтрока1']"),
+    $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']//*[local-name()='UsualGroup' and @name='ФазыМиграцииСтрока2']"),
+    $formDocument.SelectSingleNode(
+        "/*[local-name()='Form']//*[local-name()='UsualGroup' and @name='ФазыМиграцииСтрока3']")
+)
+if ($writeRows -contains $null) {
+    throw 'Кнопки записывающих фаз не разложены по строкам.'
+}
+foreach ($writeRow in $writeRows) {
+    $buttonsInRow = @($writeRow.SelectNodes(
+        "./*[local-name()='ChildItems']/*[local-name()='Button']"))
+    if ($buttonsInRow.Count -gt 7) {
+        throw "В строке записывающих фаз $($writeRow.name) больше семи кнопок."
     }
 }
 $allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
@@ -321,11 +454,24 @@ $requiredDumpModuleMarkers = @(
     'Источник.ExchangePlans.SelectChanges(',
     'ВыборкаИзменений.Get()',
     'УдалениеОбъекта',
+    'МиграторУзлы.НомерПринятого',
+    'ПолучитьСостояниеУзлаПланаОбменаПриемника',
     '"ExchangeChanges"',
     'СоздатьТаблицуСостоянияНумерации',
     'ВыполнитьДиагностикуНумерации',
     'внутренний следующий номер не запрашивался',
     '"Numbering"',
+    'СоздатьТаблицуАдминистративныхКаналов',
+    'ВыполнитьДиагностикуАдминистративныхКаналов',
+    'Источник.ScheduledJobs.GetScheduledJobs()',
+    'Источник.DataHistory.SelectVersions(',
+    'НедоступноВнешнемуСоединению',
+    '"AdministrativeState"',
+    'SelectDefaultSettings()',
+    'ВыбратьНастройкиПоУмолчанию()',
+    'GetAggregates()',
+    'ПолучитьАгрегаты()',
+    'НумераторИсточника.NumberLength',
     'ПроверитьВложенноеЗначениеХранилища',
     'ВыполнитьСамопроверкуВложенногоХранилищаЗначения',
     'ЗначениеВСтрокуВнутр(Значение)',
@@ -333,6 +479,9 @@ $requiredDumpModuleMarkers = @(
     'ЗаписьРазрешена',
     'ВосстановитьЧастичноЗаполненныеПредопределенныеДанные',
     'ОбновлениеИнформационнойБазы.УдалитьДанные',
+    'КонфликтующийОбъект.Удалить()',
+    'КодИспользования = СокрЛП(Строка(ОбъектМетаданных.Использование))',
+    'ПредварительныйАнализЗаписи',
     'ПроверитьПолнотуПредопределенныхДанных',
     'Менеджер.УстановитьОбновлениеПредопределенныхДанных(',
     'Менеджер.УстановитьИнициализациюПредопределенныхДанных(Ложь)',
@@ -341,7 +490,7 @@ $requiredDumpModuleMarkers = @(
     'Метаданные.ПланыСчетов',
     'Метаданные.ПланыВидовРасчета',
     'УстановитьПривилегированныйРежим(Истина)',
-    'УстановитьПривилегированныйРежим(Ложь)',
+    'СоединениеИсточника.SetPrivilegedMode(Истина)',
     'Для контроля сопоставления с источником запустите отдельную диагностику'
 )
 foreach ($requiredMarker in $requiredDumpModuleMarkers) {
@@ -353,10 +502,6 @@ foreach ($requiredMarker in $requiredDumpModuleMarkers) {
 $forbiddenSystemDataMarkers = @(
     'ИменаИсточника=',
     'ИменаПриемника=',
-    'Выборка.User',
-    'Выборка.Пользователь',
-    'Выборка.ObjectKey',
-    'Выборка.SettingsKey',
     'ОписаниеПользователя.Name',
     'ОписаниеПользователя.UUID',
     'Пользователи[Индекс].Имя',
@@ -372,8 +517,9 @@ if (-not $allModuleText.Contains('<redacted-raw-user-data>') -or
     -not $allModuleText.Contains('<redacted-user-key>') -or
     -not $allModuleText.Contains('<redacted-field-value>') -or
     -not $allModuleText.Contains('ЭтоСобытиеЧувствительныхДанныхПользователя') -or
+    -not $allModuleText.Contains('ЭтоФазаПользователейПлатформы') -or
     -not $allModuleText.Contains('ЭтоФазаДанныхБезЗначенийВЖурнале')) {
-    throw 'Отсутствует обязательное обезличивание событий Справочник.Пользователи.'
+    throw 'Отсутствует обязательное обезличивание прикладных или платформенных пользователей.'
 }
 
 New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
