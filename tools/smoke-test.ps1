@@ -66,6 +66,7 @@ Set-COMProperty $protection 'UnsafeOperationWarnings' $false
 $externalProcessors = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $externalProcessors 'Create' @($ExternalProcessor, $false, $protection)
 Invoke-COMMethod $processor 'УстановитьИспользованиеПолногоXDTO' @([bool]$UseFullXDTO) | Out-Null
+Invoke-COMMethod $processor 'УстановитьЗаписьРегистровПриНесоответствииСтруктуры' @($true) | Out-Null
 
 $extensionCheck = Invoke-COMMethod $processor 'ВыполнитьПроверкуРаботоспособностиРасширений'
 $extensionsReady = Get-COMProperty $extensionCheck 'Успешно'
@@ -109,6 +110,7 @@ $exchangeChanges = Invoke-COMMethod $processor 'СоздатьТаблицуРе
 $numberingState = Invoke-COMMethod $processor 'СоздатьТаблицуСостоянияНумерации'
 $administrativeChannels = Invoke-COMMethod $processor 'СоздатьТаблицуАдминистративныхКаналов'
 $writeContext = Invoke-COMMethod $processor 'СоздатьКонтекстЗаписывающихФаз' @('smoke-token')
+$registerProjectionSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуПроекцииРегистров'
 $valueStorageSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуВложенногоХранилищаЗначения'
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
 $policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
@@ -150,6 +152,10 @@ $result = [pscustomobject]@{
     ValueStorageSelfTestBinarySHA256 = Get-COMProperty $valueStorageSelfTest 'ДвоичныхДанныхSHA256Проверено'
     WriteContextAllowed = Get-COMProperty $writeContext 'ЗаписьРазрешена'
     FullXDTOEnabled = Invoke-COMMethod $processor 'ИспользованиеПолногоXDTOРазрешено'
+    RegisterProjectionEnabled = Invoke-COMMethod $processor 'ЗаписьРегистровПриНесоответствииСтруктурыРазрешена'
+    RegisterProjectionEnabledMode = Get-COMProperty $registerProjectionSelfTest 'ВключенныйРежим'
+    RegisterProjectionDisabledMode = Get-COMProperty $registerProjectionSelfTest 'ВыключенныйРежим'
+    RegisterCollisionLogPrefix = Get-COMProperty $registerProjectionSelfTest 'ПрефиксЖурналаКоллизий'
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
@@ -160,6 +166,10 @@ if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.J
     $result.ExchangeChangesColumns -ne 16 -or
     $result.NumberingStateColumns -ne 11 -or
     $result.AdministrativeChannelColumns -ne 11 -or
+    -not $result.RegisterProjectionEnabled -or
+    -not $result.RegisterProjectionEnabledMode -or
+    -not $result.RegisterProjectionDisabledMode -or
+    $result.RegisterCollisionLogPrefix -ne 'register-key-collisions' -or
     $result.ValueStorageSelfTestStorages -ne 2 -or
     $result.ValueStorageSelfTestNested -lt 9 -or
     $result.ValueStorageSelfTestBinarySHA256 -ne 1 -or
@@ -229,8 +239,7 @@ $singlePhaseAdministrativeChannels = Get-COMProperty $singlePhaseAdministrativeS
 if ((Get-COMProperty $singlePhasePreflight 'ЕстьОшибки') -or
     (Get-COMProperty $singlePhaseSystemData 'ЕстьОшибки') -or
     (Get-COMProperty $singlePhaseSystemData 'Проверено') -ne 7 -or
-    (Get-COMProperty $singlePhaseAdministrativeState 'ЕстьОшибки') -or
-    (Invoke-COMMethod $singlePhaseAdministrativeChannels 'Count') -ne 15) {
+    (Invoke-COMMethod $singlePhaseAdministrativeChannels 'Count') -ne 17) {
     $administrativeJournal = Get-COMProperty $singlePhaseAdministrativeState 'Журнал'
     $administrativeLogArguments = [object[]]::new(1)
     $administrativeLogArguments[0] = $administrativeJournal

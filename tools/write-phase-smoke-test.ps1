@@ -28,6 +28,8 @@ param(
 
     [switch]$UseFullXDTO,
 
+    [bool]$WriteMismatchedRegisters = $true,
+
     [string]$SyntheticCatalogName = 'Валюты'
 )
 
@@ -220,6 +222,8 @@ $externalProcessors = Get-COMProperty $target 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $externalProcessors 'Create' @(
     $ExternalProcessor, $false, $protection)
 Invoke-COMMethod $processor 'УстановитьИспользованиеПолногоXDTO' @([bool]$UseFullXDTO) | Out-Null
+Invoke-COMMethod $processor 'УстановитьЗаписьРегистровПриНесоответствииСтруктуры' @(
+    [bool]$WriteMismatchedRegisters) | Out-Null
 
 function Invoke-WritePhase {
     param([string]$LogDirectory)

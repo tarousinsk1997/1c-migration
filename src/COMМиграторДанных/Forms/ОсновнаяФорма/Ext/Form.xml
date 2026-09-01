@@ -96,6 +96,7 @@
 		<UsualGroup name="ФазыМиграции" id="37"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Фазы миграции (запись)</v8:content></v8:item></Title><Group>Vertical</Group><Behavior>Usual</Behavior><Representation>StrongSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="ФазыМиграцииРасширеннаяПодсказка" id="38"/>
 			<ChildItems>
 				<InputField name="РазмерБатчаРегистров" id="129"><DataPath>РазмерБатчаРегистров</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Размер батча независимых регистров</v8:content></v8:item></Title><ContextMenu name="РазмерБатчаРегистровКонтекстноеМеню" id="130"/><ExtendedTooltip name="РазмерБатчаРегистровРасширеннаяПодсказка" id="131"/></InputField>
+				<CheckBoxField name="ЗаписыватьВРегистрыПриНесоответствииСтруктуры" id="152"><DataPath>ЗаписыватьВРегистрыПриНесоответствииСтруктуры</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Записывать в регистры приемника, даже если структура регистра приемника не соответствует структуре источника</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ЗаписыватьВРегистрыПриНесоответствииСтруктурыКонтекстноеМеню" id="153"/><ExtendedTooltip name="ЗаписыватьВРегистрыПриНесоответствииСтруктурыРасширеннаяПодсказка" id="154"/></CheckBoxField>
 				<UsualGroup name="ФазыМиграцииСтрока1" id="105"><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>None</Representation><ShowTitle>false</ShowTitle><ExtendedTooltip name="ФазыМиграцииСтрока1РасширеннаяПодсказка" id="106"/>
 					<ChildItems>
 						<Button name="ВосстановитьПредопределенныеДанные" id="91"><Type>UsualButton</Type><CommandName>Form.Command.ВосстановитьПредопределенныеДанные</CommandName><ExtendedTooltip name="ВосстановитьПредопределенныеДанныеРасширеннаяПодсказка" id="92"/></Button>
@@ -149,6 +150,7 @@
 		<Attribute name="ПутьЖурналаПродолжения" id="14"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Checkpoint-журнал JSONL</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
 		<Attribute name="ИспользоватьПолныйXDTO" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Использовать XDTO-first</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 		<Attribute name="ТолькоФормыОбъектовОУ" id="16"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Формы оригинальных объектов и объектов с реквизитами Рар_* ОУ</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ЗаписыватьВРегистрыПриНесоответствииСтруктуры" id="17"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Записывать в регистры приемника при несовпадении структуры</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПроверитьПодключение" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить подключение</v8:content></v8:item></Title><Action>ПроверитьПодключение</Action></Command>

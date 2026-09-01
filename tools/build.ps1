@@ -101,7 +101,8 @@ $requiredWriteResumeAttributes = @(
     'РазмерБатчаРегистров',
     'ПродолжатьЗапись',
     'ПутьЖурналаПродолжения',
-    'ИспользоватьПолныйXDTO'
+    'ИспользоватьПолныйXDTO',
+    'ЗаписыватьВРегистрыПриНесоответствииСтруктуры'
 )
 foreach ($requiredAttribute in $requiredWriteResumeAttributes) {
     $attributeNode = $formDocument.SelectSingleNode(
@@ -377,7 +378,7 @@ $allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Rec
 $requiredWriteFixMarkers = @(
     'СовпадаетЗанятыйМаксимум',
     'ОжидаемоеСубконто.Количество() = 0',
-    'phaseOrderVersion", 2',
+    'phaseOrderVersion", 3',
     '22-platform-users'
 )
 foreach ($requiredMarker in $requiredWriteFixMarkers) {
@@ -590,6 +591,12 @@ $requiredDumpModuleMarkers = @(
 	'Регистр целиком пропущен: структурное сопоставление неполно, частичная запись запрещена.'
 	'ИзНихСтруктурныхБлокеров='
 	'"blocked_structure"'
+	'УстановитьЗаписьРегистровПриНесоответствииСтруктуры'
+	'ЗаписьРегистровПриНесоответствииСтруктурыРазрешена'
+	'RegisterKeyCollisions'
+	'register-key-collisions'
+	'ЗаписыватьВРегистрыПриНесоответствииСтруктуры = Истина'
+	'ВыполнитьСамопроверкуПроекцииРегистров'
 )
 foreach ($requiredMarker in $requiredDumpModuleMarkers) {
     if (-not $allModuleText.Contains($requiredMarker)) {
