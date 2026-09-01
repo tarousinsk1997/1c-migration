@@ -587,6 +587,9 @@ $requiredDumpModuleMarkers = @(
 	'Задача.РеквизитыАдресации'
 	'IntegrationQueues'
 	'DataSeparation'
+	'Регистр целиком пропущен: структурное сопоставление неполно, частичная запись запрещена.'
+	'ИзНихСтруктурныхБлокеров='
+	'"blocked_structure"'
 )
 foreach ($requiredMarker in $requiredDumpModuleMarkers) {
     if (-not $allModuleText.Contains($requiredMarker)) {

@@ -153,7 +153,7 @@ $result = [pscustomobject]@{
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
-    $result.MigrationPhases -ne 22 -or $result.ReferenceMapColumns -ne 7 -or
+    $result.MigrationPhases -ne 23 -or $result.ReferenceMapColumns -ne 7 -or
     $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 13 -or
     $result.CheckpointColumns -ne 7 -or $result.WriteBatchColumns -ne 16 -or
     $result.RegisterStateColumns -ne 27 -or
