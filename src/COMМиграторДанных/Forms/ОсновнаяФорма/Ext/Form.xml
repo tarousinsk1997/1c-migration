@@ -63,6 +63,7 @@
 				<Button name="СканироватьДамп" id="76"><Type>UsualButton</Type><CommandName>Form.Command.СканироватьДамп</CommandName><ExtendedTooltip name="СканироватьДампРасширеннаяПодсказка" id="77"/></Button>
 				<Button name="СканироватьДампСИсходниками" id="80"><Type>UsualButton</Type><CommandName>Form.Command.СканироватьДампСИсходниками</CommandName><ExtendedTooltip name="СканироватьДампСИсходникамиРасширеннаяПодсказка" id="81"/></Button>
 				<Button name="ВыгрузитьЛогикуИДанные" id="89"><Type>UsualButton</Type><CommandName>Form.Command.ВыгрузитьЛогикуИДанные</CommandName><ExtendedTooltip name="ВыгрузитьЛогикуИДанныеРасширеннаяПодсказка" id="90"/></Button>
+				<CheckBoxField name="ТолькоФормыОбъектовОУ" id="149"><DataPath>ТолькоФормыОбъектовОУ</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Формы оригинальных объектов и объектов с реквизитами Рар_* ОУ</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ТолькоФормыОбъектовОУКонтекстноеМеню" id="150"/><ExtendedTooltip name="ТолькоФормыОбъектовОУРасширеннаяПодсказка" id="151"/></CheckBoxField>
 				<Button name="ВыгрузитьФормыИМакеты" id="147"><Type>UsualButton</Type><CommandName>Form.Command.ВыгрузитьФормыИМакеты</CommandName><ExtendedTooltip name="ВыгрузитьФормыИМакетыРасширеннаяПодсказка" id="148"/></Button>
 			</ChildItems>
 		</UsualGroup>
@@ -147,6 +148,7 @@
 		<Attribute name="ПродолжатьЗапись" id="13"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать запись</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 		<Attribute name="ПутьЖурналаПродолжения" id="14"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Checkpoint-журнал JSONL</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
 		<Attribute name="ИспользоватьПолныйXDTO" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Использовать XDTO-first</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ТолькоФормыОбъектовОУ" id="16"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Формы оригинальных объектов и объектов с реквизитами Рар_* ОУ</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПроверитьПодключение" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить подключение</v8:content></v8:item></Title><Action>ПроверитьПодключение</Action></Command>

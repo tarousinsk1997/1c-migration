@@ -81,7 +81,8 @@ if ($null -eq $objectType -or
 
 $requiredDumpAttributes = @(
     'КаталогКастомногоДампа',
-    'КаталогТиповогоДампа'
+    'КаталогТиповогоДампа',
+    'ТолькоФормыОбъектовОУ'
 )
 foreach ($requiredAttribute in $requiredDumpAttributes) {
     $attributeNode = $formDocument.SelectSingleNode(
@@ -419,7 +420,7 @@ $requiredDumpModuleMarkers = @(
     'thin-client-omitted-no-server-calls',
     'containsSourceCode',
     'requiresSourceExtraction',
-    'scannerVersion", "1.7.0-four-client-modes',
+    'scannerVersion", "1.8.0-form-packages-ou-filter',
     'formsExcluded',
     'templatesExcluded',
     'ownObjectFormsIncluded',
@@ -430,9 +431,18 @@ $requiredDumpModuleMarkers = @(
     'nonFormLogicIncluded',
     'ФайлДампаРазрешенФильтромФормКлиент',
     'ОтобратьФормыСправочниковИДокументовНаКлиенте',
+    'ПакетыФормыРазличаютсяНаКлиенте',
+    'НайтиОбъектыСРеквизитамиОУНаКлиенте',
     'ПолучитьОтобранныеПутиФормИМакетовНаКлиенте',
     'ИмяФормыЗаканчиваетсяЦифройНаКлиенте',
-    'ПолучитьДобавленныеITРеквизитыФормыНаКлиенте',
+    'ouObjectAttributeFilterEnabled',
+    'originalCustomObjectsAlwaysIncluded',
+    'ouAttributes',
+    'changed-vendor-form',
+    'removed-vendor-form',
+    'Рар_КодСправочникаОУ',
+    'Рар_КодДокументаОУ',
+    'Рар_Изменено',
     'formBinExcluded',
     'not-stored-paths-only',
     'ПолучитьСписокФайловНаКлиенте',
