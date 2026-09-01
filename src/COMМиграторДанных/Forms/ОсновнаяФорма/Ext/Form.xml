@@ -34,7 +34,7 @@
 				<Button name="ВыбратьКаталогЖурналов" id="58"><Type>UsualButton</Type><CommandName>Form.Command.ВыбратьКаталогЖурналов</CommandName><ExtendedTooltip name="ВыбратьКаталогЖурналовРасширеннаяПодсказка" id="59"/></Button>
 			</ChildItems>
 		</UsualGroup>
-		<CheckBoxField name="ИспользоватьПолныйXDTO" id="144"><DataPath>ИспользоватьПолныйXDTO</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Использовать полный XDTO для сложных значений (экспериментально)</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ИспользоватьПолныйXDTOКонтекстноеМеню" id="145"/><ExtendedTooltip name="ИспользоватьПолныйXDTOРасширеннаяПодсказка" id="146"/></CheckBoxField>
+		<CheckBoxField name="ИспользоватьПолныйXDTO" id="144"><DataPath>ИспользоватьПолныйXDTO</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Использовать XDTO-first для ObjectData и сложных значений (экспериментально)</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ИспользоватьПолныйXDTOКонтекстноеМеню" id="145"/><ExtendedTooltip name="ИспользоватьПолныйXDTOРасширеннаяПодсказка" id="146"/></CheckBoxField>
 		<CheckBoxField name="ПродолжатьЗапись" id="132"><DataPath>ПродолжатьЗапись</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать запись по checkpoint-журналу</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><Events><Event name="OnChange">ПродолжатьЗаписьПриИзменении</Event></Events><ContextMenu name="ПродолжатьЗаписьКонтекстноеМеню" id="133"/><ExtendedTooltip name="ПродолжатьЗаписьРасширеннаяПодсказка" id="134"/></CheckBoxField>
 		<UsualGroup name="ПродолжениеЗаписи" id="135"><Group>Horizontal</Group><Behavior>Usual</Behavior><Representation>None</Representation><ShowTitle>false</ShowTitle><Visible>false</Visible><ExtendedTooltip name="ПродолжениеЗаписиРасширеннаяПодсказка" id="136"/>
 			<ChildItems>
@@ -147,7 +147,7 @@
 		<Attribute name="РазмерБатчаРегистров" id="12"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Размер батча независимых регистров</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Attribute>
 		<Attribute name="ПродолжатьЗапись" id="13"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать запись</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 		<Attribute name="ПутьЖурналаПродолжения" id="14"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Checkpoint-журнал JSONL</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
-		<Attribute name="ИспользоватьПолныйXDTO" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Использовать полный XDTO</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ИспользоватьПолныйXDTO" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Использовать XDTO-first</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ПроверитьПодключение" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить подключение</v8:content></v8:item></Title><Action>ПроверитьПодключение</Action></Command>

@@ -201,13 +201,22 @@ if ((Get-COMProperty $typeDescriptionSelfTest 'ТиповПроверено') -l
 }
 $fullXDTOSelfTest = Invoke-COMMethod $processor `
     'ВыполнитьСамопроверкуПолногоXDTO' @($singlePhaseSource)
+$objectDataXDTOSelfTest = Invoke-COMMethod $processor `
+    'ВыполнитьСамопроверкуПереназначенияСсылокXDTOObjectData'
 if ($UseFullXDTO) {
     if (-not (Get-COMProperty $fullXDTOSelfTest 'Выполнено') -or
         -not (Get-COMProperty $fullXDTOSelfTest 'Совпало')) {
         throw 'Включенный полный XDTO не прошел smoke-test ОписанияТипов.'
     }
+    if (-not (Get-COMProperty $objectDataXDTOSelfTest 'Выполнено') -or
+        (Get-COMProperty $objectDataXDTOSelfTest 'СсылокПереназначено') -ne 3 -or
+        -not (Get-COMProperty $objectDataXDTOSelfTest 'CircuitBreaker')) {
+        throw 'XDTO-first ObjectData не прошел переназначение ссылок или circuit breaker.'
+    }
 } elseif ((Get-COMProperty $fullXDTOSelfTest 'Выполнено')) {
     throw 'Полный XDTO был выполнен при выключенном флаге.'
+} elseif ((Get-COMProperty $objectDataXDTOSelfTest 'Выполнено')) {
+    throw 'XDTO-first ObjectData был выполнен при выключенном флаге.'
 }
 $singlePhasePreflight = Invoke-COMMethod $processor 'ВыполнитьПредварительныйАнализ' @(
     $connectionString, '', '', $COMConnector, $singlePhaseMapping, $singlePhaseSource)

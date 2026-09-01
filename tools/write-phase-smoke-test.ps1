@@ -304,6 +304,32 @@ function Invoke-WritePhase {
 $first = Invoke-WritePhase $run1Log
 $second = Invoke-WritePhase $run2Log
 
+$firstObjectDataContext = if ($Phase -eq 'Full') {
+    Get-COMProperty $first 'ObjectData'
+} elseif ($Phase -eq 'ObjectData') {
+    $first
+} else {
+    $null
+}
+$secondObjectDataContext = if ($Phase -eq 'Full') {
+    Get-COMProperty $second 'ObjectData'
+} elseif ($Phase -eq 'ObjectData') {
+    $second
+} else {
+    $null
+}
+if ($null -ne $firstObjectDataContext) {
+    $firstXDTOAttempts = Get-COMProperty $firstObjectDataContext 'XDTOПопыток'
+    $secondXDTOAttempts = Get-COMProperty $secondObjectDataContext 'XDTOПопыток'
+    $firstXDTOFallbacks = Get-COMProperty $firstObjectDataContext 'XDTOFallback'
+    $firstXDTODisabledTypes = Get-COMProperty $firstObjectDataContext 'XDTOТиповОтключено'
+    if (-not $UseFullXDTO -and
+        ($firstXDTOAttempts -ne 0 -or $secondXDTOAttempts -ne 0 -or
+         $firstXDTOFallbacks -ne 0 -or $firstXDTODisabledTypes -ne 0)) {
+        throw 'ObjectData вызвала XDTO-first при выключенном флаге.'
+    }
+}
+
 function Get-WriteStats {
     param($Result)
     if ($Phase -ne 'Full') {
@@ -449,6 +475,9 @@ if ($logText -match '(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a
     Target = $targetPath
     Phase = $Phase
     FullXDTOEnabled = [bool]$UseFullXDTO
+    XDTOAttempts = if ($null -ne $firstObjectDataContext) { $firstXDTOAttempts } else { 0 }
+    XDTOFallbacks = if ($null -ne $firstObjectDataContext) { $firstXDTOFallbacks } else { 0 }
+    XDTODisabledTypes = if ($null -ne $firstObjectDataContext) { $firstXDTODisabledTypes } else { 0 }
     FirstRead = $firstRead
     FirstCreated = $firstCreated
     FirstDeleted = $firstDeleted
