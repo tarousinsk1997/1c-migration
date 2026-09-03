@@ -20,7 +20,7 @@
 Первая строка — `write_resume_header`:
 
 ```json
-{"type":"write_resume_header","schema":1,"phaseOrderVersion":4,"migratorVersion":"0.10.22","sourceConfiguration":"...","sourceVersion":"...","targetConfiguration":"...","targetVersion":"...","sourceFingerprint":"sha256:...","targetFingerprint":"sha256:...","independentRegisterBatchSize":5000,"fullXDTOEnabled":true,"registerProjectionEnabled":true}
+{"type":"write_resume_header","schema":1,"phaseOrderVersion":4,"migratorVersion":"0.10.23","sourceConfiguration":"...","sourceVersion":"...","targetConfiguration":"...","targetVersion":"...","sourceFingerprint":"sha256:...","targetFingerprint":"sha256:...","independentRegisterBatchSize":5000,"fullXDTOEnabled":true,"registerProjectionEnabled":true}
 ```
 
 Последующие строки имеют один из типов:

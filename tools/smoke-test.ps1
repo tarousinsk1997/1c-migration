@@ -111,6 +111,7 @@ $numberingState = Invoke-COMMethod $processor 'СоздатьТаблицуСо�
 $administrativeChannels = Invoke-COMMethod $processor 'СоздатьТаблицуАдминистративныхКаналов'
 $writeContext = Invoke-COMMethod $processor 'СоздатьКонтекстЗаписывающихФаз' @('smoke-token')
 $registerProjectionSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуПроекцииРегистров'
+$registerInventoryKeySelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуКлючейИнвентаризацииРегистров'
 $finalValidationTypesSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуТиповИтоговойВалидации'
 $valueStorageSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуВложенногоХранилищаЗначения'
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
@@ -157,6 +158,9 @@ $result = [pscustomobject]@{
     RegisterProjectionEnabledMode = Get-COMProperty $registerProjectionSelfTest 'ВключенныйРежим'
     RegisterProjectionDisabledMode = Get-COMProperty $registerProjectionSelfTest 'ВыключенныйРежим'
     RegisterCollisionLogPrefix = Get-COMProperty $registerProjectionSelfTest 'ПрефиксЖурналаКоллизий'
+    RegisterInventoryPeriodKey = Get-COMProperty $registerInventoryKeySelfTest 'ПериодВходитВКлюч'
+    RegisterInventoryLineKey = Get-COMProperty $registerInventoryKeySelfTest 'НомерСтрокиВходитВКлюч'
+    RegisterInventoryKeysRedacted = Get-COMProperty $registerInventoryKeySelfTest 'КлючиНеСодержатОткрытыхЗначений'
     FinalValidationTypeQuery = Get-COMProperty $finalValidationTypesSelfTest 'ЗапросВыполнен'
     FinalValidationTypeFields = Get-COMProperty $finalValidationTypesSelfTest 'ПолейПроверено'
     FinalValidationReferenceTypes = Get-COMProperty $finalValidationTypesSelfTest 'РаспределениеСсылкиНепустое'
@@ -178,6 +182,9 @@ if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.J
     -not $result.RegisterProjectionEnabledMode -or
     -not $result.RegisterProjectionDisabledMode -or
     $result.RegisterCollisionLogPrefix -ne 'register-key-collisions' -or
+    -not $result.RegisterInventoryPeriodKey -or
+    -not $result.RegisterInventoryLineKey -or
+    -not $result.RegisterInventoryKeysRedacted -or
     -not $result.FinalValidationTypeQuery -or
     $result.FinalValidationTypeFields -ne 2 -or
     -not $result.FinalValidationVTFiltered -or

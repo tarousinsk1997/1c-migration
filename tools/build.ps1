@@ -5,7 +5,11 @@ param(
 
     [string]$Platform = 'C:\Program Files\1cv8\8.3.27.2170\bin\1cv8.exe',
 
-    [switch]$FullPreflight
+    [switch]$FullPreflight,
+
+    [switch]$SkipLocalDelivery,
+
+    [switch]$OnlyLocalDelivery
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,6 +23,139 @@ $equivalenceRules = Join-Path $projectRoot 'WRITE-EQUIVALENCE-RULES.md'
 $buildDirectory = Join-Path $projectRoot 'build'
 $output = Join-Path $buildDirectory 'COMМиграторДанных.epf'
 $log = Join-Path $buildDirectory 'designer-build.log'
+
+if ($SkipLocalDelivery -and $OnlyLocalDelivery) {
+    throw 'Параметры SkipLocalDelivery и OnlyLocalDelivery нельзя использовать одновременно.'
+}
+
+function Remove-GeneratedDeliveryDirectory {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$DeliveryRoot,
+
+        [Parameter(Mandatory = $true)]
+        [string]$TargetPath
+    )
+
+    $rootPath = [System.IO.Path]::GetFullPath($DeliveryRoot).TrimEnd('\') + '\'
+    $resolvedTarget = [System.IO.Path]::GetFullPath($TargetPath).TrimEnd('\')
+    if (-not $resolvedTarget.StartsWith(
+            $rootPath,
+            [System.StringComparison]::OrdinalIgnoreCase) -or
+        (Split-Path -Parent $resolvedTarget) -ne $rootPath.TrimEnd('\')) {
+        throw "Отказ от удаления каталога вне корня локальной поставки: $resolvedTarget"
+    }
+    if (Test-Path -LiteralPath $resolvedTarget) {
+        Remove-Item -LiteralPath $resolvedTarget -Recurse -Force
+    }
+}
+
+function Publish-LocalDelivery {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$MigratorRoot,
+
+        [Parameter(Mandatory = $true)]
+        [string]$MigratorVersion,
+
+        [Parameter(Mandatory = $true)]
+        [string]$ExternalProcessor
+    )
+
+    $extensionRoot = [System.IO.Path]::GetFullPath(
+        (Join-Path $MigratorRoot '..\buh_migration'))
+    $deliveryRoot = Join-Path $MigratorRoot 'delivery-local'
+    $packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))"
+    $packagePath = Join-Path $deliveryRoot $packageName
+    $stagingName = '.staging-' + [System.Guid]::NewGuid().ToString('N')
+    $stagingPath = Join-Path $deliveryRoot $stagingName
+    $extensionArtifacts = @(
+        'IT_УвеличениеКодаПланаСчетов.cfe',
+        'IT_ОсновноеРасширение.cfe'
+    )
+    $migratorDocuments = @(
+        'README.md',
+        'USER-GUIDE.md',
+        'OPEN-MIGRATION-ISSUES.md',
+        'MIGRATION-CHANNEL-COVERAGE.md',
+        'DIAGNOSTIC-PHASE-DESIGN.md',
+        'WRITE-PHASE-DESIGN.md',
+        'WRITE-EQUIVALENCE-RULES.md',
+        'WRITE-RESUME-JOURNAL-DESIGN.md'
+    )
+    $extensionDocuments = @(
+        'BORROWED-REGISTER-STORAGE-LIMITATIONS.md',
+        'DATA-STORAGE-COVERAGE.md'
+    )
+
+    New-Item -ItemType Directory -Path $deliveryRoot -Force | Out-Null
+    New-Item -ItemType Directory -Path $stagingPath -Force | Out-Null
+    try {
+        $artifactRoot = Join-Path $stagingPath 'artifacts'
+        New-Item -ItemType Directory -Path $artifactRoot -Force | Out-Null
+        Copy-Item -LiteralPath $ExternalProcessor -Destination $artifactRoot -Force
+        foreach ($artifactName in $extensionArtifacts) {
+            $artifactSource = Join-Path $extensionRoot "build\$artifactName"
+            if (-not (Test-Path -LiteralPath $artifactSource -PathType Leaf)) {
+                throw "Артефакт расширения для поставки не найден: $artifactSource"
+            }
+            Copy-Item -LiteralPath $artifactSource -Destination $artifactRoot -Force
+        }
+
+        $docsRoot = Join-Path $stagingPath 'docs'
+        New-Item -ItemType Directory -Path $docsRoot -Force | Out-Null
+        foreach ($documentName in $migratorDocuments) {
+            $documentSource = Join-Path $MigratorRoot $documentName
+            if (-not (Test-Path -LiteralPath $documentSource -PathType Leaf)) {
+                throw "Документ мигратора для поставки не найден: $documentSource"
+            }
+            Copy-Item -LiteralPath $documentSource -Destination $docsRoot -Force
+        }
+        foreach ($documentName in $extensionDocuments) {
+            $documentSource = Join-Path $extensionRoot "docs\$documentName"
+            if (-not (Test-Path -LiteralPath $documentSource -PathType Leaf)) {
+                throw "Документ расширения для поставки не найден: $documentSource"
+            }
+            Copy-Item -LiteralPath $documentSource -Destination $docsRoot -Force
+        }
+
+        $packageReadme = @"
+# Локальный комплект поставки COMМиграторДанных $MigratorVersion
+
+Дата сборки комплекта: **$((Get-Date).ToString('yyyy-MM-dd'))**.
+
+Начальная точка: [руководство пользователя](docs/USER-GUIDE.md).
+
+Каталог artifacts/ содержит ровно три исполняемых артефакта: обработку EPF и два расширения CFE. Каталог docs/ содержит только документацию первичной поставки. Исходники расширений, XML-дампы, скрипты и журнальные аудиты в комплект не копируются.
+
+Целостность файлов проверяется по SHA256SUMS.txt. Каталог delivery-local/ должен оставаться исключенным из Git.
+"@
+        Set-Content -LiteralPath (Join-Path $stagingPath 'README.md') -Value $packageReadme -Encoding UTF8
+
+        $checksumPath = Join-Path $stagingPath 'SHA256SUMS.txt'
+        $checksumLines = Get-ChildItem -LiteralPath $stagingPath -Recurse -File |
+            Where-Object { $_.FullName -ne $checksumPath } |
+            ForEach-Object {
+                $relativePath = [System.IO.Path]::GetRelativePath(
+                    $stagingPath, $_.FullName).Replace('\', '/')
+                $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+                [pscustomobject]@{ RelativePath = $relativePath; Line = "$hash *$relativePath" }
+            } |
+            Sort-Object RelativePath |
+            Select-Object -ExpandProperty Line
+        Set-Content -LiteralPath $checksumPath -Value $checksumLines -Encoding UTF8
+
+        Remove-GeneratedDeliveryDirectory -DeliveryRoot $deliveryRoot -TargetPath $packagePath
+        Move-Item -LiteralPath $stagingPath -Destination $packagePath
+    } catch {
+        if (Test-Path -LiteralPath $stagingPath) {
+            Remove-GeneratedDeliveryDirectory -DeliveryRoot $deliveryRoot -TargetPath $stagingPath
+        }
+        throw
+    }
+
+    Write-Output $packagePath
+}
 
 if (-not (Test-Path -LiteralPath $Platform -PathType Leaf)) {
     throw "Платформа 1С не найдена: $Platform"
@@ -269,6 +406,28 @@ if ($null -eq $lightDryRunAction -or
 
 $formModuleText = Get-Content -LiteralPath $formModule -Raw -Encoding UTF8
 $objectModuleText = Get-Content -LiteralPath $objectModule -Raw -Encoding UTF8
+$migratorVersions = @(
+    [System.Text.RegularExpressions.Regex]::Matches(
+        $objectModuleText,
+        'migratorVersion"\s*,\s*"(?<version>\d+\.\d+\.\d+)"') |
+        ForEach-Object { $_.Groups['version'].Value } |
+        Sort-Object -Unique
+)
+if ($migratorVersions.Count -ne 1) {
+    throw 'Не удалось однозначно определить версию мигратора из заголовков журналов.'
+}
+$migratorVersion = $migratorVersions[0]
+if ($OnlyLocalDelivery) {
+    if (-not (Test-Path -LiteralPath $output -PathType Leaf)) {
+        throw "Собранная обработка для локальной поставки не найдена: $output"
+    }
+    $deliveryPath = Publish-LocalDelivery `
+        -MigratorRoot $projectRoot `
+        -MigratorVersion $migratorVersion `
+        -ExternalProcessor $output
+    Write-Output "Локальный комплект поставки: $deliveryPath"
+    return
+}
 if ($formModuleText -notmatch 'РазмерБатчаРегистров\s*=\s*5000\s*;' -or
     $formModuleText -notmatch 'ПутьЖурналаПродолжения,\s*РазмерБатчаРегистров\)' -or
     $objectModuleText -notmatch 'independentRegisterBatchSize' -or
@@ -698,3 +857,11 @@ if ($FullPreflight) {
     $smokeParameters.FullPreflight = $true
 }
 & (Join-Path $PSScriptRoot 'smoke-test.ps1') @smokeParameters
+
+if (-not $SkipLocalDelivery) {
+    $deliveryPath = Publish-LocalDelivery `
+        -MigratorRoot $projectRoot `
+        -MigratorVersion $migratorVersion `
+        -ExternalProcessor $output
+    Write-Output "Локальный комплект поставки: $deliveryPath"
+}
