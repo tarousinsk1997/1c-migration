@@ -42,6 +42,7 @@ if (-not (Test-Path -LiteralPath $equivalenceRules -PathType Leaf)) {
 
 $equivalenceText = Get-Content -LiteralPath $equivalenceRules -Raw -Encoding UTF8
 $requiredEquivalenceChannels = @(
+    'PredefinedRestoration',
     'ReferenceShells',
     'ObjectData',
     'Константы',
@@ -381,7 +382,9 @@ $allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Rec
 $requiredWriteFixMarkers = @(
     'СовпадаетЗанятыйМаксимум',
     'ОжидаемоеСубконто.Количество() = 0',
-    'phaseOrderVersion", 3',
+    'phaseOrderVersion", 4',
+    'Результат.Добавить("PredefinedRestoration")',
+    'ВыполнитьВосстановлениеПредопределенныхДанныхДляПолногоТеста',
     '22-platform-users'
 )
 foreach ($requiredMarker in $requiredWriteFixMarkers) {
@@ -603,11 +606,24 @@ $requiredDumpModuleMarkers = @(
 	'register-key-collisions'
 	'ЗаписыватьВРегистрыПриНесоответствииСтруктуры = Истина'
 	'ВыполнитьСамопроверкуПроекцииРегистров'
+	'ВидСубконто = Неопределено Или Не ЗначениеЗаполнено(ВидСубконто)'
+	'ЗаписатьИлиАгрегироватьИсключениеРегистра'
+	'ЗаписатьИтогиАгрегированныхОшибокРегистров'
+	'МетаданныеИсточника.Dimensions.Count()'
+	'Если Не НовоеЗадание И ПустаяСтрока(НесовпавшиеПоля) Тогда'
+	'ТекущаяВерсияПолнотекстовогоПоискаИсточника'
+	'СостояниеКартыXDTO.ОшибкиПодготовки'
+	'ИсключеноПолитикой; СервисыИнтеграцииОтсутствуют'
 )
 foreach ($requiredMarker in $requiredDumpModuleMarkers) {
     if (-not $allModuleText.Contains($requiredMarker)) {
         throw "Модуль формы не содержит обязательную часть сканера дампа: $requiredMarker"
     }
+}
+if ($objectModuleText.Contains('Сервис.Channels') -or
+    $objectModuleText.Contains('Сервис.Каналы') -or
+    $objectModuleText.Contains('IntegrationServices[Сервис.Name]')) {
+    throw 'Осознанно исключенный канал сервисов интеграции снова обращается к COM/API очередей.'
 }
 
 $forbiddenSystemDataMarkers = @(

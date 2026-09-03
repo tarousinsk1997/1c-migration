@@ -111,6 +111,7 @@ $numberingState = Invoke-COMMethod $processor 'СоздатьТаблицуСо�
 $administrativeChannels = Invoke-COMMethod $processor 'СоздатьТаблицуАдминистративныхКаналов'
 $writeContext = Invoke-COMMethod $processor 'СоздатьКонтекстЗаписывающихФаз' @('smoke-token')
 $registerProjectionSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуПроекцииРегистров'
+$finalValidationTypesSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуТиповИтоговойВалидации'
 $valueStorageSelfTest = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуВложенногоХранилищаЗначения'
 $migrationParameters = Invoke-COMMethod $processor 'СоздатьПараметрыМиграции'
 $policy = Invoke-COMMethod $processor 'ПолучитьПолитикуМиграции'
@@ -156,6 +157,13 @@ $result = [pscustomobject]@{
     RegisterProjectionEnabledMode = Get-COMProperty $registerProjectionSelfTest 'ВключенныйРежим'
     RegisterProjectionDisabledMode = Get-COMProperty $registerProjectionSelfTest 'ВыключенныйРежим'
     RegisterCollisionLogPrefix = Get-COMProperty $registerProjectionSelfTest 'ПрефиксЖурналаКоллизий'
+    FinalValidationTypeQuery = Get-COMProperty $finalValidationTypesSelfTest 'ЗапросВыполнен'
+    FinalValidationTypeFields = Get-COMProperty $finalValidationTypesSelfTest 'ПолейПроверено'
+    FinalValidationReferenceTypes = Get-COMProperty $finalValidationTypesSelfTest 'РаспределениеСсылкиНепустое'
+    FinalValidationCodeTypes = Get-COMProperty $finalValidationTypesSelfTest 'РаспределениеКодаНепустое'
+    FinalValidationVTFiltered = Get-COMProperty $finalValidationTypesSelfTest 'СлужебнаяVTОтфильтрована'
+    FinalValidationLeadingCKFiltered = Get-COMProperty $finalValidationTypesSelfTest 'СлужебнаяLeadingCKОтфильтрована'
+    FinalValidationNormalFieldKept = Get-COMProperty $finalValidationTypesSelfTest 'ОбычноеПолеНеОтфильтровано'
 }
 
 if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
@@ -170,6 +178,11 @@ if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.J
     -not $result.RegisterProjectionEnabledMode -or
     -not $result.RegisterProjectionDisabledMode -or
     $result.RegisterCollisionLogPrefix -ne 'register-key-collisions' -or
+    -not $result.FinalValidationTypeQuery -or
+    $result.FinalValidationTypeFields -ne 2 -or
+    -not $result.FinalValidationVTFiltered -or
+    -not $result.FinalValidationLeadingCKFiltered -or
+    -not $result.FinalValidationNormalFieldKept -or
     $result.ValueStorageSelfTestStorages -ne 2 -or
     $result.ValueStorageSelfTestNested -lt 9 -or
     $result.ValueStorageSelfTestBinarySHA256 -ne 1 -or

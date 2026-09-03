@@ -20,7 +20,7 @@
 Первая строка — `write_resume_header`:
 
 ```json
-{"type":"write_resume_header","schema":1,"phaseOrderVersion":3,"migratorVersion":"0.10.17","sourceConfiguration":"...","sourceVersion":"...","targetConfiguration":"...","targetVersion":"...","sourceFingerprint":"sha256:...","targetFingerprint":"sha256:...","independentRegisterBatchSize":5000,"fullXDTOEnabled":false,"registerProjectionEnabled":true}
+{"type":"write_resume_header","schema":1,"phaseOrderVersion":4,"migratorVersion":"0.10.22","sourceConfiguration":"...","sourceVersion":"...","targetConfiguration":"...","targetVersion":"...","sourceFingerprint":"sha256:...","targetFingerprint":"sha256:...","independentRegisterBatchSize":5000,"fullXDTOEnabled":true,"registerProjectionEnabled":true}
 ```
 
 Последующие строки имеют один из типов:
@@ -34,6 +34,12 @@
 - `batch_started`, `batch_completed`, `batch_fallback` — обезличенный прогресс независимого регистра; событие содержит фактическое число строк батча и заданный пользователем предельный размер;
 - `heartbeat` — периодический обезличенный прогресс;
 - `run_completed` — полный тест штатно вернул результат.
+
+Версия порядка фаз 4 добавляет первым checkpoint `PredefinedRestoration`. Он
+выполняет платформенное, БСП- и ручное восстановление предопределенных данных до
+`ReferenceShells`. Ошибка дает `phase_aborted`, поэтому при продолжении
+восстановление выполняется повторно, а последующие фазы текущего запуска всё равно
+получают возможность собрать собственные ошибки.
 
 У каждой строки после заголовка есть новый `runId`, время `at`, а для фаз и объектов — их порядковые номера. Реальные ключи регистратора и измерений не записываются.
 
