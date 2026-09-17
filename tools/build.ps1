@@ -307,7 +307,7 @@ if ($OnlyLocalDelivery) {
     return
 }
 if ($formModuleText -notmatch 'РазмерБатчаРегистров\s*=\s*5000\s*;' -or
-    $formModuleText -notmatch 'ПутьЖурналаПродолжения,\s*РазмерБатчаРегистров\)' -or
+    $formModuleText -notmatch 'ПутьЖурналаПродолжения,\s*РазмерБатчаРегистров,\s*ТекстПродолжения\)' -or
     $objectModuleText -notmatch 'independentRegisterBatchSize' -or
     $objectModuleText -notmatch 'configuredBatchSize') {
     throw 'Размер батча независимых регистров не проходит от формы в фазу и checkpoint-журнал.'

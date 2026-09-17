@@ -84,6 +84,7 @@ $migratorDocuments = @(
     'COMPOSITE-VALUES-FIX-20260917.md'
     'REFERENCE-PROJECTION-FIX-20260917.md'
     'STRUCTURE-LOGS-20260917.md'
+    'CLIENT-LOGS-20260917.md'
     'PREDEFINED-CLEANUP-20260917.md'
 )
 $extensionDocuments = @(
