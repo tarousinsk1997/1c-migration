@@ -20,7 +20,7 @@
 Первая строка — `write_resume_header`:
 
 ```json
-{"type":"write_resume_header","schema":1,"phaseOrderVersion":4,"migratorVersion":"0.10.23","sourceConfiguration":"...","sourceVersion":"...","targetConfiguration":"...","targetVersion":"...","sourceFingerprint":"sha256:...","targetFingerprint":"sha256:...","independentRegisterBatchSize":5000,"fullXDTOEnabled":true,"registerProjectionEnabled":true}
+{"type":"write_resume_header","schema":1,"phaseOrderVersion":4,"migratorVersion":"0.10.28","sourceConfiguration":"...","sourceVersion":"...","targetConfiguration":"...","targetVersion":"...","sourceFingerprint":"sha256:...","targetFingerprint":"sha256:...","independentRegisterBatchSize":5000,"fullXDTOEnabled":true,"registerProjectionEnabled":true,"referenceProjectionEnabled":true,"referenceProjectionPolicyVersion":1,"predefinedCleanupPolicyVersion":1}
 ```
 
 Последующие строки имеют один из типов:
@@ -44,6 +44,18 @@
 У каждой строки после заголовка есть новый `runId`, время `at`, а для фаз и объектов — их порядковые номера. Реальные ключи регистратора и измерений не записываются.
 
 ## Поведение формы
+
+С версии 0.10.28 дополнительно проверяется `predefinedCleanupPolicyVersion: 1`.
+Прежний checkpoint восстановления не подтверждает очистку `#UUID`, поэтому
+старые журналы не принимаются для продолжения с новой политикой.
+
+С версии 0.10.26 существующий флаг регистров действует также на ссылочные
+объекты. Заголовок содержит одинаковые значения `registerProjectionEnabled`
+и `referenceProjectionEnabled`, а также `referenceProjectionPolicyVersion: 1`.
+При продолжении проверяются режим и версия этой политики. Прежние журналы без
+версии политики не принимаются: завершенные в них `ReferenceShells` и
+`ObjectData` могли целиком пропустить типы с расхождениями структуры.
+Для применения новой политики нужен новый запуск, без пропуска старых checkpoint.
 
 - Любой запуск полного теста ведет журнал checkpoint: без флага создается новый файл, с флагом события дописываются в выбранный файл.
 - Флаг `Продолжать запись` по умолчанию выключен.

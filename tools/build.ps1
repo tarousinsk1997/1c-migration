@@ -7,6 +7,8 @@ param(
 
     [switch]$FullPreflight,
 
+    [switch]$SkipRuntimeSmokeTest,
+
     [switch]$SkipLocalDelivery,
 
     [switch]$OnlyLocalDelivery
@@ -732,7 +734,11 @@ $smokeParameters = @{
 if ($FullPreflight) {
     $smokeParameters.FullPreflight = $true
 }
-& (Join-Path $PSScriptRoot 'smoke-test.ps1') @smokeParameters
+if ($SkipRuntimeSmokeTest) {
+    Write-Warning 'Runtime-smoke test пропущен: обработка собрана, выполнение на базе не проверено.'
+} else {
+    & (Join-Path $PSScriptRoot 'smoke-test.ps1') @smokeParameters
+}
 
 if (-not $SkipLocalDelivery) {
     $deliveryPath = & $deliveryScript `
