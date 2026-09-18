@@ -24,6 +24,7 @@ $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.Bindin
 $manager = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $manager 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
 Invoke-COMMethod $processor 'УстановитьИспользованиеПолногоXDTO' @($true) | Out-Null
+Invoke-COMMethod $processor 'УстановитьОбходСодержимогоХранилищ' @($true) | Out-Null
 $baseline = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуПереназначенияСсылокXDTOObjectData'
 if (-not (Get-COMProperty $baseline 'Выполнено') -or
     (Get-COMProperty $baseline 'СсылокПереназначено') -ne 3 -or

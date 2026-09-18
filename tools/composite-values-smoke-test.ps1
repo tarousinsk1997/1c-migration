@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$InfoBase,
     [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\COMМиграторДанных.epf'),
@@ -23,6 +23,7 @@ $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.Bindin
     $null, $protection, @($false)) | Out-Null
 $manager = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $manager 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+Invoke-COMMethod $processor 'УстановитьОбходСодержимогоХранилищ' @($true) | Out-Null
 $result = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуСоставныхЗначений' @($connection)
 $summary = [ordered]@{}
 foreach ($field in @('Выполнено', 'ВложенныеСсылки', 'COMFallback', 'КоллизияКлючей', 'ЗаписейИБ')) {

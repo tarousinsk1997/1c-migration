@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$MigratorRoot = (Split-Path -Parent $PSScriptRoot),
 
@@ -85,6 +85,10 @@ $migratorDocuments = @(
     'REFERENCE-PROJECTION-FIX-20260917.md'
     'STRUCTURE-LOGS-20260917.md'
     'CLIENT-LOGS-20260917.md'
+    'PERFORMANCE-PLAN-20260918.md'
+    'PERFORMANCE-OPTIMIZATIONS-20260918.md'
+    'PERFORMANCE-LOG-ANALYSIS-20260918.md'
+    'REGISTRAR-BATCHES-20260918.md'
     'REGISTRAR-DIAGNOSTICS-20260918.md'
     'PREDEFINED-NAME-EXCEPTIONS-20260918.md'
     'TYPED-XDTO-MAP-20260918.md'
@@ -92,6 +96,7 @@ $migratorDocuments = @(
 )
 $extensionDocuments = @(
     'BORROWED-REGISTER-STORAGE-LIMITATIONS.md',
+    'PROPERTY-TAX-SHADOW-20260918.md',
     'DATA-STORAGE-COVERAGE.md'
 )
 
@@ -126,6 +131,19 @@ try {
         Copy-Item -LiteralPath $documentSource -Destination $docsRoot -Force
     }
 
+    # Перенаправляем ссылки на файлы, реально входящие в переносимый комплект.
+    foreach ($documentFile in Get-ChildItem -LiteralPath $docsRoot -File) {
+        $documentText = Get-Content -LiteralPath $documentFile.FullName -Raw -Encoding UTF8
+        $documentText = $documentText.Replace('(build/COMМиграторДанных.epf)', '(../artifacts/COMМиграторДанных.epf)')
+        foreach ($artifactName in $extensionArtifacts) {
+            $documentText = $documentText.Replace("(../buh_migration/build/$artifactName)", "(../artifacts/$artifactName)")
+        }
+        foreach ($documentName in $extensionDocuments) {
+            $documentText = $documentText.Replace("(../buh_migration/docs/$documentName)", "($documentName)")
+        }
+        Set-Content -LiteralPath $documentFile.FullName -Value $documentText -Encoding UTF8 -NoNewline
+    }
+
     $packageReadme = @"
 # Локальный комплект поставки COMМиграторДанных $MigratorVersion
 
@@ -133,7 +151,17 @@ try {
 
 Начальная точка: [руководство пользователя](docs/USER-GUIDE.md).
 
-Каталог artifacts/ содержит ровно три исполняемых артефакта: обработку EPF и два расширения CFE. Каталог docs/ содержит только документацию первичной поставки. Исходники расширений, XML-дампы, скрипты и журнальные аудиты в комплект не копируются.
+Начиная с 0.10.37: [пакетное чтение и запись регистраторных регистров](docs/REGISTRAR-BATCHES-20260918.md), по умолчанию до 5000 строк или 100 регистраторов без разделения полного набора.
+
+Каталог artifacts/ содержит обработку EPF и два расширения CFE. Каталог docs/ содержит документацию и отчет о длительности прогона 0.10.29. Исходники, XML-дампы, скрипты и исходные журналы в комплект не копируются.
+
+Порядок установки расширений: сначала IT_УвеличениеКодаПланаСчетов.cfe, затем IT_ОсновноеРасширение.cfe. Обновите конфигурацию базы и перезапустите сеанс перед открытием обработки.
+
+Начальные флаги: серверное журналирование включено; обход содержимого ХранилищеЗначения выключен (копирование as-is). Для переназначения ссылок внутри хранилищ включите обход. Подробности: [изменения 0.10.36](docs/PERFORMANCE-OPTIMIZATIONS-20260918.md).
+
+Расширение включает теневой регистр ставок налога и канал его переноса. Изменения прикладного поведения при удалении обращений к другим недоступным полям перечислены в [описании теневого регистра](docs/PROPERTY-TAX-SHADOW-20260918.md). Перед переносом используйте новый checkpoint с текущими признаками политики теневого регистра и режима хранилищ.
+
+Сборка и локальные функциональные проверки выполнены на платформе 8.5.1.1343. Полный прогон на рабочих данных и измерение ускорения выполняются в контуре миграции.
 
 Целостность файлов проверяется по SHA256SUMS.txt. Каталог delivery-local/ должен оставаться исключенным из Git.
 "@

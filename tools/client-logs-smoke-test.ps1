@@ -23,6 +23,7 @@ $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.Bindin
     $null, $protection, @($false)) | Out-Null
 $manager = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $manager 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+Invoke-COMMethod $processor 'УстановитьОбходСодержимогоХранилищ' @($true) | Out-Null
 $result = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуКлиентскихЖурналов'
 $packet = (Get-COMProperty $result 'ПакетJSON') | ConvertFrom-Json
 if (-not $packet.ОшибкаСерверногоВызова) { throw 'Exception packet marker missing' }
