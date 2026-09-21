@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+﻿<?xml version='1.0' encoding='UTF-8'?>
 <Form xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
 	<Title>
 		<v8:item>
@@ -267,6 +267,11 @@
 			<ControlRepresentation>Picture</ControlRepresentation>
 			<ExtendedTooltip name="ДиагностикиРасширеннаяПодсказка" id="16"/>
 			<ChildItems>
+				<Button name="ПоискНачальныхДублей" id="182">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПоискНачальныхДублей</CommandName>
+							<ExtendedTooltip name="ПоискНачальныхДублейПодсказка" id="183"/>
+						</Button>
 				<UsualGroup name="ДиагностикиСтрока1" id="99">
 					<Group>Horizontal</Group>
 					<Behavior>Usual</Behavior>
@@ -1194,6 +1199,15 @@
 				</v8:item>
 			</Title>
 			<Action>ВыгрузитьФормыИМакеты</Action>
+		</Command>
+		<Command name="ПоискНачальныхДублей" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Типы объектов после инициализации</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПоискНачальныхДублей</Action>
 		</Command>
 	</Commands>
 </Form>
