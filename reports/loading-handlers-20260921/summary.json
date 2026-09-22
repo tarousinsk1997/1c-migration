@@ -1,0 +1,10 @@
+{
+  "modules": 8245,
+  "methods": 128034,
+  "handlers": 3436,
+  "subscriptions": 467,
+  "guarded_roots": 1163,
+  "roots_with_creation": 867,
+  "creation_paths": 6193,
+  "extension_handlers": 163
+}

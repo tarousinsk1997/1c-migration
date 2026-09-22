@@ -170,7 +170,8 @@ $result = [pscustomobject]@{
     FinalValidationNormalFieldKept = Get-COMProperty $finalValidationTypesSelfTest 'ОбычноеПолеНеОтфильтровано'
 }
 
-if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 7 -or
+# Seven data columns plus the structural-log path and client-buffer delivery marker.
+if ($result.MappingColumns -ne 3 -or $result.AnalysisColumns -ne 7 -or $result.JournalColumns -ne 9 -or
     $result.MigrationPhases -ne 23 -or $result.ReferenceMapColumns -ne 7 -or
     $result.StaticValueMapColumns -ne 7 -or $result.ValueCheckColumns -ne 13 -or
     $result.CheckpointColumns -ne 7 -or $result.WriteBatchColumns -ne 16 -or

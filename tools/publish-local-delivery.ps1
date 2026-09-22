@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$MigratorRoot = (Split-Path -Parent $PSScriptRoot),
 
@@ -97,6 +97,14 @@ $migratorDocuments = @(
     'INITIAL-DATA-CATALOGS-AUDIT-20260921.md'
     'INITIAL-DATA-HANDLERS-20260921.md'
     'MIGRATION-FIX-20260921.md'
+    'INITIAL-DATA-MAPPING-20260921.md'
+    'EXCHANGE-NODES-FIX-20260921.md'
+    'SYSTEM-STORAGES-DIAGNOSTICS-20260921.md'
+    'REGISTER-COLLISIONS-DIAGNOSTICS-20260921.md'
+    'NUMBERING-ANALYSIS-20260921.md'
+    'RELEASE-0.10.45.md',
+    'RELEASE-0.10.46.md',
+    'reports\logs-22092026-0948-nic\EXTENSION-STATE-AND-FINAL-SETTINGS.md'
 )
 $extensionDocuments = @(
     'BORROWED-REGISTER-STORAGE-LIMITATIONS.md',
@@ -158,13 +166,17 @@ try {
 
 Начальная точка: [руководство пользователя](docs/USER-GUIDE.md).
 
+Текущий прогон: [изменения 0.10.46](docs/RELEASE-0.10.46.md).
+Порядок запуска: [полный прогон 0.10.46](docs/RELEASE-0.10.46.md#порядок-нового-полного-прогона).
+Последняя диагностика и политика расширений: [подробности](docs/EXTENSION-STATE-AND-FINAL-SETTINGS.md).
+
 Начиная с 0.10.37: [пакетное чтение и запись регистраторных регистров](docs/REGISTRAR-BATCHES-20260918.md), по умолчанию до 5000 строк или 100 регистраторов без разделения полного набора.
 
 Каталог artifacts/ содержит обработку EPF и два расширения CFE. A1s встроен в основное расширение; отдельного A1s.cfe в этом комплекте нет. Каталог docs/ содержит документацию. Исходники, XML-дампы, скрипты и исходные журналы в комплект не копируются.
 
 Установите IT_УвеличениеКодаПланаСчетов.cfe и IT_ОсновноеРасширение.cfe. Основное расширение собрано из master со встроенным A1s. Отдельное расширение A1s вместе с ним устанавливать не следует. Обновите конфигурацию базы и перезапустите сеанс перед открытием обработки.
 
-Журналирование определяется режимом текущей ИБ: файловая пишет сразу, клиент-серверная возвращает пакет на клиент. Обход содержимого ХранилищеЗначения по умолчанию выключен (копирование as-is). Для переназначения ссылок внутри хранилищ включите обход.
+Журналирование определяется режимом текущей ИБ: файловая пишет сразу, клиент-серверная возвращает пакет на клиент. Обход содержимого ХранилищеЗначения для переназначения ссылок включён по умолчанию. Ручной fallback пользовательских настроек также включён по умолчанию; обычный перенос настроек от этого флага не зависит.
 
 До основных фаз, после первого запуска и инициализации предопределенных, используйте новую кнопку [Типы объектов после инициализации](docs/INITIAL-DATA-DIAGNOSTICS-20260921.md) в разделе диагностик. Она ничего не переносит. Эта сборка требует нового checkpoint; старые тестовые базы не очищаются.
 
@@ -176,6 +188,21 @@ try {
 "@
     Set-Content -LiteralPath (Join-Path $stagingPath 'README.md') `
         -Value $packageReadme -Encoding UTF8
+
+    $buildInfo = [ordered]@{
+        migratorVersion = $MigratorVersion
+        builtAt = (Get-Date).ToString('o')
+        migratorCommit = (& git -C $migratorRootPath rev-parse HEAD).Trim()
+        migratorBranch = (& git -C $migratorRootPath branch --show-current).Trim()
+        migratorDirty = [bool](@(& git -C $migratorRootPath status --porcelain).Count)
+        extensionCommit = (& git -C $extensionRoot rev-parse HEAD).Trim()
+        extensionBranch = (& git -C $extensionRoot branch --show-current).Trim()
+        extensionDirty = [bool](@(& git -C $extensionRoot status --porcelain).Count)
+        embeddedA1s = $true
+        standaloneA1s = $false
+        platform = '8.5.1.1343'
+    }
+    $buildInfo | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stagingPath 'BUILD-INFO.json') -Encoding UTF8
 
     $checksumPath = Join-Path $stagingPath 'SHA256SUMS.txt'
     $checksumLines = Get-ChildItem -LiteralPath $stagingPath -Recurse -File |
@@ -195,7 +222,7 @@ try {
     if ($artifactCount -ne 3) {
         throw "В комплекте должно быть три артефакта, получено: $artifactCount"
     }
-    if ($packageFileCount -gt 45) {
+    if ($packageFileCount -gt 55) {
         throw "Комплект поставки неожиданно разросся: файлов=$packageFileCount"
     }
 

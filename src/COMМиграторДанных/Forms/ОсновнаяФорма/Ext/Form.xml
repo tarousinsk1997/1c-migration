@@ -110,14 +110,34 @@
 					<CommandName>Form.Command.ВыбратьКаталогЖурналов</CommandName>
 					<ExtendedTooltip name="ВыбратьКаталогЖурналовРасширеннаяПодсказка" id="59"/>
 				</Button>
-				<Button name="ПродоваяМиграция" id="49">
-					<Type>UsualButton</Type>
-					<CommandName>Form.Command.ПродоваяМиграция</CommandName>
-					<Font ref="style:NormalTextFont" bold="true" kind="StyleItem"/>
-					<BackColor>#FFFF00</BackColor>
-					<TextColor>#000000</TextColor>
-					<ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/>
-				</Button>
+				<UsualGroup name="ОсновнаяМиграцияСПояснением" id="184">
+					<Group>Vertical</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ОсновнаяМиграцияСПояснениемРасширеннаяПодсказка" id="185"/>
+					<ChildItems>
+						<Button name="ПродоваяМиграция" id="49">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПродоваяМиграция</CommandName>
+							<Font ref="style:NormalTextFont" bold="true" kind="StyleItem"/>
+							<BackColor>#FFFF00</BackColor>
+							<TextColor>#000000</TextColor>
+							<ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/>
+						</Button>
+						<LabelDecoration name="ЗакрытьКонфигураторПередМиграцией" id="186">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>На время миграции закройте Конфигуратор базы-приёмника.
+Он мешает получить исключительную блокировку.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ЗакрытьКонфигураторПередМиграциейКонтекстноеМеню" id="187"/>
+							<ExtendedTooltip name="ЗакрытьКонфигураторПередМиграциейРасширеннаяПодсказка" id="188"/>
+						</LabelDecoration>
+					</ChildItems>
+				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
 		<CheckBoxField name="ПродолжатьЗапись" id="132">
@@ -204,6 +224,18 @@
 					<CheckBoxType>Auto</CheckBoxType>
 					<ContextMenu name="ОбходитьСодержимоеХранилищаЗначенияКонтекстноеМеню" id="161"/>
 					<ExtendedTooltip name="ОбходитьСодержимоеХранилищаЗначенияРасширеннаяПодсказка" id="162"/>
+				</CheckBoxField>
+				<CheckBoxField name="РучнойFallbackПользовательскихНастроек" id="189">
+					<DataPath>РучнойFallbackПользовательскихНастроек</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ручной fallback пользовательских настроек при ошибке преобразования (экспериментально)</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="РучнойFallbackПользовательскихНастроекКонтекстноеМеню" id="190"/>
+					<ExtendedTooltip name="РучнойFallbackПользовательскихНастроекРасширеннаяПодсказка" id="191"/>
 				</CheckBoxField>
 				<CheckBoxField name="ЗаписыватьВРегистрыПриНесоответствииСтруктуры" id="152">
 					<DataPath>ЗаписыватьВРегистрыПриНесоответствииСтруктуры</DataPath>
@@ -823,6 +855,11 @@
 			</Type>
 		</Attribute>
 		<Attribute name="ОбходитьСодержимоеХранилищаЗначения" id="163">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="РучнойFallbackПользовательскихНастроек" id="192">
 			<Type>
 				<v8:Type>xs:boolean</v8:Type>
 			</Type>
