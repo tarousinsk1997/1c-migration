@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$InfoBase,
@@ -22,7 +22,7 @@ $formSource = Join-Path $projectRoot 'src\COMМиграторДанных\Forms\
 $formModule = Join-Path $projectRoot 'src\COMМиграторДанных\Forms\ОсновнаяФорма\Ext\Form\Module.bsl'
 $objectModule = Join-Path $projectRoot 'src\COMМиграторДанных\Ext\ObjectModule.bsl'
 $equivalenceRules = Join-Path $projectRoot 'WRITE-EQUIVALENCE-RULES.md'
-$buildDirectory = Join-Path $projectRoot 'build'
+$buildDirectory = Join-Path $projectRoot 'build\research-deferred-initialization'
 $output = Join-Path $buildDirectory 'COMМиграторДанных.epf'
 $log = Join-Path $buildDirectory 'designer-build.log'
 $deliveryScript = Join-Path $PSScriptRoot 'publish-local-delivery.ps1'
@@ -737,7 +737,7 @@ if ($FullPreflight) {
 if ($SkipRuntimeSmokeTest) {
     Write-Warning 'Runtime-smoke test пропущен: обработка собрана, выполнение на базе не проверено.'
 } else {
-    & (Join-Path $PSScriptRoot 'smoke-test.ps1') @smokeParameters
+    & (Join-Path $PSScriptRoot 'deferred-pipeline-smoke-test.ps1') -InfoBase $InfoBase -ExternalProcessor $output
 }
 
 if (-not $SkipLocalDelivery) {
