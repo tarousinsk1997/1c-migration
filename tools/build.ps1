@@ -287,12 +287,12 @@ $objectModuleText = Get-Content -LiteralPath $objectModule -Raw -Encoding UTF8
 $migratorVersions = @(
     [System.Text.RegularExpressions.Regex]::Matches(
         $objectModuleText,
-        'migratorVersion"\s*,\s*"(?<version>\d+\.\d+\.\d+)"') |
+        '(?ms)^Функция ВерсияМигратора\(\) Экспорт\s+УстановитьПривилегированныйРежим\(Истина\);\s+Возврат "(?<version>\d+\.\d+\.\d+)";\s+КонецФункции') |
         ForEach-Object { $_.Groups['version'].Value } |
         Sort-Object -Unique
 )
 if ($migratorVersions.Count -ne 1) {
-    throw 'Не удалось однозначно определить версию мигратора из заголовков журналов.'
+    throw 'Не удалось однозначно определить версию мигратора из функции ВерсияМигратора().'
 }
 $migratorVersion = $migratorVersions[0]
 if ($OnlyLocalDelivery) {
