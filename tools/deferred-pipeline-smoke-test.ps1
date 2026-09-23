@@ -38,6 +38,7 @@ if (M $constant 'Get') { throw 'Отрицательная проверка ра
     passed = $true
     sourceUuidShells = $true
     predefinedClasses = (P $shells 'КлассовПредопределенных')
+    preservedServiceNames = (P $shells 'СлужебныеИмена')
     objectData = (P $shells 'ПроверенаЗаписьObjectData')
     idempotence = (P $shells 'Идемпотентность')
     predefinedConflictRejected = (P $shells 'КонфликтОтклонен')

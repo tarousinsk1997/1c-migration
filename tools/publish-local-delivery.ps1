@@ -108,9 +108,11 @@ $migratorDocuments = @(
     'NUMBERING-ANALYSIS-20260921.md'
     'RELEASE-0.10.45.md',
     'RELEASE-0.10.46.md',
+    'RELEASE-0.10.47-NO-INIT.md',
     'reports\logs-22092026-0948-nic\EXTENSION-STATE-AND-FINAL-SETTINGS.md'
 )
 $extensionDocuments = @(
+    'NO-INIT-STARTUP-20260923.md',
     'DEFERRED-INITIALIZATION-AUDIT-20260922.md',
     'BORROWED-REGISTER-STORAGE-LIMITATIONS.md',
     'PROPERTY-TAX-SHADOW-20260918.md',
@@ -158,6 +160,10 @@ try {
     New-Item -ItemType Directory -Path $checksRoot -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $migratorRootPath 'reports\deferred-initialization-20260922\pipeline-verification.json') -Destination $checksRoot
     Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260922\suppression-verification.json') -Destination $checksRoot
+    Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260923\startup-verification.json') -Destination $checksRoot
+    foreach ($check in @('pipeline-after-fixes.json', 'predefined-completion.json', 'platform-users.json', 'register-totals.json', 'BUILD-CHECKS.json')) {
+        Copy-Item -LiteralPath (Join-Path $migratorRootPath "reports\deferred-initialization-20260923\$check") -Destination $checksRoot
+    }
 
     # Перенаправляем ссылки на файлы, реально входящие в переносимый комплект.
     foreach ($documentFile in Get-ChildItem -LiteralPath $docsRoot -File) {
@@ -237,7 +243,7 @@ try {
     if ($artifactCount -ne 3) {
         throw "В комплекте должно быть три артефакта, получено: $artifactCount"
     }
-    if ($packageFileCount -gt 55) {
+    if ($packageFileCount -gt 65) {
         throw "Комплект поставки неожиданно разросся: файлов=$packageFileCount"
     }
 

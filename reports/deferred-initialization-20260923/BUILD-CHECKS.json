@@ -1,0 +1,9 @@
+{
+  "configuration": "3.0.203.24",
+  "platform": "8.5.1.1343",
+  "verifiedAt": "2026-09-23T14:02:07.4666838+03:00",
+  "epfSHA256": "0D75F737805A6EF81ED04D68B676BB67089178505A253E5C2E9A288EB39AD4B3",
+  "branch": "research/deferred-initialization",
+  "fullMigrationVerified": false,
+  "ordinaryStartupAfterFinalizationVerified": false
+}

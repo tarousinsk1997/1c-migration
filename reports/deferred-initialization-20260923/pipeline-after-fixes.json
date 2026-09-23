@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "sourceUuidShells": true,
+  "predefinedClasses": 3,
+  "preservedServiceNames": 2,
+  "objectData": true,
+  "idempotence": true,
+  "predefinedConflictRejected": true,
+  "persistedSyntheticRows": 0,
+  "valueStorageAsIs": true,
+  "finalizationActions": true,
+  "checkedReferenceTypes": 1288,
+  "incompleteFinalizationRejected": true
+}
