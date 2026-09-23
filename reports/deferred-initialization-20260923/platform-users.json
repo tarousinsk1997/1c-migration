@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "created": true,
+  "updated": true,
+  "idempotent": true,
+  "bspLinkVerified": true,
+  "ambiguousLinkRejected": true,
+  "anonymized": true,
+  "remainingTestRows": 0
+}

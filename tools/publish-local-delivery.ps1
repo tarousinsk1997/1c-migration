@@ -4,7 +4,9 @@ param(
 
     [string]$MigratorVersion = '',
 
-    [string]$ExternalProcessor = ''
+    [string]$ExternalProcessor = '',
+
+    [switch]$CreateArchive
 )
 
 $ErrorActionPreference = 'Stop'
@@ -55,7 +57,7 @@ if ([string]::IsNullOrWhiteSpace($MigratorVersion)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($ExternalProcessor)) {
-    $ExternalProcessor = Join-Path $migratorRootPath 'build\COMМиграторДанных.epf'
+    $ExternalProcessor = Join-Path $migratorRootPath 'build\research-deferred-initialization\COMМиграторДанных.epf'
 }
 $externalProcessorPath = [System.IO.Path]::GetFullPath($ExternalProcessor)
 if (-not (Test-Path -LiteralPath $externalProcessorPath -PathType Leaf)) {
@@ -63,7 +65,8 @@ if (-not (Test-Path -LiteralPath $externalProcessorPath -PathType Leaf)) {
 }
 
 $deliveryRoot = Join-Path $migratorRootPath 'delivery-local'
-$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))"
+# Исследовательская ветка: имя комплекта и ZIP нельзя спутать со штатной поставкой.
+$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))-no-init"
 $packagePath = Join-Path $deliveryRoot $packageName
 $stagingName = '.staging-' + [System.Guid]::NewGuid().ToString('N')
 $stagingPath = Join-Path $deliveryRoot $stagingName
@@ -72,6 +75,7 @@ $extensionArtifacts = @(
     'IT_ОсновноеРасширение.cfe'
 )
 $migratorDocuments = @(
+    'DEFERRED-INITIALIZATION-PLAN-20260922.md',
     'README.md',
     'USER-GUIDE.md',
     'OPEN-MIGRATION-ISSUES.md',
@@ -104,9 +108,13 @@ $migratorDocuments = @(
     'NUMBERING-ANALYSIS-20260921.md'
     'RELEASE-0.10.45.md',
     'RELEASE-0.10.46.md',
+    'RELEASE-0.10.47-NO-INIT.md',
+    'RELEASE-0.10.48-NO-INIT.md',
     'reports\logs-22092026-0948-nic\EXTENSION-STATE-AND-FINAL-SETTINGS.md'
 )
 $extensionDocuments = @(
+    'NO-INIT-STARTUP-20260923.md',
+    'DEFERRED-INITIALIZATION-AUDIT-20260922.md',
     'BORROWED-REGISTER-STORAGE-LIMITATIONS.md',
     'PROPERTY-TAX-SHADOW-20260918.md',
     'DATA-STORAGE-COVERAGE.md',
@@ -123,6 +131,9 @@ try {
     Copy-Item -LiteralPath $externalProcessorPath -Destination $artifactRoot -Force
     foreach ($artifactName in $extensionArtifacts) {
         $artifactSource = Join-Path $extensionRoot "build\$artifactName"
+        if ($artifactName -eq 'IT_ОсновноеРасширение.cfe') {
+            $artifactSource = Join-Path $extensionRoot "build\research-deferred-initialization\$artifactName"
+        }
         if (-not (Test-Path -LiteralPath $artifactSource -PathType Leaf)) {
             throw "Артефакт расширения для поставки не найден: $artifactSource"
         }
@@ -146,6 +157,16 @@ try {
         Copy-Item -LiteralPath $documentSource -Destination $docsRoot -Force
     }
 
+    $checksRoot = Join-Path $stagingPath 'checks'
+    New-Item -ItemType Directory -Path $checksRoot -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $migratorRootPath 'reports\deferred-initialization-20260922\pipeline-verification.json') -Destination $checksRoot
+    Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260922\suppression-verification.json') -Destination $checksRoot
+    Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260923\startup-verification.json') -Destination $checksRoot
+    Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260923\report-variant-fix.json') -Destination $checksRoot
+    foreach ($check in @('pipeline-after-fixes.json', 'predefined-completion.json', 'platform-users.json', 'register-totals.json', 'BUILD-CHECKS.json')) {
+        Copy-Item -LiteralPath (Join-Path $migratorRootPath "reports\deferred-initialization-20260923\$check") -Destination $checksRoot
+    }
+
     # Перенаправляем ссылки на файлы, реально входящие в переносимый комплект.
     foreach ($documentFile in Get-ChildItem -LiteralPath $docsRoot -File) {
         $documentText = Get-Content -LiteralPath $documentFile.FullName -Raw -Encoding UTF8
@@ -160,29 +181,34 @@ try {
     }
 
     $packageReadme = @"
-# Локальный комплект поставки COMМиграторДанных $MigratorVersion
+# Локальный комплект поставки COMМиграторДанных $MigratorVersion (без инициализации БСП)
 
 Дата сборки комплекта: **$((Get-Date).ToString('yyyy-MM-dd'))**.
 
-Начальная точка: [руководство пользователя](docs/USER-GUIDE.md).
+Начальная точка: [подготовка и запуск без инициализации](docs/DEFERRED-INITIALIZATION-PLAN-20260922.md).
 
-Текущий прогон: [изменения 0.10.46](docs/RELEASE-0.10.46.md).
-Порядок запуска: [полный прогон 0.10.46](docs/RELEASE-0.10.46.md#порядок-нового-полного-прогона).
+Текущие исправления и ограничения: [0.10.48 no-init](docs/RELEASE-0.10.48-NO-INIT.md).
+Предыдущие исправления: [0.10.47 no-init](docs/RELEASE-0.10.47-NO-INIT.md).
+Проверка служебного интерактивного запуска: [23 сентября](docs/NO-INIT-STARTUP-20260923.md).
+
+Исследовательский режим: [состояние и порядок подготовки](docs/DEFERRED-INITIALIZATION-PLAN-20260922.md).
+Проверка подавления: [отчёт расширения](docs/DEFERRED-INITIALIZATION-AUDIT-20260922.md).
+Документация 0.10.46 относится к исходному обычному режиму; готовность нового пайплайна указана в плане исследования.
 Последняя диагностика и политика расширений: [подробности](docs/EXTENSION-STATE-AND-FINAL-SETTINGS.md).
 
 Начиная с 0.10.37: [пакетное чтение и запись регистраторных регистров](docs/REGISTRAR-BATCHES-20260918.md), по умолчанию до 5000 строк или 100 регистраторов без разделения полного набора.
 
 Каталог artifacts/ содержит обработку EPF и два расширения CFE. A1s встроен в основное расширение; отдельного A1s.cfe в этом комплекте нет. Каталог docs/ содержит документацию. Исходники, XML-дампы, скрипты и исходные журналы в комплект не копируются.
 
-Установите IT_УвеличениеКодаПланаСчетов.cfe и IT_ОсновноеРасширение.cfe. Основное расширение собрано из master со встроенным A1s. Отдельное расширение A1s вместе с ним устанавливать не следует. Обновите конфигурацию базы и перезапустите сеанс перед открытием обработки.
+Комплект содержит IT_УвеличениеКодаПланаСчетов.cfe и исследовательское IT_ОсновноеРасширение.cfe со встроенным A1s. Отдельное расширение A1s вместе с ним устанавливать не следует. Подготовка пустого приёмника и отключение безопасного режима и защиты от опасных действий до первого сеанса описаны в плане исследования. Точные ветки и коммиты записаны в BUILD-INFO.json.
 
-Журналирование определяется режимом текущей ИБ: файловая пишет сразу, клиент-серверная возвращает пакет на клиент. Обход содержимого ХранилищеЗначения для переназначения ссылок включён по умолчанию. Ручной fallback пользовательских настроек также включён по умолчанию; обычный перенос настроек от этого флага не зависит.
+Журналирование определяется режимом текущей ИБ: файловая пишет сразу, клиент-серверная возвращает пакет на клиент. При подавленной инициализации ХранилищеЗначения переносится как есть, без раскрытия и замены вложенных ссылок. Ручной fallback пользовательских настроек включён по умолчанию; обычный перенос настроек от этого флага не зависит.
 
-До основных фаз, после первого запуска и инициализации предопределенных, используйте новую кнопку [Типы объектов после инициализации](docs/INITIAL-DATA-DIAGNOSTICS-20260921.md) в разделе диагностик. Она ничего не переносит. Эта сборка требует нового checkpoint; старые тестовые базы не очищаются.
+В этом режиме не запускайте обычную PredefinedRestoration: она несовместима с подавленной инициализацией. Требуется новый checkpoint; продолжение журналов обычного режима запрещено.
 
 Расширение включает теневой регистр ставок налога и канал его переноса. Изменения прикладного поведения при удалении обращений к другим недоступным полям перечислены в [описании теневого регистра](docs/PROPERTY-TAX-SHADOW-20260918.md). Перед переносом используйте новый checkpoint с текущими признаками политики теневого регистра и режима хранилищ.
 
-Сборка и локальные функциональные проверки выполнены на платформе 8.5.1.1343. Полный прогон на рабочих данных и измерение ускорения выполняются в контуре миграции.
+Сборка и локальные функциональные проверки выполнены на платформе 8.5.1.1343. Результаты находятся в checks/. Общая статическая проверка расширения содержит 1251 диагностику старых неизменённых модулей; в изменённых модулях инициализации диагностик нет. Полный прогон на рабочих данных, интерактивный запуск после успешного завершения и клиент-серверный вариант не проверены. Это комплект для исследовательского прогона.
 
 Целостность файлов проверяется по SHA256SUMS.txt. Каталог delivery-local/ должен оставаться исключенным из Git.
 "@
@@ -191,6 +217,7 @@ try {
 
     $buildInfo = [ordered]@{
         migratorVersion = $MigratorVersion
+        packageVariant = 'no-init'
         builtAt = (Get-Date).ToString('o')
         migratorCommit = (& git -C $migratorRootPath rev-parse HEAD).Trim()
         migratorBranch = (& git -C $migratorRootPath branch --show-current).Trim()
@@ -222,7 +249,7 @@ try {
     if ($artifactCount -ne 3) {
         throw "В комплекте должно быть три артефакта, получено: $artifactCount"
     }
-    if ($packageFileCount -gt 55) {
+    if ($packageFileCount -gt 65) {
         throw "Комплект поставки неожиданно разросся: файлов=$packageFileCount"
     }
 
@@ -258,3 +285,9 @@ if ($checksumErrors -ne 0) {
 }
 
 Write-Output $packagePath
+
+if ($CreateArchive) {
+    $archivePath = Join-Path $deliveryRoot "$packageName.zip"
+    Compress-Archive -LiteralPath $packagePath -DestinationPath $archivePath -Force
+    Write-Output $archivePath
+}
