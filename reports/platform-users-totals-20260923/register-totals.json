@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "disabledTotalsRecovered": true,
+  "noRedundantRecalculation": true,
+  "turnoverQueryWorks": true,
+  "unavailableSourceHandled": true
+}
