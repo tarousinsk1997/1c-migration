@@ -1,0 +1,13 @@
+{
+  "version": "0.10.49",
+  "checkedAt": "2026-09-23T17:00:04.7090213+03:00",
+  "epfSHA256": "834835B6EBC5B24BA1CEB762C56EBF74FF20039ED615831122C0EB700AAEA69B",
+  "designerBuild": true,
+  "sourceUuidShells": true,
+  "objectData": true,
+  "idempotence": true,
+  "serviceNamesPreserved": 2,
+  "valueStorageAsIs": true,
+  "incompleteFinalizationRejected": true,
+  "fullMigrationVerified": false
+}

@@ -110,6 +110,7 @@ $migratorDocuments = @(
     'RELEASE-0.10.46.md',
     'RELEASE-0.10.47-NO-INIT.md',
     'RELEASE-0.10.48-NO-INIT.md',
+    'RELEASE-0.10.49-NO-INIT.md',
     'reports\logs-22092026-0948-nic\EXTENSION-STATE-AND-FINAL-SETTINGS.md'
 )
 $extensionDocuments = @(
@@ -187,7 +188,8 @@ try {
 
 Начальная точка: [подготовка и запуск без инициализации](docs/DEFERRED-INITIALIZATION-PLAN-20260922.md).
 
-Текущие исправления и ограничения: [0.10.48 no-init](docs/RELEASE-0.10.48-NO-INIT.md).
+Текущие изменения: [0.10.49 — очистка старого сценария](docs/RELEASE-0.10.49-NO-INIT.md).
+Исправление вариантов отчётов: [0.10.48 no-init](docs/RELEASE-0.10.48-NO-INIT.md).
 Предыдущие исправления: [0.10.47 no-init](docs/RELEASE-0.10.47-NO-INIT.md).
 Проверка служебного интерактивного запуска: [23 сентября](docs/NO-INIT-STARTUP-20260923.md).
 

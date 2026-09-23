@@ -1,8 +1,8 @@
 {
   "configuration": "3.0.203.24",
   "platform": "8.5.1.1343",
-  "verifiedAt": "2026-09-23T15:54:23.612371+03:00",
-  "epfSHA256": "3AB6689EF1762AD82011559FF7956B7C6B49C1FCAA0B41705859777FB0C85C1A",
+  "verifiedAt": "2026-09-23T17:00:04.6867302+03:00",
+  "epfSHA256": "834835B6EBC5B24BA1CEB762C56EBF74FF20039ED615831122C0EB700AAEA69B",
   "branch": "master",
   "fullMigrationVerified": false,
   "ordinaryStartupAfterFinalizationVerified": false

@@ -416,11 +416,6 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ФазыМиграцииСтрока1РасширеннаяПодсказка" id="106"/>
 					<ChildItems>
-						<Button name="ВосстановитьПредопределенныеДанные" id="91">
-							<Type>UsualButton</Type>
-							<CommandName>Form.Command.ВосстановитьПредопределенныеДанные</CommandName>
-							<ExtendedTooltip name="ВосстановитьПредопределенныеДанныеРасширеннаяПодсказка" id="92"/>
-						</Button>
 						<Button name="СозданиеСсылочныхОбъектов" id="39">
 							<Type>UsualButton</Type>
 							<CommandName>Form.Command.СозданиеСсылочныхОбъектов</CommandName>
@@ -1083,15 +1078,6 @@
 				</v8:item>
 			</Title>
 			<Action>ВыгрузитьЛогикуИДанные</Action>
-		</Command>
-		<Command name="ВосстановитьПредопределенныеДанные" id="23">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить предопределённые данные</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ВосстановитьПредопределенныеДанные</Action>
 		</Command>
 		<Command name="СостояниеРегистров" id="24">
 			<Title>
