@@ -109,6 +109,7 @@ $migratorDocuments = @(
     'RELEASE-0.10.45.md',
     'RELEASE-0.10.46.md',
     'RELEASE-0.10.47-NO-INIT.md',
+    'RELEASE-0.10.48-NO-INIT.md',
     'reports\logs-22092026-0948-nic\EXTENSION-STATE-AND-FINAL-SETTINGS.md'
 )
 $extensionDocuments = @(
@@ -161,6 +162,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $migratorRootPath 'reports\deferred-initialization-20260922\pipeline-verification.json') -Destination $checksRoot
     Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260922\suppression-verification.json') -Destination $checksRoot
     Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260923\startup-verification.json') -Destination $checksRoot
+    Copy-Item -LiteralPath (Join-Path $extensionRoot 'reports\deferred-initialization-20260923\report-variant-fix.json') -Destination $checksRoot
     foreach ($check in @('pipeline-after-fixes.json', 'predefined-completion.json', 'platform-users.json', 'register-totals.json', 'BUILD-CHECKS.json')) {
         Copy-Item -LiteralPath (Join-Path $migratorRootPath "reports\deferred-initialization-20260923\$check") -Destination $checksRoot
     }
@@ -185,7 +187,8 @@ try {
 
 Начальная точка: [подготовка и запуск без инициализации](docs/DEFERRED-INITIALIZATION-PLAN-20260922.md).
 
-Текущие исправления и ограничения: [0.10.47 no-init](docs/RELEASE-0.10.47-NO-INIT.md).
+Текущие исправления и ограничения: [0.10.48 no-init](docs/RELEASE-0.10.48-NO-INIT.md).
+Предыдущие исправления: [0.10.47 no-init](docs/RELEASE-0.10.47-NO-INIT.md).
 Проверка служебного интерактивного запуска: [23 сентября](docs/NO-INIT-STARTUP-20260923.md).
 
 Исследовательский режим: [состояние и порядок подготовки](docs/DEFERRED-INITIALIZATION-PLAN-20260922.md).
