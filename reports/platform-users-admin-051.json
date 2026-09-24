@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "created": false,
+  "existingAdminCaseAndUuidVerified": true,
+  "sourceUnsafeWarnings": true,
+  "passwordDateProjection": false,
+  "updated": true,
+  "idempotent": true,
+  "bspLinkVerified": true,
+  "ambiguousLinkRejected": true,
+  "anonymized": true,
+  "remainingTestRows": 0
+}

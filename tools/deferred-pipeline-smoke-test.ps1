@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$InfoBase = 'C:\1c-dbs\.tmp-deferred-init-20260922',
     [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf')
@@ -18,6 +18,8 @@ $c = $connector.Connect('File="' + $InfoBase + '";')
 $protection = M $c 'NewObject' @('UnsafeOperationProtectionDescription')
 $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.BindingFlags]::SetProperty, $null, $protection, @($false)) | Out-Null
 $epf = M (P $c 'ExternalDataProcessors') 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+. (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
+Assert-MigratorVersion -Processor $epf
 $mode = M $epf 'НачальнаяИнициализацияОтложена'
 if (-not $mode) { throw 'Исследовательский режим не обнаружен.' }
 $shells = M $epf 'ВыполнитьСамопроверкуИсходныхUUID' @($c)
@@ -30,6 +32,7 @@ M $epf 'ВключитьВозвратЖурналовНаКлиент' | Out-Nu
 $bad = M $c 'NewObject' @('Structure', 'ЕстьОшибки,ПокрытиеФазыПолное', $true, $false)
 $contexts = M $c 'NewObject' @('Structure', 'ReferenceShells', $bad)
 $mapping = M $epf 'СоздатьТаблицуСоответствий'
+M $epf 'УстановитьПринудительноеЗавершениеИнициализации' @($false) | Out-Null
 $final = M $epf 'ВыполнитьЗавершениеОтложеннойИнициализации' @($c, $mapping, $contexts, 'research-finalization-negative-test')
 if (-not (P $final 'ЕстьОшибки') -or (P $final 'ПокрытиеФазыПолное')) { throw 'Ошибочные фазы не запретили завершение.' }
 $constant = P (P $c 'Constants') 'IT_РазрешитьНачальнуюИнициализацию'

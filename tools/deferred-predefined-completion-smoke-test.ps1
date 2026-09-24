@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$InfoBase = 'C:\1c-dbs\.tmp-deferred-init-session-20260923',
     [string]$SourceInfoBase = 'C:\1c-dbs\.tmp-deferred-init-20260922',
@@ -15,6 +15,8 @@ $protection = M $c 'NewObject' @('UnsafeOperationProtectionDescription')
 $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.BindingFlags]::SetProperty, $null, $protection, @($false)) | Out-Null
 Write-Host 'Loading no-init EPF'
 $epf = M (P $c 'ExternalDataProcessors') 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+. (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
+Assert-MigratorVersion -Processor $epf
 Write-Host 'Running predefined completion test'
 $r = M $epf 'ВыполнитьСамопроверкуДополненияПредопределенных' @($source)
 if (-not (P $r 'Выполнено')) { throw (P $r 'Ошибка') }

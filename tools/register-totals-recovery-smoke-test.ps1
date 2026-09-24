@@ -1,8 +1,8 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$SourceInfoBase = 'C:\1c-dbs\.tmp-deferred-init-first-start-20260922',
     [string]$TargetInfoBase = 'C:\1c-dbs\.tmp-deferred-init-20260922',
-    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\COMМиграторДанных.epf')
+    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf')
 )
 $ErrorActionPreference = 'Stop'
 foreach ($basePath in @($SourceInfoBase, $TargetInfoBase)) {
@@ -25,6 +25,8 @@ try {
     $protection = M $target 'NewObject' @('UnsafeOperationProtectionDescription')
     S $protection 'UnsafeOperationWarnings' $false
     $epf = M (P $target 'ExternalDataProcessors') 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+. (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
+Assert-MigratorVersion -Processor $epf
     $result = M $epf 'ВыполнитьСамопроверкуВосстановленияИтогов' @($source, $sourceString)
     [ordered]@{
         passed = (P $result 'Выполнено')

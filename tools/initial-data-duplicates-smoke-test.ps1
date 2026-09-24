@@ -26,6 +26,8 @@ $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.Bindin
     $null, $protection, @($false)) | Out-Null
 $manager = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $manager 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+. (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
+Assert-MigratorVersion -Processor $processor
 # Catalog natural-key matching and its tests live in the initialized-target archive.
 if (-not $BeforeMigration) { $Inventory = $true }
 $method = if ($Inventory) { 'ПолучитьНепустыеТипыПриемника' } else { 'ПроверитьНачальныеОбъектыДоМиграции' }

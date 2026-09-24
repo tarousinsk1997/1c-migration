@@ -1,10 +1,15 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$SourceInfoBase = 'C:\1c-dbs\.tmp-deferred-init-first-start-20260922',
     [string]$TargetInfoBase = 'C:\1c-dbs\.tmp-deferred-init-20260922',
-    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\COMМиграторДанных.epf')
+    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf'),
+    [switch]$AdminException,
+    [switch]$NewAdmin,
+    [switch]$PasswordDateProjection,
+    [bool]$SourceUnsafeWarnings = $true
 )
 $ErrorActionPreference = 'Stop'
+if ($AdminException -and $NewAdmin) { throw 'Choose existing or new admin scenario.' }
 foreach ($basePath in @($SourceInfoBase, $TargetInfoBase)) {
     if ((Split-Path -Leaf $basePath) -notlike '.tmp-*') { throw 'Synthetic test requires dedicated .tmp- infobases.' }
 }
@@ -15,7 +20,8 @@ function M($t, $n, [object[]]$a = @()) { return ,$t.GetType().InvokeMember($n, [
 $connector = New-Object -ComObject 'V85.COMConnector'
 $source = $connector.Connect('File="' + $SourceInfoBase + '";')
 $target = $connector.Connect('File="' + $TargetInfoBase + '";')
-$testName = 'migrator-users-test-' + [guid]::NewGuid().ToString('N')
+$testName = if ($AdminException -or $NewAdmin) { 'AdMiN' } else { 'migrator-users-test-' + [guid]::NewGuid().ToString('N') }
+if ($null -ne (M (P $source 'InfoBaseUsers') 'FindByName' @($testName))) { throw 'Synthetic source user already exists.' }
 $sourceUser = $null
 M $source 'BeginTransaction' | Out-Null
 try {
@@ -24,6 +30,10 @@ try {
     S $sourceUser 'FullName' 'Synthetic platform user'
     S $sourceUser 'StandardAuthentication' $true
     S $sourceUser 'OSAuthentication' $false
+    if ($PasswordDateProjection) { S $sourceUser 'Password' 'Synthetic-probe-password-941!' }
+    $sourceProtection = M $source 'NewObject' @('UnsafeOperationProtectionDescription')
+    S $sourceProtection 'UnsafeOperationWarnings' $SourceUnsafeWarnings
+    S $sourceUser 'UnsafeOperationProtection' $sourceProtection
     $adminRole = M (P (P $source 'Metadata') 'Roles') 'Find' @('АдминистраторСистемы')
     if ($null -eq $adminRole) { throw 'Full rights role required for first synthetic user.' }
     M (P $sourceUser 'Roles') 'Add' @($adminRole) | Out-Null
@@ -37,11 +47,22 @@ try {
     $protection = M $target 'NewObject' @('UnsafeOperationProtectionDescription')
     S $protection 'UnsafeOperationWarnings' $false
     $epf = M (P $target 'ExternalDataProcessors') 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+. (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
+Assert-MigratorVersion -Processor $epf
     Write-Host 'Target: create / read-back / repeat / update / rollback'
-    $result = M $epf 'ВыполнитьСамопроверкуЗаписиПользователейИБ' @($source, $testName)
+    if ($NewAdmin) {
+        $result = M $epf 'ВыполнитьСамопроверкуНовогоAdmin' @($source)
+        [ordered]@{passed=(P $result 'Выполнено'); newAdmin=$true;
+            sourceUnsafeWarnings=$SourceUnsafeWarnings; remainingTestRows=(P $result 'ЗаписейПослеОтката')} | ConvertTo-Json
+        return
+    }
+    $result = M $epf 'ВыполнитьСамопроверкуЗаписиПользователейИБ' @($source, $testName, [bool]$AdminException, [bool]$PasswordDateProjection)
     [ordered]@{
         passed = (P $result 'Выполнено')
-        created = (P $result 'Создание')
+        created = (-not $AdminException -and (P $result 'Создание'))
+        existingAdminCaseAndUuidVerified = [bool]$AdminException
+        sourceUnsafeWarnings = $SourceUnsafeWarnings
+        passwordDateProjection = [bool]$PasswordDateProjection
         updated = (P $result 'Изменение')
         idempotent = (P $result 'Идемпотентность')
         bspLinkVerified = (P $result 'СвязьБСП')

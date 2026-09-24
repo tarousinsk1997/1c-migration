@@ -1,0 +1,44 @@
+{
+  "tag": "stable-2026-09-24",
+  "version": "0.10.51",
+  "createdAt": "2026-09-24T17:50:01.974028+03:00",
+  "extensionCommit": "36d306903a80d72cd7dca83ae49fc877958e88fd",
+  "a1sCommit": "8b9a62dd0cfceb303ccc50cf3eec362c6938d5d7",
+  "migratorCommit": "Containing commit of this report",
+  "epfBuildAndRuntimeSmokePassed": true,
+  "archiveVerified": true,
+  "archiveFiles": 14,
+  "artifactCount": 4,
+  "packageDirectories": [
+    "docs",
+    "artifacts"
+  ],
+  "knownIssuesRetainedByUserRequest": true,
+  "artifacts": [
+    {
+      "path": "1c-migrator-custom/build/research-deferred-initialization/COMМиграторДанных.epf",
+      "bytes": 303026,
+      "sha256": "97098c8f69771d5f8d979cf9295846c710b3a31f151170083534031d3830ab67"
+    },
+    {
+      "path": "buh_migration/build/research-deferred-initialization/IT_ОсновноеРасширение.cfe",
+      "bytes": 7991322,
+      "sha256": "e6b43d42b854399995b4da4892c12fd3f0deaab51e21d9effd0e9bf41254bbc3"
+    },
+    {
+      "path": "buh_migration/build/IT_УвеличениеКодаПланаСчетов.cfe",
+      "bytes": 7422,
+      "sha256": "3fa8d164bfc947bff04dcd3b81d1abd2a8b065bee0db8f0d599227137a1038e2"
+    },
+    {
+      "path": "A1s_package/build/A1s.cfe",
+      "bytes": 1676692,
+      "sha256": "4d616cfea3e8689d67378a5c8c5a2b0706c32e50578f5295ecd7693d8060007e"
+    },
+    {
+      "path": "1c-migrator-custom/delivery-local/COMMigratorData-0.10.51-20260924-no-init.zip",
+      "bytes": 9301611,
+      "sha256": "67c0b225ba6e1fc208a548bf9c4e0fc5937e45db4139ddeb81b9cfa4c610b548"
+    }
+  ]
+}

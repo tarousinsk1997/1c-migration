@@ -411,7 +411,7 @@ $allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Rec
 $requiredWriteFixMarkers = @(
     'СовпадаетЗанятыйМаксимум',
     'ОжидаемоеСубконто.Количество() = 0',
-    'phaseOrderVersion", 4',
+    'phaseOrderVersion", 5',
     'Результат.Добавить("InitializationFinalization")',
     '22-platform-users'
 )
@@ -425,9 +425,9 @@ $platformUsersOrderMarker = 'Результат.Добавить("PlatformUsers"
 $finalValidationOrderIndex = $objectModuleText.IndexOf($finalValidationOrderMarker)
 $platformUsersOrderIndex = $objectModuleText.IndexOf($platformUsersOrderMarker)
 if ($finalValidationOrderIndex -lt 0 -or $platformUsersOrderIndex -lt 0 -or
-    $finalValidationOrderIndex -gt $platformUsersOrderIndex -or
+    $finalValidationOrderIndex -lt $platformUsersOrderIndex -or
     $objectModuleText.Contains('PlatformUsers.ФазовыйReadBack')) {
-    throw 'PlatformUsers должна оставаться последней фазой после FinalValidation без фиктивного предварительного read-back.'
+    throw 'PlatformUsers должна предшествовать FinalValidation; включение константы выполняется в InitializationFinalization последним.'
 }
 $directNewPropertyPattern = 'Новый\s+[\p{L}\p{N}_]+\([^()\r\n;]*\)\s*\.'
 $invalidDirectNewCalls = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Recurse -File -Filter '*.bsl' |
@@ -592,7 +592,7 @@ $requiredDumpModuleMarkers = @(
     'ВыбратьНастройкиПоУмолчанию()',
     'GetAggregates()',
     'ПолучитьАгрегаты()',
-    'СравнитьСвойстваНумераторов(НумераторИсточника, НумераторПриемника)',
+    'СравнитьСвойстваНумераторов(НумераторИсточника, НумераторПриемника, Источник)',
     'ПроверитьВложенноеЗначениеХранилища',
     'ВыполнитьСамопроверкуВложенногоХранилищаЗначения',
     'ЗначениеВСтрокуВнутр(Значение)',

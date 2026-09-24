@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$InfoBase,
@@ -65,6 +65,8 @@ Set-COMProperty $protection 'UnsafeOperationWarnings' $false
 
 $externalProcessors = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $externalProcessors 'Create' @($ExternalProcessor, $false, $protection)
+. (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
+Assert-MigratorVersion -Processor $processor
 Invoke-COMMethod $processor 'УстановитьИспользованиеПолногоXDTO' @([bool]$UseFullXDTO) | Out-Null
 Invoke-COMMethod $processor 'УстановитьЗаписьРегистровПриНесоответствииСтруктуры' @($true) | Out-Null
 

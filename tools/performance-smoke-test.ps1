@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string]$InfoBase,
-    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\COMМиграторДанных.epf'),
+    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf'),
     [string]$COMConnector = 'V85.COMConnector'
 )
 
@@ -23,6 +23,8 @@ $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.Bindin
     $null, $protection, @($false)) | Out-Null
 $manager = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $manager 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
+. (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
+Assert-MigratorVersion -Processor $processor
 if ((Get-COMProperty (Invoke-COMMethod $processor 'ВыполнитьСамопроверкуРежимовХранилища' @($connection)) 'Выполнено') -ne $true) { throw 'Storage modes failed' }
 if ((Invoke-COMMethod $processor 'ОбходСодержимогоХранилищРазрешен') -ne $false) { throw 'Storage traversal must default to OFF' }
 $packet = (Invoke-COMMethod $processor 'ВыполнитьСамопроверкуЗамеровПроизводительности') | ConvertFrom-Json
