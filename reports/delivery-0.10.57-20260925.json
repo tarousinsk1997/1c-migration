@@ -1,0 +1,13 @@
+{
+  "version": "0.10.57",
+  "repackedWithInsteadHooks": true,
+  "files": 13,
+  "artifactsMatch": true,
+  "artifacts": {
+    "COMМиграторДанных.epf": "fb9d88f4a816bef1b34319637f74937d7627e0d8bb0c7787b6b2f5a60c8e5246",
+    "IT_ОсновноеРасширение.cfe": "5165b9f22b3bd410ba5869e4978c27918bda94f322ee0806b39dd064fd251373",
+    "IT_УвеличениеКодаПланаСчетов.cfe": "3fa8d164bfc947bff04dcd3b81d1abd2a8b065bee0db8f0d599227137a1038e2",
+    "A1s.cfe": "4d616cfea3e8689d67378a5c8c5a2b0706c32e50578f5295ecd7693d8060007e"
+  },
+  "sha256": "c85e96d29bd7e4eee5f7af413a85b7c4260aab7833f82265a690651e66cbc1fd"
+}

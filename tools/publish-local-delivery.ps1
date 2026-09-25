@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$MigratorRoot = (Split-Path -Parent $PSScriptRoot),
 
@@ -84,8 +84,7 @@ $migratorDocuments = @(
     'USER-GUIDE.md',
     'OPEN-MIGRATION-ISSUES.md',
     'WRITE-EQUIVALENCE-RULES.md',
-    "RELEASE-$MigratorVersion-NO-INIT.md",
-    'WRITE-LOG-AUDIT-20260924-1343-NO-INIT.md'
+    "RELEASE-$MigratorVersion-NO-INIT.md"
 )
 $extensionDocuments = @(
     'BORROWED-REGISTER-STORAGE-LIMITATIONS.md',

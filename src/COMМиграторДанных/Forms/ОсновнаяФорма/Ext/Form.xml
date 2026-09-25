@@ -237,6 +237,27 @@
 					<ContextMenu name="РучнойFallbackПользовательскихНастроекКонтекстноеМеню" id="190"/>
 					<ExtendedTooltip name="РучнойFallbackПользовательскихНастроекРасширеннаяПодсказка" id="191"/>
 				</CheckBoxField>
+				<CheckBoxField name="ПродолжатьПриОшибкахПлановОбмена" id="205">
+					<DataPath>ПродолжатьПриОшибкахПлановОбмена</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать при ошибках планов обмена — переносить максимально возможные данные</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПродолжатьПриОшибкахПлановОбменаКонтекстноеМеню" id="206"/>
+					<ExtendedTooltip name="ПродолжатьПриОшибкахПлановОбменаРасширеннаяПодсказка" id="207"/>
+				</CheckBoxField>
+				<CheckBoxField name="КонтролироватьДублиПредопределенных" id="209">
+					<DataPath>КонтролироватьДублиПредопределенных</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Контролировать дубли предопределенных</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="КонтролироватьДублиПредопределенныхКонтекстноеМеню" id="210"/>
+					<ExtendedTooltip name="КонтролироватьДублиПредопределенныхРасширеннаяПодсказка" id="211"/>
+				</CheckBoxField>
+				<CheckBoxField name="КонтрольОшибокМиграции" id="201">
+					<DataPath>КонтрольОшибокМиграции</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Останавливать миграцию при ошибках создания объектов и записи регистров</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="КонтрольОшибокМиграцииКонтекстноеМеню" id="202"/>
+					<ExtendedTooltip name="КонтрольОшибокМиграцииРасширеннаяПодсказка" id="203"/>
+				</CheckBoxField>
 				<CheckBoxField name="ПринудительноВключитьРабочийРежим" id="193">
 					<DataPath>ПринудительноВключитьРабочийРежим</DataPath>
 					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Включить рабочий режим в конце миграции независимо от проверок</v8:content></v8:item></Title>
@@ -897,6 +918,15 @@
 			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 		<Attribute name="РазрешитьТиповоеНачальноеЗаполнение" id="200">
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="КонтрольОшибокМиграции" id="204">
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="ПродолжатьПриОшибкахПлановОбмена" id="208">
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="КонтролироватьДублиПредопределенных" id="212">
 			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 	</Attributes>

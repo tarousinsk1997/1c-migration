@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "version": "0.10.55",
+  "events": 16,
+  "distinctFiles": 16,
+  "clientLogging": true,
+  "serverLogging": true,
+  "anonymization": true,
+  "routes": {
+    "ExchangePlanSourceDiagnostics": "05-exchange-plan-diagnostics-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "НоваяФаза": "phase-НоваяФаза-eEjv1sGPwfffAeyw-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "ВозвратЖурналовНаКлиент": "00-client-log-return-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "FullWrite": "00-full-write-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "Future/Phase": "phase-Future_Phase-QmwfvnPm7Uv1Hmzg-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "": "phase-unnamed-47DEQpj8HBSa-_TI-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "RegisterInventory": "13-register-inventory-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "ObjectDataXDTO": "11-object-data-xdto-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "ReferenceEquivalence": "reference-equivalence-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "ПроверкаРасширений": "02-extension-check-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "Preflight": "02-preflight-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "Future\\Phase": "phase-Future_Phase-_IYaxBQjcvyTPsOW-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "InitializationFinalization": "23-initialization-finalization-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "ObjectDataCoverage": "11-object-data-coverage-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "ReferenceStructureMismatch": "reference-structure-mismatches-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl",
+    "RegisterStructureMismatch": "register-structure-mismatches-20260925-135434-84da9175627c453cb317b151b16d1aa3.jsonl"
+  }
+}

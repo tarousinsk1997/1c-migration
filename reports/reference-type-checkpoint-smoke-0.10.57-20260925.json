@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "phases": 2,
+  "typesPerPhase": 2,
+  "incompleteTypeRetried": true,
+  "countersRestored": true,
+  "projectionRestored": true,
+  "subchannelsRestored": true,
+  "registerResumeRegression": true,
+  "unexpectedFailurePreserved": true,
+  "tornTailRecoveredWithBackup": true,
+  "serverFileRecovery": true,
+  "persistedRows": 0
+}

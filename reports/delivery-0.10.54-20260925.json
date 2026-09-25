@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "archive": "C:\\gitlab-repos\\1c-migrator-custom\\delivery-local\\COMMigratorData-0.10.54-20260925-no-init.zip",
+  "files": [
+    "COMMigratorData-0.10.54-20260925-no-init/artifacts/A1s.cfe",
+    "COMMigratorData-0.10.54-20260925-no-init/artifacts/COMМиграторДанных.epf",
+    "COMMigratorData-0.10.54-20260925-no-init/artifacts/IT_ОсновноеРасширение.cfe",
+    "COMMigratorData-0.10.54-20260925-no-init/artifacts/IT_УвеличениеКодаПланаСчетов.cfe",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/BORROWED-REGISTER-STORAGE-LIMITATIONS.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/DATA-STORAGE-COVERAGE.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/DEFERRED-INITIALIZATION-PLAN-20260922.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/OPEN-MIGRATION-ISSUES.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/PROPERTY-TAX-SHADOW-20260918.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/README.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/RELEASE-0.10.54-NO-INIT.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/USER-GUIDE.md",
+    "COMMigratorData-0.10.54-20260925-no-init/docs/WRITE-EQUIVALENCE-RULES.md"
+  ],
+  "artifacts": {
+    "COMМиграторДанных.epf": "f31273c48a8bf9b81c1f4c640dfc4a6443d10a4213d2f4de9e255c68868a20dc",
+    "IT_ОсновноеРасширение.cfe": "bfc0384486f8b5713f3d7a79ecc08c25fda41c70216a8be69cebe54432156a23",
+    "IT_УвеличениеКодаПланаСчетов.cfe": "3fa8d164bfc947bff04dcd3b81d1abd2a8b065bee0db8f0d599227137a1038e2",
+    "A1s.cfe": "4d616cfea3e8689d67378a5c8c5a2b0706c32e50578f5295ecd7693d8060007e"
+  },
+  "sha256": "6cb60a8c339dfed63ed9a484617f6ab635c711de0a89a0f2c4f907be6d2ec2f0",
+  "size": 9316712
+}

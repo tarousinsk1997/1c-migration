@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "defaultEnabled": true,
+  "failedContextsStopped": 10,
+  "agreedProjectionAllowed": true,
+  "disabledFlagAllowsContinuation": true,
+  "initializationConstantUnchanged": true,
+  "emptyTargetTypesChecked": 2787,
+  "dirtyTargetRejectedBeforeSourceConnection": true,
+  "stopReasonDeliveredToForm": true,
+  "versionRecordedOnlyAfterWorkingMode": true,
+  "persistedSyntheticRows": 0
+}

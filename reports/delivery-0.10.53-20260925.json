@@ -1,0 +1,71 @@
+{
+  "version": "0.10.53",
+  "createdAt": "2026-09-25T12:19:48.434351+03:00",
+  "archive": "C:\\gitlab-repos\\1c-migrator-custom\\delivery-local\\COMMigratorData-0.10.53-20260925-no-init.zip",
+  "verified": true,
+  "bytes": 9311586,
+  "sha256": "77750c0326b5f50996e85b716e7e41d7d00c1a814c15af505d477e16750f7e61",
+  "artifactCount": 4,
+  "documentCount": 9,
+  "auditsIncluded": false,
+  "extensionsIdenticalTo": "0.10.52",
+  "checks": [
+    "reference-type-checkpoint-smoke-20260925.json",
+    "required-phase-stop-smoke-0.10.53-20260925.json",
+    "native form startup passed"
+  ],
+  "files": [
+    {
+      "path": "artifacts/A1s.cfe",
+      "sha256": "4d616cfea3e8689d67378a5c8c5a2b0706c32e50578f5295ecd7693d8060007e"
+    },
+    {
+      "path": "artifacts/COMМиграторДанных.epf",
+      "sha256": "93e8dfe8bbb202e619a796822712dce837b310f24cf994ec4a98590702afe0e2"
+    },
+    {
+      "path": "artifacts/IT_ОсновноеРасширение.cfe",
+      "sha256": "b06a12678c222b309ab7910b4484be94664bfe7593220c80aa9ee71b941cb9b0"
+    },
+    {
+      "path": "artifacts/IT_УвеличениеКодаПланаСчетов.cfe",
+      "sha256": "3fa8d164bfc947bff04dcd3b81d1abd2a8b065bee0db8f0d599227137a1038e2"
+    },
+    {
+      "path": "docs/BORROWED-REGISTER-STORAGE-LIMITATIONS.md",
+      "sha256": "b63ce0210787fded7a708e95c682c0c07579c50f439016cc07617b9c9ce12588"
+    },
+    {
+      "path": "docs/DATA-STORAGE-COVERAGE.md",
+      "sha256": "21d10e3b7c5d4b9f541d7ee2c3e8fd4a500992765f3ad43d56eb09a858cbdb8d"
+    },
+    {
+      "path": "docs/DEFERRED-INITIALIZATION-PLAN-20260922.md",
+      "sha256": "6d0a0db4881f8fbbc0dfea0582375341b79632770a9b2f42a57ca7bb4d1e9436"
+    },
+    {
+      "path": "docs/OPEN-MIGRATION-ISSUES.md",
+      "sha256": "ce81b86774a51c9bd7a829bf287cdc74ad819e17bdce5c6bafc0d03e568aca82"
+    },
+    {
+      "path": "docs/PROPERTY-TAX-SHADOW-20260918.md",
+      "sha256": "aef72d1546f3db2b0751a5fc68aad671cd185b1687f83f44d5a59ac2a34b93e6"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "a9a19ffd7d4925bc059c60f04ca42d783a42b7f424be937e231bcbf22bbc5e7a"
+    },
+    {
+      "path": "docs/RELEASE-0.10.53-NO-INIT.md",
+      "sha256": "8b31e8f68fab2752d8bbaf26c17621e0ad59f5644f218315289a432ac4d77e8e"
+    },
+    {
+      "path": "docs/USER-GUIDE.md",
+      "sha256": "714c88a6d0ed8c0855738a9a8eed43564a044b255040755d467cf8a8eadabaae"
+    },
+    {
+      "path": "docs/WRITE-EQUIVALENCE-RULES.md",
+      "sha256": "5d15f1c45aaa818632990cf8d63459d2b0c0c8d15308e44fa1ffa7c049945f43"
+    }
+  ]
+}

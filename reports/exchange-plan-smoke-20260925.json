@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "defaultAllowsPlanErrors": true,
+  "replacedSelfNodes": 3,
+  "objectDataAndMessageCounters": true,
+  "idempotenceAndRollback": true,
+  "strictModeStopsPlanErrors": true,
+  "unrelatedRegisterErrorsStillStop": true,
+  "plansDiagnosed": 27,
+  "registrationTablesRead": 3408,
+  "ambiguousQueueDetected": true,
+  "pendingRegistrationDetected": true,
+  "sourceRegistrationsUnchanged": true,
+  "standardZeroQueueCheckRestored": true,
+  "standardQueueLookupIsIdempotent": true,
+  "persistedSyntheticRows": 0
+}

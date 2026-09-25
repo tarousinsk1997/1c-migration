@@ -1,0 +1,34 @@
+{
+  "version": "0.10.52",
+  "createdAt": "2026-09-25T11:38:09.309537+03:00",
+  "archive": "C:\\gitlab-repos\\1c-migrator-custom\\delivery-local\\COMMigratorData-0.10.52-20260925-no-init.zip",
+  "archiveVerified": true,
+  "archiveSha256": "17b886e240704cdb00a6724392eb9d2a8056b9ebecae4c9552de22a7c76f2d38",
+  "archiveBytes": 9303910,
+  "archiveFiles": 13,
+  "artifactCount": 4,
+  "auditsChecksRefactorsIncluded": false,
+  "runtimeRegressions": "reports/required-phase-stop-smoke-20260925.json",
+  "artifacts": [
+    {
+      "name": "COMМиграторДанных.epf",
+      "sha256": "cdb6c803486266bd748393ca2a0f9abeb5179c713fcac2e95f1784e2925ef440",
+      "bytes": 307405
+    },
+    {
+      "name": "IT_ОсновноеРасширение.cfe",
+      "sha256": "b06a12678c222b309ab7910b4484be94664bfe7593220c80aa9ee71b941cb9b0",
+      "bytes": 7991966
+    },
+    {
+      "name": "IT_УвеличениеКодаПланаСчетов.cfe",
+      "sha256": "3fa8d164bfc947bff04dcd3b81d1abd2a8b065bee0db8f0d599227137a1038e2",
+      "bytes": 7422
+    },
+    {
+      "name": "A1s.cfe",
+      "sha256": "4d616cfea3e8689d67378a5c8c5a2b0706c32e50578f5295ecd7693d8060007e",
+      "bytes": 1676692
+    }
+  ]
+}

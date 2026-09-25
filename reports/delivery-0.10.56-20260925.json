@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "archive": "C:\\gitlab-repos\\1c-migrator-custom\\delivery-local\\COMMigratorData-0.10.56-20260925-no-init.zip",
+  "files": 13,
+  "artifactsMatchBuild": true,
+  "unchangedOtherCfe": true,
+  "sha256": "ae3a734f3aa9020a5f6bc60ddb53a8c1e86707aa7802879a62fb0e1a9aa2438d"
+}

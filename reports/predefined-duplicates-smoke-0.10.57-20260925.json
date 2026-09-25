@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "version": "0.10.57",
+  "objects": 2,
+  "idempotence": true,
+  "storageAsIs": true,
+  "strictRejection": true,
+  "checkpoint": true,
+  "persistedRows": 0
+}

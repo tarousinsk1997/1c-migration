@@ -1,0 +1,12 @@
+{
+  "version": "0.10.58",
+  "files": 13,
+  "artifactsMatch": true,
+  "hashes": {
+    "COMМиграторДанных.epf": "bf87741763d5b9de3c584e44153a4b6395dc2d8e12581ab5016b2d751ea516c7",
+    "IT_ОсновноеРасширение.cfe": "b120580d79d566b4e29facbf3a2996a4a88aae8bc3696ed45f585dcbd050b44c",
+    "IT_УвеличениеКодаПланаСчетов.cfe": "3fa8d164bfc947bff04dcd3b81d1abd2a8b065bee0db8f0d599227137a1038e2",
+    "A1s.cfe": "4d616cfea3e8689d67378a5c8c5a2b0706c32e50578f5295ecd7693d8060007e"
+  },
+  "sha256": "343ef4fe4bdab5b3009f71180872bf9239223b8f8b6dc006f1a1a1c4e22c4003"
+}
