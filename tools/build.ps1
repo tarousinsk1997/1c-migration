@@ -324,7 +324,7 @@ for ($lineIndex = 0; $lineIndex -lt $formModuleLines.Count; $lineIndex++) {
     }
     $signatureEndIndex = $declarationIndex
     while ($signatureEndIndex -lt $formModuleLines.Count -and
-        $formModuleLines[$signatureEndIndex] -notmatch '\)\s*$') {
+        $formModuleLines[$signatureEndIndex] -notmatch '\)\s*(?:Экспорт)?\s*$') {
         $signatureEndIndex++
     }
     $firstStatementIndex = $signatureEndIndex + 1
@@ -720,7 +720,11 @@ if ($FullPreflight) {
 if ($SkipRuntimeSmokeTest) {
     Write-Warning 'Runtime-smoke test пропущен: обработка собрана, выполнение на базе не проверено.'
 } else {
-    & (Join-Path $PSScriptRoot 'deferred-pipeline-smoke-test.ps1') -InfoBase $InfoBase -ExternalProcessor $output
+    # Each COM test owns its process; no retained RCW may lock the next test's exclusive session.
+    foreach ($smokeName in @('deferred-pipeline-smoke-test.ps1', 'final-protocol-smoke-test.ps1', 'bsp-normalization-smoke-test.ps1')) {
+        & (Get-Process -Id $PID).Path -NoProfile -File (Join-Path $PSScriptRoot $smokeName) -InfoBase $InfoBase -ExternalProcessor $output
+        if ($LASTEXITCODE -ne 0) { throw "Native smoke failed: $smokeName" }
+    }
 }
 
 if (-not $SkipLocalDelivery) {

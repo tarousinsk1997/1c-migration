@@ -140,6 +140,8 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
+		<Pages name="СтраницыМигратора" id="300"><ExtendedTooltip name="СтраницыМигратораПодсказка" id="301"/><ChildItems>
+<Page name="СтраницаМиграции" id="302"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Миграция</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаМиграцииПодсказка" id="303"/><ChildItems>
 		<CheckBoxField name="ПродолжатьЗапись" id="132">
 			<DataPath>ПродолжатьЗапись</DataPath>
 			<Title>
@@ -246,7 +248,7 @@
 				</CheckBoxField>
 				<CheckBoxField name="КонтролироватьДублиПредопределенных" id="209">
 					<DataPath>КонтролироватьДублиПредопределенных</DataPath>
-					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Контролировать дубли предопределенных</v8:content></v8:item></Title>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Контролировать и объединять дубли предопределенных</v8:content></v8:item></Title>
 					<CheckBoxType>Auto</CheckBoxType>
 					<ContextMenu name="КонтролироватьДублиПредопределенныхКонтекстноеМеню" id="210"/>
 					<ExtendedTooltip name="КонтролироватьДублиПредопределенныхРасширеннаяПодсказка" id="211"/>
@@ -264,6 +266,20 @@
 					<CheckBoxType>Auto</CheckBoxType>
 					<ContextMenu name="ПринудительноВключитьРабочийРежимКонтекстноеМеню" id="194"/>
 					<ExtendedTooltip name="ПринудительноВключитьРабочийРежимРасширеннаяПодсказка" id="195"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗавершитьСостояниеБСП" id="213">
+					<DataPath>ЗавершитьСостояниеБСП</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Считать обновление БСП завершённым без выполнения старых обработчиков</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗавершитьСостояниеБСПКонтекстноеМеню" id="214"/>
+					<ExtendedTooltip name="ЗавершитьСостояниеБСПРасширеннаяПодсказка" id="215"/>
+				</CheckBoxField>
+				<CheckBoxField name="СохранятьИсториюОбновленияБСП" id="217">
+					<DataPath>СохранятьИсториюОбновленияБСП</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранять историю обработчиков при завершении состояния БСП</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СохранятьИсториюОбновленияБСПКонтекстноеМеню" id="218"/>
+					<ExtendedTooltip name="СохранятьИсториюОбновленияБСПРасширеннаяПодсказка" id="219"/>
 				</CheckBoxField>
 				<CheckBoxField name="РазрешитьТиповоеНачальноеЗаполнение" id="197">
 					<DataPath>РазрешитьТиповоеНачальноеЗаполнение</DataPath>
@@ -642,7 +658,24 @@
 				</Button>
 			</ChildItems>
 		</UsualGroup>
+		<CheckBoxField name="ТолькоТекстПротокола" id="233">
+			<DataPath>ТолькоТекстПротокола</DataPath>
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Показать исходный текст для копирования</v8:content></v8:item></Title>
+			<ContextMenu name="ТолькоТекстПротоколаКонтекстноеМеню" id="234"/>
+			<ExtendedTooltip name="ТолькоТекстПротоколаПодсказка" id="235"/>
+			<Events><Event name="OnChange">ТолькоТекстПротоколаПриИзменении</Event></Events>
+		</CheckBoxField>
+		<HTMLDocumentField name="ПротоколHTML" id="230">
+			<DataPath>ПротоколHTML</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<Height>18</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>true</VerticalStretch>
+			<ContextMenu name="ПротоколHTMLКонтекстноеМеню" id="231"/>
+			<ExtendedTooltip name="ПротоколHTMLПодсказка" id="232"/>
+		</HTMLDocumentField>
 		<InputField name="Протокол" id="21">
+			<Visible>false</Visible>
 			<DataPath>Протокол</DataPath>
 			<Title>
 				<v8:item>
@@ -656,8 +689,23 @@
 			<ContextMenu name="ПротоколКонтекстноеМеню" id="22"/>
 			<ExtendedTooltip name="ПротоколРасширеннаяПодсказка" id="23"/>
 		</InputField>
+</ChildItems></Page>
+<Page name="СтраницаНДС" id="304"><Visible>false</Visible><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностика НДС</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаНДСПодсказка" id="305"/><ChildItems>
+<InputField name="НДСРегламентнаяОперация" id="306"><DataPath>НДСРегламентнаяОперация</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Регламентная операция приёмника</v8:content></v8:item></Title><ContextMenu name="НДСРегламентнаяОперацияМеню" id="307"/><ExtendedTooltip name="НДСРегламентнаяОперацияПодсказка" id="308"/></InputField>
+<UsualGroup name="КомандыНДС" id="309"><Group>Horizontal</Group><ExtendedTooltip name="КомандыНДСПодсказка" id="310"/><ChildItems><Button name="СравнитьНДС" id="311"><Type>UsualButton</Type><CommandName>Form.Command.СравнитьНДС</CommandName><ExtendedTooltip name="СравнитьНДСПодсказка" id="312"/></Button><Button name="СохранитьОтчетНДС" id="313"><Type>UsualButton</Type><CommandName>Form.Command.СохранитьОтчетНДС</CommandName><ExtendedTooltip name="СохранитьОтчетНДСПодсказка" id="314"/></Button></ChildItems></UsualGroup>
+<HTMLDocumentField name="НДСОтчетHTML" id="315"><DataPath>НДСОтчетHTML</DataPath><TitleLocation>None</TitleLocation><Height>28</Height><HorizontalStretch>true</HorizontalStretch><VerticalStretch>true</VerticalStretch><ContextMenu name="НДСОтчетHTMLМеню" id="316"/><ExtendedTooltip name="НДСОтчетHTMLПодсказка" id="317"/></HTMLDocumentField>
+</ChildItems></Page>
+</ChildItems></Pages>
 	</ChildItems>
 	<Attributes>
+<Attribute name="НДСРегламентнаяОперация" id="300"><Type><v8:Type>cfg:DocumentRef.РегламентнаяОперация</v8:Type></Type></Attribute>
+<Attribute name="НДСОтчетHTML" id="301"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+<Attribute name="НДСОтчетJSON" id="302"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+
+		<Attribute name="ПротоколHTML" id="236">
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ТолькоТекстПротокола" id="237"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 		<Attribute name="Объект" id="8">
 			<Type>
 				<v8:Type>cfg:ExternalDataProcessorObject.COMМиграторДанных</v8:Type>
@@ -929,8 +977,17 @@
 		<Attribute name="КонтролироватьДублиПредопределенных" id="212">
 			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
+		<Attribute name="ЗавершитьСостояниеБСП" id="216">
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
+		<Attribute name="СохранятьИсториюОбновленияБСП" id="220">
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
+<Command name="СравнитьНДС" id="300"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сравнить НДС</v8:content></v8:item></Title><Action>СравнитьНДС</Action></Command>
+<Command name="СохранитьОтчетНДС" id="301"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить отчёт и снимки</v8:content></v8:item></Title><Action>СохранитьОтчетНДС</Action></Command>
+
 		<Command name="ПроверитьПодключение" id="1">
 			<Title>
 				<v8:item>

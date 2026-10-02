@@ -5,7 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*') {
-    throw 'Тест разрешен только в отдельной исследовательской тестовой ИБ.'
+    throw 'Тест разрешен только в отдельной тестовой ИБ с подавленной инициализацией.'
 }
 function P($t, $n) {
     return ,$t.GetType().InvokeMember($n, [Reflection.BindingFlags]::GetProperty, $null, $t, $null)
@@ -21,7 +21,7 @@ $epf = M (P $c 'ExternalDataProcessors') 'Create' @([IO.Path]::GetFullPath($Exte
 . (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
 Assert-MigratorVersion -Processor $epf
 $mode = M $epf 'НачальнаяИнициализацияОтложена'
-if (-not $mode) { throw 'Исследовательский режим не обнаружен.' }
+if (-not $mode) { throw 'Режим с подавленной инициализацией не обнаружен.' }
 $shells = M $epf 'ВыполнитьСамопроверкуИсходныхUUID' @($c)
 if (-not (P $shells 'Выполнено')) { throw 'Проверка оболочек не выполнена.' }
 $storage = M $epf 'ВыполнитьСамопроверкуРежимовХранилища' @($c)

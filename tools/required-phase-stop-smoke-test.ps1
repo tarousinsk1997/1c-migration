@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$InfoBase = 'C:\1c-dbs\.tmp-deferred-init-session-20260923',
     [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf')
@@ -23,6 +23,8 @@ $result = M $epf 'ВыполнитьСамопроверкуОстановкиМ
 if (-not (P $result 'Выполнено') -or (P $result 'Остановлено') -ne 10) { throw 'Required-phase stop regression failed.' }
 if ((M $constant 'Get') -ne $before) { throw 'Failure checks changed the initialization constant.' }
 if (-not (M $epf 'КонтрольОшибокМиграцииВключен')) { throw 'Self-test did not restore the flag.' }
+$objectData = M $epf 'ВыполнитьСамопроверкуСтрогостиObjectData'
+if (-not (P $objectData 'Выполнено') -or (P $objectData 'Проверено') -ne 28) { throw 'ObjectData strict stop failed.' }
 $empty = M $epf 'ВыполнитьСамопроверкуПустотыПриемника'
 if (-not (P $empty 'Выполнено') -or (P $empty 'ЗаписейИБ') -ne 0) { throw 'Empty-target guard regression failed.' }
 $marker = P (P $c 'Constants') 'IT_ВерсияМигратора'
@@ -33,6 +35,7 @@ if (-not (P $versionTest 'Выполнено') -or (M $marker 'Get') -ne $marker
 }
 [ordered]@{
     passed = $true
+    objectDataCases = P $objectData 'Проверено'
     defaultEnabled = $true
     failedContextsStopped = P $result 'Остановлено'
     agreedProjectionAllowed = P $result 'ПроекцияРазрешена'

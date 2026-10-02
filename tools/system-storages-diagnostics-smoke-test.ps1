@@ -25,7 +25,7 @@ $manager = Get-COMProperty $connection 'ExternalDataProcessors'
 $processor = Invoke-COMMethod $manager 'Create' @([IO.Path]::GetFullPath($ExternalProcessor), $false, $protection)
 . (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
 Assert-MigratorVersion -Processor $processor
-$result = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуДиагностикиСистемныхНастроек'
+$result = Invoke-COMMethod $processor 'ВыполнитьСамопроверкуДиагностикиСистемныхНастроек' @($connection)
 $summary = [ordered]@{}
 foreach ($field in @('Выполнено', 'Анонимизация', 'ЗаписейИБ')) {
     $summary[$field] = Get-COMProperty $result $field
