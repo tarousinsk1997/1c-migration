@@ -68,7 +68,13 @@ if (-not (Test-Path -LiteralPath $externalProcessorPath -PathType Leaf)) {
 
 $deliveryRoot = Join-Path $migratorRootPath 'delivery-local'
 # Текущий сценарий master сохраняет исторический суффикс no-init.
-$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))-no-init"
+$gitRoot = $migratorRootPath.Replace('\', '/')
+$branchOutput = & git -c "safe.directory=$gitRoot" -C $migratorRootPath branch --show-current
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить ветку Git для имени поставки.' }
+$branchName = ([string]$branchOutput).Trim()
+if ([string]::IsNullOrWhiteSpace($branchName)) { throw 'Сборка поставки требует именованную ветку Git.' }
+$branchSuffix = [regex]::Replace($branchName, '[^a-zA-Z0-9._-]+', '-')
+$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))-no-init-$branchSuffix"
 $packagePath = Join-Path $deliveryRoot $packageName
 $stagingName = '.staging-' + [System.Guid]::NewGuid().ToString('N')
 $stagingPath = Join-Path $deliveryRoot $stagingName
