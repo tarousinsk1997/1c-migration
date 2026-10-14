@@ -8,6 +8,7 @@ param(
     [switch]$BuildFullMap,
     [switch]$Inventory,
     [switch]$RegisterKeysOnly,
+    [switch]$CheckKeysOnly,
     [switch]$Completion,
     [switch]$PrepareMetadata,
     [switch]$NoInitRegression
@@ -32,6 +33,12 @@ $protection = M $connection NewObject @('UnsafeOperationProtectionDescription')
 $null = $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.BindingFlags]::SetProperty, $null, $protection, @($false))
 $processorObject = M (P $connection ExternalDataProcessors) Create @([IO.Path]::GetFullPath($Processor), $false, $protection)
 if ($NewsOnly) { M $processorObject ПроверитьДополнительныеНовостиТестовогоПриемника @($source); return }
+if ($CheckKeysOnly) {
+    $check = M $processorObject ВыполнитьСамопроверкуКлючейИнициализированнойСверки @($source)
+    if (-not (P $check Выполнено)) { throw 'Checkpoint key round-trip failed.' }
+    @{passed=$true;rows=(P $check Строк);emptyKeys=(P $check ПустыхКлючей);writes=(P $check ЗаписейИБ)} | ConvertTo-Json -Compress
+    return
+}
 if ($PrepareMetadata) { M $processorObject ПодготовитьИдентификаторыТестовогоПриемника @($source) }
 if ($NoInitRegression) {
     if (-not (M $processorObject НачальнаяИнициализацияОтложена)) { throw 'No-init stand required.' }
