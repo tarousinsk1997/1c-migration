@@ -6,7 +6,7 @@ param(
     [string]$SourceInfoBase
 )
 $ErrorActionPreference = 'Stop'
-if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*') { throw 'Dedicated test database required.' }
+if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*' -and (Split-Path -Leaf $InfoBase) -notlike '.tmp-dual-init-*') { throw 'Dedicated test database required.' }
 function M($t, $n, [object[]]$a = @()) {
     return ,$t.GetType().InvokeMember($n, [Reflection.BindingFlags]::InvokeMethod, $null, $t, $a)
 }
