@@ -2,6 +2,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$InfoBase,
     [string]$User = '',
+    [string]$SourceInfoBase = '',
+    [switch]$NewsOnly,
     [string]$Processor = (Join-Path $PSScriptRoot '..\build\COMМиграторДанных.epf'),
     [switch]$BuildFullMap,
     [switch]$Inventory,
@@ -23,10 +25,13 @@ function M($target, $name, [object[]]$arguments = @()) {
 }
 $connector = New-Object -ComObject V85.COMConnector
 $connection = $connector.Connect('File="' + $testPath + '";Usr="' + $User + '";')
-$source = $connector.Connect('File="' + $testPath + '";Usr="' + $User + '";')
+if ([string]::IsNullOrEmpty($SourceInfoBase)) { $SourceInfoBase = $testPath }
+if ((Split-Path -Leaf $SourceInfoBase) -notlike '.tmp-dual-init-*') { throw 'Disposable source required.' }
+$source = $connector.Connect('File="' + $SourceInfoBase + '";Usr="' + $User + '";')
 $protection = M $connection NewObject @('UnsafeOperationProtectionDescription')
 $null = $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.BindingFlags]::SetProperty, $null, $protection, @($false))
 $processorObject = M (P $connection ExternalDataProcessors) Create @([IO.Path]::GetFullPath($Processor), $false, $protection)
+if ($NewsOnly) { M $processorObject ПроверитьДополнительныеНовостиТестовогоПриемника @($source); return }
 if ($PrepareMetadata) { M $processorObject ПодготовитьИдентификаторыТестовогоПриемника @($source) }
 if ($NoInitRegression) {
     if (-not (M $processorObject НачальнаяИнициализацияОтложена)) { throw 'No-init stand required.' }
@@ -42,7 +47,7 @@ if ($RegisterKeysOnly) {
     return
 }
 M $processorObject ВыполнитьСамопроверкуФиксированнойКарты
-M $processorObject ВыполнитьСамопроверкуСохраненнойДедупликации
+M $processorObject ВыполнитьСамопроверкуСохраненнойДедупликации @($source)
 M $processorObject ВыполнитьСамопроверкуСпециализированныхКарт @($source)
 M $processorObject ВыполнитьСамопроверкуПравилИнициализированногоПриемника
 M $processorObject ВыполнитьСамопроверкуТипизированногоНачальногоКлюча
