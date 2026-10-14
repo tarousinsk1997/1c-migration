@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory=$true)][string]$InfoBase,
     [string]$Processor = (Join-Path $PSScriptRoot '..\build\COMМиграторДанных.epf'),
     [switch]$BuildFullMap,
-    [switch]$Inventory
+    [switch]$Inventory,
+    [switch]$RegisterKeysOnly
 )
 $ErrorActionPreference = 'Stop'
 $testPath = [IO.Path]::GetFullPath($InfoBase)
@@ -22,6 +23,10 @@ $source = $connector.Connect('File="' + $testPath + '";')
 $protection = M $connection NewObject @('UnsafeOperationProtectionDescription')
 $null = $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.BindingFlags]::SetProperty, $null, $protection, @($false))
 $processorObject = M (P $connection ExternalDataProcessors) Create @([IO.Path]::GetFullPath($Processor), $false, $protection)
+if ($RegisterKeysOnly) {
+    M $processorObject ВыполнитьСамопроверкуТиповКлючейНачальныхРегистров
+    return
+}
 M $processorObject ВыполнитьСамопроверкуФиксированнойКарты
 M $processorObject ВыполнитьСамопроверкуСпециализированныхКарт @($source)
 M $processorObject ВыполнитьСамопроверкуПравилИнициализированногоПриемника
