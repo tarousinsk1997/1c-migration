@@ -1,0 +1,32 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][string]$InfoBase,
+    [string]$Processor = (Join-Path $PSScriptRoot '..\build\COMМиграторДанных.epf'),
+    [switch]$BuildFullMap,
+    [switch]$Inventory
+)
+$ErrorActionPreference = 'Stop'
+$testPath = [IO.Path]::GetFullPath($InfoBase)
+if ((Split-Path -Leaf $testPath) -notlike '.tmp-dual-init-*') {
+    throw 'Use a disposable .tmp-dual-init-* database.'
+}
+function P($target, $name) {
+    return ,$target.GetType().InvokeMember($name, [Reflection.BindingFlags]::GetProperty, $null, $target, $null)
+}
+function M($target, $name, [object[]]$arguments = @()) {
+    return ,$target.GetType().InvokeMember($name, [Reflection.BindingFlags]::InvokeMethod, $null, $target, $arguments)
+}
+$connector = New-Object -ComObject V85.COMConnector
+$connection = $connector.Connect('File="' + $testPath + '";')
+$source = $connector.Connect('File="' + $testPath + '";')
+$protection = M $connection NewObject @('UnsafeOperationProtectionDescription')
+$null = $protection.GetType().InvokeMember('UnsafeOperationWarnings', [Reflection.BindingFlags]::SetProperty, $null, $protection, @($false))
+$processorObject = M (P $connection ExternalDataProcessors) Create @([IO.Path]::GetFullPath($Processor), $false, $protection)
+M $processorObject ВыполнитьСамопроверкуФиксированнойКарты
+M $processorObject ВыполнитьСамопроверкуСпециализированныхКарт @($source)
+M $processorObject ВыполнитьСамопроверкуПравилИнициализированногоПриемника
+M $processorObject ВыполнитьСамопроверкуТипизированногоНачальногоКлюча
+if ($BuildFullMap) {
+    M $processorObject ВыполнитьСамопроверкуПостроенияФиксированнойКарты @($source, ('File="' + $testPath + '";'))
+}
+if ($Inventory) { M $processorObject ВыполнитьСамопроверкуНачальногоСостава }

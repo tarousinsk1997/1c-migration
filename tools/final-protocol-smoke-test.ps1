@@ -4,7 +4,7 @@ param(
     [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf')
 )
 $ErrorActionPreference = 'Stop'
-if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*') { throw 'Dedicated test database required.' }
+if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*' -and (Split-Path -Leaf $InfoBase) -notlike '.tmp-dual-init-*') { throw 'Dedicated test database required.' }
 function M($t, $n, [object[]]$a = @()) {
     return ,$t.GetType().InvokeMember($n, [Reflection.BindingFlags]::InvokeMethod, $null, $t, $a)
 }
@@ -32,6 +32,11 @@ M (P $result 'InitializationFinalization') 'Insert' @('ГотовностьБС�
 $success = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$result))
 foreach ($phase in $phases) { Assert-Contains $success ($phase + ': hasErrors: false, fullCoverage: true, ErrorsCount=0') }
 Assert-Contains $success 'Миграция завершена успешно.'
+Assert-Contains $success 'Дедупликация: контроль дублей предопределённых отключён.'
+M $epf 'УстановитьКонтрольДублейПредопределенных' @($true) | Out-Null
+$unpreparedDedup = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$result))
+Assert-Contains $unpreparedDedup 'Дедупликация: карта дублей не подготовлена. Отсутствие дублей не подтверждено.'
+M $epf 'УстановитьКонтрольДублейПредопределенных' @($false) | Out-Null
 if (-not $success.StartsWith('База переведена в рабочий режим. Состояние БСП завершено: начальное заполнение данных не требуется.')) { throw 'Working mode must be the first line.' }
 
 M $epf 'УстановитьРазрешениеТиповогоЗаполнения' @($true) | Out-Null
