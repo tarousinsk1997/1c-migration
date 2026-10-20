@@ -11,7 +11,7 @@
 2. [Принятые допущения](WRITE-EQUIVALENCE-RULES.md) — главный реестр эквивалентности; читать разделы затронутого канала.
 3. [Незакрытые вопросы](OPEN-MIGRATION-ISSUES.md) и [руководство](USER-GUIDE.md).
 4. [Каналы переноса](MIGRATION-CHANNEL-COVERAGE.md), [checkpoints](WRITE-RESUME-JOURNAL-DESIGN.md).
-5. [Правила расширения](../buh-migration-dual-init/AGENTS.md), [ограничения регистров](../buh-migration-dual-init/docs/BORROWED-REGISTER-STORAGE-LIMITATIONS.md), [Хозрасчетный](../buh-migration-dual-init/docs/chart-of-accounts-code-length-and-predefined-accounts.md).
+5. [Правила расширения](../buh_migration/AGENTS.md), [ограничения регистров](../buh_migration/docs/BORROWED-REGISTER-STORAGE-LIMITATIONS.md), [Хозрасчетный](../buh_migration/docs/chart-of-accounts-code-length-and-predefined-accounts.md).
 
 Если в checkout есть выбор двух режимов, дополнительно читать
 `DUAL-INITIALIZATION-GUIDE.md` и `docs/DUAL-INITIALIZATION-MIGRATION-PLAN.md`.
@@ -62,8 +62,10 @@ compact и подробные JSONL. Не суммировать дублика�
 Старые аудиты, разборы отдельных прогонов и промежуточные release notes искать
 через `git log --all -- <путь>` и `git show <коммит>:<путь>`. Для новой задачи
 не восстанавливать их все и не считать давний отказ текущим ограничением.
-Сопоставления 38 типов из лога 19.10.2026 160051 отложены пользователем;
-не превращать их автоматически в новое исключение. Подтверждение платформенного
+Для типов из лога 19.10.2026 160051 приняты точные штатные ключи; остальные
+собираются для общего решения в mapping-review-summary и mapping-review-fields.
+Не превращать непокрытые типы автоматически в новое исключение. См.
+[перечень ключей и диагностик](docs/INITIALIZED-TARGET-MAPPING-KEYS-20261020.md). Подтверждение платформенного
 бага не разрешает маскировать любое последующее расхождение ПВХ/Хозрасчетного.
 
 # Требование к полноте журналирования миграции
