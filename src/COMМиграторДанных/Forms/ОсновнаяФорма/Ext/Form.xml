@@ -1,19 +1,19 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<Form xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
 			<v8:content>COM-мигратор данных</v8:content>
 		</v8:item>
 	</Title>
-	<AutoTitle>false</AutoTitle>
-	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 	</AutoCommandBar>
+	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
 	<Events>
-		<Event name="OnOpen">ПриОткрытии</Event>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
 	</Events>
 	<ChildItems>
 		<UsualGroup name="Источник" id="51">
@@ -79,9 +79,9 @@
 				</InputField>
 				<InputField name="COMСоединитель" id="12">
 					<DataPath>COMСоединитель</DataPath>
+					<ChoiceListButton>true</ChoiceListButton>
 					<ListChoiceMode>true</ListChoiceMode>
 					<TextEdit>false</TextEdit>
-					<ChoiceListButton>true</ChoiceListButton>
 					<ContextMenu name="COMСоединительКонтекстноеМеню" id="13"/>
 					<ExtendedTooltip name="COMСоединительРасширеннаяПодсказка" id="14"/>
 				</InputField>
@@ -117,23 +117,19 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ОсновнаяМиграцияСПояснениемРасширеннаяПодсказка" id="185"/>
 					<ChildItems>
-						<UsualGroup name="КнопкиМиграцииИПроверки" id="400">
-							<Group>Horizontal</Group>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="КнопкиМиграцииИПроверкиРасширеннаяПодсказка" id="611"/>
-							<ChildItems>
-								<Button name="ПродоваяМиграция" id="49">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ПродоваяМиграция</CommandName>
-									<TextColor>#000000</TextColor>
-									<BackColor>#FFFF00</BackColor>
-									<Font ref="style:NormalTextFont" bold="true" kind="StyleItem"/>
-									<ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
+						<UsualGroup name="КнопкиМиграцииИПроверки" id="400"><ExtendedTooltip name="КнопкиМиграцииИПроверкиРасширеннаяПодсказка" id="611"/><Group>Horizontal</Group><ShowTitle>false</ShowTitle><ChildItems><Button name="ПродоваяМиграция" id="49">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПродоваяМиграция</CommandName>
+							<Font ref="style:NormalTextFont" bold="true" kind="StyleItem"/>
+							<BackColor>#FFFF00</BackColor>
+							<TextColor>#000000</TextColor>
+							<ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/>
+						</Button>
+
+
+</ChildItems></UsualGroup>
 						<LabelDecoration name="ЗакрытьКонфигураторПередМиграцией" id="186">
-							<Title formatted="false">
+							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
 									<v8:content>На время миграции закройте Конфигуратор базы-приёмника.
@@ -147,864 +143,601 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<Pages name="СтраницыМигратора" id="300">
-			<ExtendedTooltip name="СтраницыМигратораПодсказка" id="301"/>
+		<Pages name="СтраницыМигратора" id="300"><ExtendedTooltip name="СтраницыМигратораПодсказка" id="301"/><ChildItems>
+<Page name="СтраницаМиграции" id="302"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Миграция</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаМиграцииПодсказка" id="303"/><ChildItems>
+<UsualGroup name="СверкаПослеИсправленияНастройки" id="560"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сверка и восстановление после миграции</v8:content></v8:item></Title><Group>Vertical</Group><Behavior>Collapsible</Behavior><Collapsed>true</Collapsed><ControlRepresentation>Picture</ControlRepresentation><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="СверкаПослеИсправленияНастройкиПодсказка" id="561"/><ChildItems>
+<Button name="ПроверкаПослеИсправления" id="401"><Type>UsualButton</Type><CommandName>Form.Command.ПроверкаПослеИсправления</CommandName><ExtendedTooltip name="ПроверкаПослеИсправленияПодсказка" id="402"/></Button>
+
+<CheckBoxField name="ВосстанавливатьХозрасчетныйПослеИсправления" id="562"><DataPath>ВосстанавливатьХозрасчетныйПослеИсправления</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстанавливать Хозрасчетный по журналу</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ВосстанавливатьХозрасчетныйПослеИсправленияМеню" id="563"/><ExtendedTooltip name="ВосстанавливатьХозрасчетныйПослеИсправленияПодсказка" id="564"/></CheckBoxField>
+<CheckBoxField name="ВосстанавливатьПВХПослеИсправления" id="565"><DataPath>ВосстанавливатьПВХПослеИсправления</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстанавливать ПВХ по журналу</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ВосстанавливатьПВХПослеИсправленияМеню" id="566"/><ExtendedTooltip name="ВосстанавливатьПВХПослеИсправленияПодсказка" id="567"/></CheckBoxField>
+
+<InputField name="ПутьЖурналаРасхождений" id="600"><DataPath>ПутьЖурналаРасхождений</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Журнал расхождений JSONL</v8:content></v8:item></Title><ContextMenu name="ПутьЖурналаРасхожденийМеню" id="601"/><ExtendedTooltip name="ПутьЖурналаРасхожденийПодсказка" id="602"/></InputField>
+<Button name="ВыбратьЖурналРасхождений" id="603"><Type>UsualButton</Type><CommandName>Form.Command.ВыбратьЖурналРасхождений</CommandName><ExtendedTooltip name="ВыбратьЖурналРасхожденийПодсказка" id="604"/></Button>
+<Button name="ВосстановлениеДанных" id="550"><Type>UsualButton</Type><CommandName>Form.Command.ВосстановлениеДанных</CommandName><ExtendedTooltip name="ВосстановлениеДанныхПодсказка" id="551"/></Button>
+</ChildItems></UsualGroup>
+
+		<CheckBoxField name="ПродолжатьЗапись" id="132">
+			<DataPath>ПродолжатьЗапись</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Продолжать запись по checkpoint-журналу</v8:content>
+				</v8:item>
+			</Title>
+			<CheckBoxType>Auto</CheckBoxType>
+			<Events>
+				<Event name="OnChange">ПродолжатьЗаписьПриИзменении</Event>
+			</Events>
+			<ContextMenu name="ПродолжатьЗаписьКонтекстноеМеню" id="133"/>
+			<ExtendedTooltip name="ПродолжатьЗаписьРасширеннаяПодсказка" id="134"/>
+		</CheckBoxField>
+		<UsualGroup name="ПродолжениеЗаписи" id="135">
+			<Group>Horizontal</Group>
+			<Behavior>Usual</Behavior>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<Visible>false</Visible>
+			<ExtendedTooltip name="ПродолжениеЗаписиРасширеннаяПодсказка" id="136"/>
 			<ChildItems>
-				<Page name="СтраницаМиграции" id="302">
+				<InputField name="ПутьЖурналаПродолжения" id="137">
+					<DataPath>ПутьЖурналаПродолжения</DataPath>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Миграция</v8:content>
+							<v8:content>Checkpoint-журнал JSONL</v8:content>
 						</v8:item>
 					</Title>
-					<ExtendedTooltip name="СтраницаМиграцииПодсказка" id="303"/>
-					<ChildItems>
-						<UsualGroup name="СверкаПослеИсправленияНастройки" id="560">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Сверка и восстановление после миграции</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Collapsible</Behavior>
-							<Collapsed>true</Collapsed>
-							<ControlRepresentation>Button</ControlRepresentation>
-							<Representation>WeakSeparation</Representation>
-							<ShowTitle>true</ShowTitle>
-							<ExtendedTooltip name="СверкаПослеИсправленияНастройкиПодсказка" id="561"/>
-							<ChildItems>
-								<Button name="ПроверкаПослеИсправления" id="401">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ПроверкаПослеИсправления</CommandName>
-									<ExtendedTooltip name="ПроверкаПослеИсправленияПодсказка" id="402"/>
-								</Button>
-								<CheckBoxField name="ВосстанавливатьХозрасчетныйПослеИсправления" id="562">
-									<DataPath>ВосстанавливатьХозрасчетныйПослеИсправления</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Восстанавливать Хозрасчетный по журналу</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ВосстанавливатьХозрасчетныйПослеИсправленияМеню" id="563"/>
-									<ExtendedTooltip name="ВосстанавливатьХозрасчетныйПослеИсправленияПодсказка" id="564"/>
-								</CheckBoxField>
-								<CheckBoxField name="ВосстанавливатьПВХПослеИсправления" id="565">
-									<DataPath>ВосстанавливатьПВХПослеИсправления</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Восстанавливать ПВХ по журналу</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ВосстанавливатьПВХПослеИсправленияМеню" id="566"/>
-									<ExtendedTooltip name="ВосстанавливатьПВХПослеИсправленияПодсказка" id="567"/>
-								</CheckBoxField>
-								<InputField name="ПутьЖурналаРасхождений" id="600">
-									<DataPath>ПутьЖурналаРасхождений</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Журнал расхождений JSONL</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ПутьЖурналаРасхожденийМеню" id="601"/>
-									<ExtendedTooltip name="ПутьЖурналаРасхожденийПодсказка" id="602"/>
-								</InputField>
-								<Button name="ВыбратьЖурналРасхождений" id="603">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ВыбратьЖурналРасхождений</CommandName>
-									<ExtendedTooltip name="ВыбратьЖурналРасхожденийПодсказка" id="604"/>
-								</Button>
-								<Button name="ВосстановлениеДанных" id="550">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ВосстановлениеДанных</CommandName>
-									<ExtendedTooltip name="ВосстановлениеДанныхПодсказка" id="551"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<CheckBoxField name="ПродолжатьЗапись" id="132">
-							<DataPath>ПродолжатьЗапись</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Продолжать запись по checkpoint-журналу</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ПродолжатьЗаписьКонтекстноеМеню" id="133"/>
-							<ExtendedTooltip name="ПродолжатьЗаписьРасширеннаяПодсказка" id="134"/>
-							<Events>
-								<Event name="OnChange">ПродолжатьЗаписьПриИзменении</Event>
-							</Events>
-						</CheckBoxField>
-						<UsualGroup name="ПродолжениеЗаписи" id="135">
-							<Visible>false</Visible>
-							<Group>Horizontal</Group>
-							<Behavior>Usual</Behavior>
-							<Representation>None</Representation>
-							<ShowTitle>false</ShowTitle>
-							<ExtendedTooltip name="ПродолжениеЗаписиРасширеннаяПодсказка" id="136"/>
-							<ChildItems>
-								<InputField name="ПутьЖурналаПродолжения" id="137">
-									<DataPath>ПутьЖурналаПродолжения</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Checkpoint-журнал JSONL</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ПутьЖурналаПродолженияКонтекстноеМеню" id="138"/>
-									<ExtendedTooltip name="ПутьЖурналаПродолженияРасширеннаяПодсказка" id="139"/>
-								</InputField>
-								<Button name="ВыбратьЖурналПродолжения" id="140">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ВыбратьЖурналПродолжения</CommandName>
-									<ExtendedTooltip name="ВыбратьЖурналПродолженияРасширеннаяПодсказка" id="141"/>
-								</Button>
-								<Button name="ПродолжитьПолныйТестЗаписи" id="142">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ПродолжитьПолныйТестЗаписи</CommandName>
-									<ExtendedTooltip name="ПродолжитьПолныйТестЗаписиРасширеннаяПодсказка" id="143"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ДополнительныеНастройки" id="180">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Дополнительные настройки</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Collapsible</Behavior>
-							<Collapsed>true</Collapsed>
-							<ControlRepresentation>Button</ControlRepresentation>
-							<Representation>WeakSeparation</Representation>
-							<ShowTitle>true</ShowTitle>
-							<ExtendedTooltip name="ДополнительныеНастройкиРасширеннаяПодсказка" id="181"/>
-							<ChildItems>
-								<CheckBoxField name="ИспользоватьПолныйXDTO" id="144">
-									<DataPath>ИспользоватьПолныйXDTO</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Использовать XDTO-first для ObjectData и сложных значений (экспериментально)</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ИспользоватьПолныйXDTOКонтекстноеМеню" id="145"/>
-									<ExtendedTooltip name="ИспользоватьПолныйXDTOРасширеннаяПодсказка" id="146"/>
-								</CheckBoxField>
-								<CheckBoxField name="ОбходитьСодержимоеХранилищаЗначения" id="160">
-									<DataPath>ОбходитьСодержимоеХранилищаЗначения</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Обходить ХранилищеЗначения и переназначать вложенные ссылки (отключать только для отладки)</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ОбходитьСодержимоеХранилищаЗначенияКонтекстноеМеню" id="161"/>
-									<ExtendedTooltip name="ОбходитьСодержимоеХранилищаЗначенияРасширеннаяПодсказка" id="162"/>
-								</CheckBoxField>
-								<CheckBoxField name="РучнойFallbackПользовательскихНастроек" id="189">
-									<DataPath>РучнойFallbackПользовательскихНастроек</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Ручной fallback пользовательских настроек при ошибке преобразования (экспериментально)</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="РучнойFallbackПользовательскихНастроекКонтекстноеМеню" id="190"/>
-									<ExtendedTooltip name="РучнойFallbackПользовательскихНастроекРасширеннаяПодсказка" id="191"/>
-								</CheckBoxField>
-								<CheckBoxField name="ПродолжатьПриОшибкахВариантовОтчетов" id="403">
-									<DataPath>ПродолжатьПриОшибкахВариантовОтчетов</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Продолжать при расхождениях вариантов отчётов БСП</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ПродолжатьПриОшибкахВариантовОтчетовМеню" id="404"/>
-									<ExtendedTooltip name="ПродолжатьПриОшибкахВариантовОтчетовПодсказка" id="405"/>
-								</CheckBoxField>
-								<CheckBoxField name="ПродолжатьПриОшибкахПлановОбмена" id="205">
-									<DataPath>ПродолжатьПриОшибкахПлановОбмена</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Продолжать при ошибках планов обмена — переносить максимально возможные данные</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ПродолжатьПриОшибкахПлановОбменаКонтекстноеМеню" id="206"/>
-									<ExtendedTooltip name="ПродолжатьПриОшибкахПлановОбменаРасширеннаяПодсказка" id="207"/>
-								</CheckBoxField>
-								<CheckBoxField name="КонтролироватьДублиПредопределенных" id="209">
-									<DataPath>КонтролироватьДублиПредопределенных</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Контролировать и объединять дубли предопределенных</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="КонтролироватьДублиПредопределенныхКонтекстноеМеню" id="210"/>
-									<ExtendedTooltip name="КонтролироватьДублиПредопределенныхРасширеннаяПодсказка" id="211"/>
-								</CheckBoxField>
-								<CheckBoxField name="КонтрольОшибокМиграции" id="201">
-									<DataPath>КонтрольОшибокМиграции</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Останавливать миграцию при ошибках создания объектов и записи регистров</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="КонтрольОшибокМиграцииКонтекстноеМеню" id="202"/>
-									<ExtendedTooltip name="КонтрольОшибокМиграцииРасширеннаяПодсказка" id="203"/>
-								</CheckBoxField>
-								<CheckBoxField name="ПринудительноВключитьРабочийРежим" id="193">
-									<DataPath>ПринудительноВключитьРабочийРежим</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Включить рабочий режим в конце миграции независимо от проверок</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ПринудительноВключитьРабочийРежимКонтекстноеМеню" id="194"/>
-									<ExtendedTooltip name="ПринудительноВключитьРабочийРежимРасширеннаяПодсказка" id="195"/>
-								</CheckBoxField>
-								<CheckBoxField name="ЗавершитьСостояниеБСП" id="213">
-									<DataPath>ЗавершитьСостояниеБСП</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Считать обновление БСП завершённым без выполнения старых обработчиков</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ЗавершитьСостояниеБСПКонтекстноеМеню" id="214"/>
-									<ExtendedTooltip name="ЗавершитьСостояниеБСПРасширеннаяПодсказка" id="215"/>
-								</CheckBoxField>
-								<CheckBoxField name="ОчищатьРегистрацииПлановОбмена" id="540">
-									<DataPath>ОчищатьРегистрацииПлановОбмена</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Очищать регистрации изменений всех перенесённых планов обмена при завершении</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ОчищатьРегистрацииПлановОбменаМеню" id="541"/>
-									<ExtendedTooltip name="ОчищатьРегистрацииПлановОбменаПодсказка" id="542"/>
-								</CheckBoxField>
-								<CheckBoxField name="СохранятьИсториюОбновленияБСП" id="217">
-									<DataPath>СохранятьИсториюОбновленияБСП</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Сохранять историю обработчиков при завершении состояния БСП</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="СохранятьИсториюОбновленияБСПКонтекстноеМеню" id="218"/>
-									<ExtendedTooltip name="СохранятьИсториюОбновленияБСПРасширеннаяПодсказка" id="219"/>
-								</CheckBoxField>
-								<CheckBoxField name="РазрешитьТиповоеНачальноеЗаполнение" id="197">
-									<DataPath>РазрешитьТиповоеНачальноеЗаполнение</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Разрешить типовое начальное заполнение после миграции</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="РазрешитьТиповоеНачальноеЗаполнениеКонтекстноеМеню" id="198"/>
-									<ExtendedTooltip name="РазрешитьТиповоеНачальноеЗаполнениеРасширеннаяПодсказка" id="199"/>
-								</CheckBoxField>
-								<CheckBoxField name="ЗаписыватьВРегистрыПриНесоответствииСтруктуры" id="152">
-									<DataPath>ЗаписыватьВРегистрыПриНесоответствииСтруктуры</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Переносить максимальную проекцию регистров, ссылочных объектов и пользователей ИБ</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ЗаписыватьВРегистрыПриНесоответствииСтруктурыКонтекстноеМеню" id="153"/>
-									<ExtendedTooltip name="ЗаписыватьВРегистрыПриНесоответствииСтруктурыРасширеннаяПодсказка" id="154"/>
-								</CheckBoxField>
-								<InputField name="РазмерБатчаРегистров" id="129">
-									<DataPath>РазмерБатчаРегистров</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Размер батча независимых регистров</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="РазмерБатчаРегистровКонтекстноеМеню" id="130"/>
-									<ExtendedTooltip name="РазмерБатчаРегистровРасширеннаяПодсказка" id="131"/>
-								</InputField>
-								<InputField name="СтрокВПакетеРегистраторов" id="170">
-									<DataPath>СтрокВПакетеРегистраторов</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Строк в пакете регистраторных регистров</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="СтрокВПакетеРегистраторовКонтекстноеМеню" id="171"/>
-									<ExtendedTooltip name="СтрокВПакетеРегистраторовПодсказка" id="172"/>
-								</InputField>
-								<InputField name="РегистраторовВПакете" id="173">
-									<DataPath>РегистраторовВПакете</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Регистраторов в пакете</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="РегистраторовВПакетеКонтекстноеМеню" id="174"/>
-									<ExtendedTooltip name="РегистраторовВПакетеПодсказка" id="175"/>
-								</InputField>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="Диагностики" id="15">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Чтение: отдельные фазы и диагностики</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Collapsible</Behavior>
-							<Collapsed>true</Collapsed>
-							<ControlRepresentation>Button</ControlRepresentation>
-							<Representation>WeakSeparation</Representation>
-							<ShowTitle>true</ShowTitle>
-							<ExtendedTooltip name="ДиагностикиРасширеннаяПодсказка" id="16"/>
-							<ChildItems>
-								<Button name="ПоискНачальныхДублей" id="182">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ПоискНачальныхДублей</CommandName>
-									<ExtendedTooltip name="ПоискНачальныхДублейПодсказка" id="183"/>
-								</Button>
-								<UsualGroup name="ДиагностикиСтрока1" id="99">
-									<Group>Horizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ДиагностикиСтрока1РасширеннаяПодсказка" id="100"/>
-									<ChildItems>
-										<Button name="ПроверитьПодключение" id="17">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПроверитьПодключение</CommandName>
-											<ExtendedTooltip name="ПроверитьПодключениеРасширеннаяПодсказка" id="18"/>
-										</Button>
-										<Button name="ПроверитьРасширения" id="82">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПроверитьРасширения</CommandName>
-											<ExtendedTooltip name="ПроверитьРасширенияРасширеннаяПодсказка" id="83"/>
-										</Button>
-										<Button name="АнализМетаданных" id="19">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.АнализМетаданных</CommandName>
-											<ExtendedTooltip name="АнализМетаданныхРасширеннаяПодсказка" id="20"/>
-										</Button>
-										<Button name="СтатическиеЗначения" id="29">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.СтатическиеЗначения</CommandName>
-											<ExtendedTooltip name="СтатическиеЗначенияРасширеннаяПодсказка" id="30"/>
-										</Button>
-										<Button name="ПредопределенныеСсылки" id="31">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПредопределенныеСсылки</CommandName>
-											<ExtendedTooltip name="ПредопределенныеСсылкиРасширеннаяПодсказка" id="32"/>
-										</Button>
-										<Button name="СистемныеДанные" id="87">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.СистемныеДанные</CommandName>
-											<ExtendedTooltip name="СистемныеДанныеРасширеннаяПодсказка" id="88"/>
-										</Button>
-										<Button name="СостояниеРегистров" id="93">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.СостояниеРегистров</CommandName>
-											<ExtendedTooltip name="СостояниеРегистровРасширеннаяПодсказка" id="94"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ДиагностикиСтрока2" id="101">
-									<Group>Horizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ДиагностикиСтрока2РасширеннаяПодсказка" id="102"/>
-									<ChildItems>
-										<Button name="РегистрацияИзменений" id="95">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.РегистрацияИзменений</CommandName>
-											<ExtendedTooltip name="РегистрацияИзмененийРасширеннаяПодсказка" id="96"/>
-										</Button>
-										<Button name="Нумерация" id="97">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.Нумерация</CommandName>
-											<ExtendedTooltip name="НумерацияРасширеннаяПодсказка" id="98"/>
-										</Button>
-										<Button name="АдминистративныеКаналы" id="103">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.АдминистративныеКаналы</CommandName>
-											<ExtendedTooltip name="АдминистративныеКаналыРасширеннаяПодсказка" id="104"/>
-										</Button>
-										<Button name="Инвентаризация" id="33">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.Инвентаризация</CommandName>
-											<ExtendedTooltip name="ИнвентаризацияРасширеннаяПодсказка" id="34"/>
-										</Button>
-										<Button name="ОблегченнаяПроверкаЗначений" id="78">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ОблегченнаяПроверкаЗначений</CommandName>
-											<ExtendedTooltip name="ОблегченнаяПроверкаЗначенийРасширеннаяПодсказка" id="79"/>
-										</Button>
-										<Button name="ПроверкаЗначений" id="35">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПроверкаЗначений</CommandName>
-											<ExtendedTooltip name="ПроверкаЗначенийРасширеннаяПодсказка" id="36"/>
-										</Button>
-										<Button name="ПолныйТест" id="27">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПолныйТест</CommandName>
-											<ExtendedTooltip name="ПолныйТестРасширеннаяПодсказка" id="28"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ФазыМиграции" id="37">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Запись: отдельные фазы</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Collapsible</Behavior>
-							<Collapsed>true</Collapsed>
-							<ControlRepresentation>Button</ControlRepresentation>
-							<Representation>StrongSeparation</Representation>
-							<ShowTitle>true</ShowTitle>
-							<ExtendedTooltip name="ФазыМиграцииРасширеннаяПодсказка" id="38"/>
-							<ChildItems>
-								<UsualGroup name="ФазыМиграцииСтрока1" id="105">
-									<Group>Horizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ФазыМиграцииСтрока1РасширеннаяПодсказка" id="106"/>
-									<ChildItems>
-										<Button name="СозданиеСсылочныхОбъектов" id="39">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.СозданиеСсылочныхОбъектов</CommandName>
-											<ExtendedTooltip name="СозданиеСсылочныхОбъектовРасширеннаяПодсказка" id="40"/>
-										</Button>
-										<Button name="ЗаполнениеОбъектов" id="41">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ЗаполнениеОбъектов</CommandName>
-											<ExtendedTooltip name="ЗаполнениеОбъектовРасширеннаяПодсказка" id="42"/>
-										</Button>
-										<Button name="ПереносКонстант" id="43">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносКонстант</CommandName>
-											<ExtendedTooltip name="ПереносКонстантРасширеннаяПодсказка" id="44"/>
-										</Button>
-										<Button name="ПереносРегистров" id="45">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносРегистров</CommandName>
-											<ExtendedTooltip name="ПереносРегистровРасширеннаяПодсказка" id="46"/>
-										</Button>
-										<Button name="ПереносПерерасчетов" id="113">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносПерерасчетов</CommandName>
-											<ExtendedTooltip name="ПереносПерерасчетовРасширеннаяПодсказка" id="114"/>
-										</Button>
-										<Button name="ПересчетИтоговРегистров" id="107">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПересчетИтоговРегистров</CommandName>
-											<ExtendedTooltip name="ПересчетИтоговРегистровРасширеннаяПодсказка" id="108"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ФазыМиграцииСтрока2" id="109">
-									<Group>Horizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ФазыМиграцииСтрока2РасширеннаяПодсказка" id="110"/>
-									<ChildItems>
-										<Button name="ИнвентаризацияЗаписейРегистров" id="111">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ИнвентаризацияЗаписейРегистров</CommandName>
-											<ExtendedTooltip name="ИнвентаризацияЗаписейРегистровРасширеннаяПодсказка" id="112"/>
-										</Button>
-										<Button name="ПереносПоследовательностей" id="115">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносПоследовательностей</CommandName>
-											<ExtendedTooltip name="ПереносПоследовательностейРасширеннаяПодсказка" id="116"/>
-										</Button>
-										<Button name="ПереносРегистрацийИзменений" id="117">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносРегистрацийИзменений</CommandName>
-											<ExtendedTooltip name="ПереносРегистрацийИзмененийРасширеннаяПодсказка" id="118"/>
-										</Button>
-										<Button name="ВалидацияСостоянияНумерации" id="119">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ВалидацияСостоянияНумерации</CommandName>
-											<ExtendedTooltip name="ВалидацияСостоянияНумерацииРасширеннаяПодсказка" id="120"/>
-										</Button>
-										<Button name="ПереносСистемныхХранилищ" id="121">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносСистемныхХранилищ</CommandName>
-											<ExtendedTooltip name="ПереносСистемныхХранилищРасширеннаяПодсказка" id="122"/>
-										</Button>
-										<Button name="ПереносАдминистративныхДанных" id="123">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносАдминистративныхДанных</CommandName>
-											<ExtendedTooltip name="ПереносАдминистративныхДанныхРасширеннаяПодсказка" id="124"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ФазыМиграцииСтрока3" id="127">
-									<Group>Horizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ФазыМиграцииСтрока3РасширеннаяПодсказка" id="128"/>
-									<ChildItems>
-										<Button name="ИтоговаяВалидация" id="47">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ИтоговаяВалидация</CommandName>
-											<ExtendedTooltip name="ИтоговаяВалидацияРасширеннаяПодсказка" id="48"/>
-										</Button>
-										<Button name="ПереносПользователейИБ" id="125">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ПереносПользователейИБ</CommandName>
-											<ExtendedTooltip name="ПереносПользователейИБРасширеннаяПодсказка" id="126"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-							</ChildItems>
-						</UsualGroup>
-						<UsualGroup name="ИсходникиДампа" id="60">
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Сбор диффов и исходников</v8:content>
-								</v8:item>
-							</Title>
-							<Group>Vertical</Group>
-							<Behavior>Collapsible</Behavior>
-							<Collapsed>true</Collapsed>
-							<ControlRepresentation>Button</ControlRepresentation>
-							<Representation>WeakSeparation</Representation>
-							<ShowTitle>true</ShowTitle>
-							<ExtendedTooltip name="ИсходникиДампаРасширеннаяПодсказка" id="61"/>
-							<ChildItems>
-								<UsualGroup name="КастомныйДамп" id="62">
-									<Group>Horizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="КастомныйДампРасширеннаяПодсказка" id="63"/>
-									<ChildItems>
-										<InputField name="КаталогКастомногоДампа" id="64">
-											<DataPath>КаталогКастомногоДампа</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Каталог кастомного XML-дампа</v8:content>
-												</v8:item>
-											</Title>
-											<ContextMenu name="КаталогКастомногоДампаКонтекстноеМеню" id="65"/>
-											<ExtendedTooltip name="КаталогКастомногоДампаРасширеннаяПодсказка" id="66"/>
-										</InputField>
-										<Button name="ВыбратьКаталогКастомногоДампа" id="67">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ВыбратьКаталогКастомногоДампа</CommandName>
-											<ExtendedTooltip name="ВыбратьКаталогКастомногоДампаРасширеннаяПодсказка" id="68"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-								<UsualGroup name="ТиповойДамп" id="69">
-									<Group>Horizontal</Group>
-									<Behavior>Usual</Behavior>
-									<Representation>None</Representation>
-									<ShowTitle>false</ShowTitle>
-									<ExtendedTooltip name="ТиповойДампРасширеннаяПодсказка" id="70"/>
-									<ChildItems>
-										<InputField name="КаталогТиповогоДампа" id="71">
-											<DataPath>КаталогТиповогоДампа</DataPath>
-											<Title>
-												<v8:item>
-													<v8:lang>ru</v8:lang>
-													<v8:content>Каталог типового XML-дампа</v8:content>
-												</v8:item>
-											</Title>
-											<ContextMenu name="КаталогТиповогоДампаКонтекстноеМеню" id="72"/>
-											<ExtendedTooltip name="КаталогТиповогоДампаРасширеннаяПодсказка" id="73"/>
-										</InputField>
-										<Button name="ВыбратьКаталогТиповогоДампа" id="74">
-											<Type>UsualButton</Type>
-											<CommandName>Form.Command.ВыбратьКаталогТиповогоДампа</CommandName>
-											<ExtendedTooltip name="ВыбратьКаталогТиповогоДампаРасширеннаяПодсказка" id="75"/>
-										</Button>
-									</ChildItems>
-								</UsualGroup>
-								<Button name="СканироватьДамп" id="76">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.СканироватьДамп</CommandName>
-									<ExtendedTooltip name="СканироватьДампРасширеннаяПодсказка" id="77"/>
-								</Button>
-								<Button name="СканироватьДампСИсходниками" id="80">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.СканироватьДампСИсходниками</CommandName>
-									<ExtendedTooltip name="СканироватьДампСИсходникамиРасширеннаяПодсказка" id="81"/>
-								</Button>
-								<Button name="ВыгрузитьЛогикуИДанные" id="89">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ВыгрузитьЛогикуИДанные</CommandName>
-									<ExtendedTooltip name="ВыгрузитьЛогикуИДанныеРасширеннаяПодсказка" id="90"/>
-								</Button>
-								<CheckBoxField name="ТолькоФормыОбъектовОУ" id="149">
-									<DataPath>ТолькоФормыОбъектовОУ</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Формы и макеты оригинальных объектов и объектов с реквизитами Рар_* ОУ</v8:content>
-										</v8:item>
-									</Title>
-									<ContextMenu name="ТолькоФормыОбъектовОУКонтекстноеМеню" id="150"/>
-									<ExtendedTooltip name="ТолькоФормыОбъектовОУРасширеннаяПодсказка" id="151"/>
-								</CheckBoxField>
-								<Button name="ВыгрузитьФормыИМакеты" id="147">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.ВыгрузитьФормыИМакеты</CommandName>
-									<ExtendedTooltip name="ВыгрузитьФормыИМакетыРасширеннаяПодсказка" id="148"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<CheckBoxField name="ТолькоТекстПротокола" id="233">
-							<DataPath>ТолькоТекстПротокола</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Показать исходный текст для копирования</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ТолькоТекстПротоколаКонтекстноеМеню" id="234"/>
-							<ExtendedTooltip name="ТолькоТекстПротоколаПодсказка" id="235"/>
-							<Events>
-								<Event name="OnChange">ТолькоТекстПротоколаПриИзменении</Event>
-							</Events>
-						</CheckBoxField>
-						<HTMLDocumentField name="ПротоколHTML" id="230">
-							<DataPath>ПротоколHTML</DataPath>
-							<TitleLocation>None</TitleLocation>
-							<Height>18</Height>
-							<ContextMenu name="ПротоколHTMLКонтекстноеМеню" id="231"/>
-							<ExtendedTooltip name="ПротоколHTMLПодсказка" id="232"/>
-						</HTMLDocumentField>
-						<InputField name="Протокол" id="21">
-							<DataPath>Протокол</DataPath>
-							<Visible>false</Visible>
-							<ReadOnly>true</ReadOnly>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Протокол</v8:content>
-								</v8:item>
-							</Title>
-							<Height>12</Height>
-							<MultiLine>true</MultiLine>
-							<ContextMenu name="ПротоколКонтекстноеМеню" id="22"/>
-							<ExtendedTooltip name="ПротоколРасширеннаяПодсказка" id="23"/>
-						</InputField>
-					</ChildItems>
-				</Page>
-				<Page name="СтраницаНДС" id="304">
-					<Visible>false</Visible>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Диагностика НДС</v8:content>
-						</v8:item>
-					</Title>
-					<ExtendedTooltip name="СтраницаНДСПодсказка" id="305"/>
-					<ChildItems>
-						<InputField name="НДСРегламентнаяОперация" id="306">
-							<DataPath>НДСРегламентнаяОперация</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Регламентная операция приёмника</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="НДСРегламентнаяОперацияМеню" id="307"/>
-							<ExtendedTooltip name="НДСРегламентнаяОперацияПодсказка" id="308"/>
-						</InputField>
-						<UsualGroup name="КомандыНДС" id="309">
-							<Group>Horizontal</Group>
-							<ExtendedTooltip name="КомандыНДСПодсказка" id="310"/>
-							<ChildItems>
-								<Button name="СравнитьНДС" id="311">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.СравнитьНДС</CommandName>
-									<ExtendedTooltip name="СравнитьНДСПодсказка" id="312"/>
-								</Button>
-								<Button name="СохранитьОтчетНДС" id="313">
-									<Type>UsualButton</Type>
-									<CommandName>Form.Command.СохранитьОтчетНДС</CommandName>
-									<ExtendedTooltip name="СохранитьОтчетНДСПодсказка" id="314"/>
-								</Button>
-							</ChildItems>
-						</UsualGroup>
-						<HTMLDocumentField name="НДСОтчетHTML" id="315">
-							<DataPath>НДСОтчетHTML</DataPath>
-							<TitleLocation>None</TitleLocation>
-							<Height>28</Height>
-							<ContextMenu name="НДСОтчетHTMLМеню" id="316"/>
-							<ExtendedTooltip name="НДСОтчетHTMLПодсказка" id="317"/>
-						</HTMLDocumentField>
-					</ChildItems>
-				</Page>
-				<Page name="СтраницаДополнительно" id="510">
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дополнительно</v8:content>
-						</v8:item>
-					</Title>
-					<ExtendedTooltip name="СтраницаДополнительноПодсказка" id="511"/>
-					<ChildItems>
-						<InputField name="ПоискСтруктуры" id="512">
-							<DataPath>ПоискСтруктуры</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>Поиск структуры ИБ (метаданные, таблица или поле)</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ПоискСтруктурыМеню" id="513"/>
-							<ExtendedTooltip name="ПоискСтруктурыПодсказка" id="514"/>
-						</InputField>
-						<Button name="НайтиСтруктуруХранения" id="515">
-							<Type>UsualButton</Type>
-							<CommandName>Form.Command.НайтиСтруктуруХранения</CommandName>
-							<ExtendedTooltip name="НайтиСтруктуруХраненияПодсказка" id="516"/>
-						</Button>
-						<InputField name="ПоискUUID" id="523">
-							<DataPath>ПоискUUID</DataPath>
-							<Title>
-								<v8:item>
-									<v8:lang>ru</v8:lang>
-									<v8:content>UUID объекта (с тире или без)</v8:content>
-								</v8:item>
-							</Title>
-							<ContextMenu name="ПоискUUIDМеню" id="524"/>
-							<ExtendedTooltip name="ПоискUUIDПодсказка" id="525"/>
-						</InputField>
-						<Button name="НайтиОбъектПоUUID" id="526">
-							<Type>UsualButton</Type>
-							<CommandName>Form.Command.НайтиОбъектПоUUID</CommandName>
-							<ExtendedTooltip name="НайтиОбъектПоUUIDПодсказка" id="527"/>
-						</Button>
-						<InputField name="РезультатПоискаСтруктуры" id="517">
-							<DataPath>РезультатПоискаСтруктуры</DataPath>
-							<ReadOnly>true</ReadOnly>
-							<TitleLocation>None</TitleLocation>
-							<Height>25</Height>
-							<HorizontalStretch>true</HorizontalStretch>
-							<VerticalStretch>true</VerticalStretch>
-							<MultiLine>true</MultiLine>
-							<ContextMenu name="РезультатПоискаСтруктурыМеню" id="518"/>
-							<ExtendedTooltip name="РезультатПоискаСтруктурыПодсказка" id="519"/>
-						</InputField>
-					</ChildItems>
-				</Page>
+					<ContextMenu name="ПутьЖурналаПродолженияКонтекстноеМеню" id="138"/>
+					<ExtendedTooltip name="ПутьЖурналаПродолженияРасширеннаяПодсказка" id="139"/>
+				</InputField>
+				<Button name="ВыбратьЖурналПродолжения" id="140">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ВыбратьЖурналПродолжения</CommandName>
+					<ExtendedTooltip name="ВыбратьЖурналПродолженияРасширеннаяПодсказка" id="141"/>
+				</Button>
+				<Button name="ПродолжитьПолныйТестЗаписи" id="142">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ПродолжитьПолныйТестЗаписи</CommandName>
+					<ExtendedTooltip name="ПродолжитьПолныйТестЗаписиРасширеннаяПодсказка" id="143"/>
+				</Button>
 			</ChildItems>
-		</Pages>
+		</UsualGroup>
+		<UsualGroup name="ДополнительныеНастройки" id="180">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные настройки</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>true</ShowTitle>
+			<ExtendedTooltip name="ДополнительныеНастройкиРасширеннаяПодсказка" id="181"/>
+			<ChildItems>
+				<CheckBoxField name="ИспользоватьПолныйXDTO" id="144">
+					<DataPath>ИспользоватьПолныйXDTO</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Использовать XDTO-first для ObjectData и сложных значений (экспериментально)</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИспользоватьПолныйXDTOКонтекстноеМеню" id="145"/>
+					<ExtendedTooltip name="ИспользоватьПолныйXDTOРасширеннаяПодсказка" id="146"/>
+				</CheckBoxField>
+				<CheckBoxField name="ОбходитьСодержимоеХранилищаЗначения" id="160">
+					<DataPath>ОбходитьСодержимоеХранилищаЗначения</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обходить ХранилищеЗначения и переназначать вложенные ссылки (отключать только для отладки)</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ОбходитьСодержимоеХранилищаЗначенияКонтекстноеМеню" id="161"/>
+					<ExtendedTooltip name="ОбходитьСодержимоеХранилищаЗначенияРасширеннаяПодсказка" id="162"/>
+				</CheckBoxField>
+				<CheckBoxField name="РучнойFallbackПользовательскихНастроек" id="189">
+					<DataPath>РучнойFallbackПользовательскихНастроек</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ручной fallback пользовательских настроек при ошибке преобразования (экспериментально)</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="РучнойFallbackПользовательскихНастроекКонтекстноеМеню" id="190"/>
+					<ExtendedTooltip name="РучнойFallbackПользовательскихНастроекРасширеннаяПодсказка" id="191"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПродолжатьПриОшибкахВариантовОтчетов" id="403"><DataPath>ПродолжатьПриОшибкахВариантовОтчетов</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать при расхождениях вариантов отчётов БСП</v8:content></v8:item></Title><ContextMenu name="ПродолжатьПриОшибкахВариантовОтчетовМеню" id="404"/><ExtendedTooltip name="ПродолжатьПриОшибкахВариантовОтчетовПодсказка" id="405"/></CheckBoxField>
+<CheckBoxField name="ПродолжатьПриОшибкахПлановОбмена" id="205">
+					<DataPath>ПродолжатьПриОшибкахПлановОбмена</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать при ошибках планов обмена — переносить максимально возможные данные</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПродолжатьПриОшибкахПлановОбменаКонтекстноеМеню" id="206"/>
+					<ExtendedTooltip name="ПродолжатьПриОшибкахПлановОбменаРасширеннаяПодсказка" id="207"/>
+				</CheckBoxField>
+				<CheckBoxField name="КонтролироватьДублиПредопределенных" id="209">
+					<DataPath>КонтролироватьДублиПредопределенных</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Контролировать и объединять дубли предопределенных</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="КонтролироватьДублиПредопределенныхКонтекстноеМеню" id="210"/>
+					<ExtendedTooltip name="КонтролироватьДублиПредопределенныхРасширеннаяПодсказка" id="211"/>
+				</CheckBoxField>
+				<CheckBoxField name="КонтрольОшибокМиграции" id="201">
+					<DataPath>КонтрольОшибокМиграции</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Останавливать миграцию при ошибках создания объектов и записи регистров</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="КонтрольОшибокМиграцииКонтекстноеМеню" id="202"/>
+					<ExtendedTooltip name="КонтрольОшибокМиграцииРасширеннаяПодсказка" id="203"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПринудительноВключитьРабочийРежим" id="193">
+					<DataPath>ПринудительноВключитьРабочийРежим</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Включить рабочий режим в конце миграции независимо от проверок</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ПринудительноВключитьРабочийРежимКонтекстноеМеню" id="194"/>
+					<ExtendedTooltip name="ПринудительноВключитьРабочийРежимРасширеннаяПодсказка" id="195"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗавершитьСостояниеБСП" id="213">
+					<DataPath>ЗавершитьСостояниеБСП</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Считать обновление БСП завершённым без выполнения старых обработчиков</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗавершитьСостояниеБСПКонтекстноеМеню" id="214"/>
+					<ExtendedTooltip name="ЗавершитьСостояниеБСПРасширеннаяПодсказка" id="215"/>
+				</CheckBoxField>
+				<CheckBoxField name="ОчищатьРегистрацииПлановОбмена" id="540"><DataPath>ОчищатьРегистрацииПлановОбмена</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Очищать регистрации изменений всех перенесённых планов обмена при завершении</v8:content></v8:item></Title><ContextMenu name="ОчищатьРегистрацииПлановОбменаМеню" id="541"/><ExtendedTooltip name="ОчищатьРегистрацииПлановОбменаПодсказка" id="542"/></CheckBoxField>
+<CheckBoxField name="СохранятьИсториюОбновленияБСП" id="217">
+					<DataPath>СохранятьИсториюОбновленияБСП</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранять историю обработчиков при завершении состояния БСП</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="СохранятьИсториюОбновленияБСПКонтекстноеМеню" id="218"/>
+					<ExtendedTooltip name="СохранятьИсториюОбновленияБСПРасширеннаяПодсказка" id="219"/>
+				</CheckBoxField>
+				<CheckBoxField name="РазрешитьТиповоеНачальноеЗаполнение" id="197">
+					<DataPath>РазрешитьТиповоеНачальноеЗаполнение</DataPath>
+					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Разрешить типовое начальное заполнение после миграции</v8:content></v8:item></Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="РазрешитьТиповоеНачальноеЗаполнениеКонтекстноеМеню" id="198"/>
+					<ExtendedTooltip name="РазрешитьТиповоеНачальноеЗаполнениеРасширеннаяПодсказка" id="199"/>
+				</CheckBoxField>
+				<CheckBoxField name="ЗаписыватьВРегистрыПриНесоответствииСтруктуры" id="152">
+					<DataPath>ЗаписыватьВРегистрыПриНесоответствииСтруктуры</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Переносить максимальную проекцию регистров, ссылочных объектов и пользователей ИБ</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ЗаписыватьВРегистрыПриНесоответствииСтруктурыКонтекстноеМеню" id="153"/>
+					<ExtendedTooltip name="ЗаписыватьВРегистрыПриНесоответствииСтруктурыРасширеннаяПодсказка" id="154"/>
+				</CheckBoxField>
+				<InputField name="РазмерБатчаРегистров" id="129">
+					<DataPath>РазмерБатчаРегистров</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Размер батча независимых регистров</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="РазмерБатчаРегистровКонтекстноеМеню" id="130"/>
+					<ExtendedTooltip name="РазмерБатчаРегистровРасширеннаяПодсказка" id="131"/>
+				</InputField>
+				<InputField name="СтрокВПакетеРегистраторов" id="170">
+					<DataPath>СтрокВПакетеРегистраторов</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Строк в пакете регистраторных регистров</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СтрокВПакетеРегистраторовКонтекстноеМеню" id="171"/>
+					<ExtendedTooltip name="СтрокВПакетеРегистраторовПодсказка" id="172"/>
+				</InputField>
+				<InputField name="РегистраторовВПакете" id="173">
+					<DataPath>РегистраторовВПакете</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Регистраторов в пакете</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="РегистраторовВПакетеКонтекстноеМеню" id="174"/>
+					<ExtendedTooltip name="РегистраторовВПакетеПодсказка" id="175"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Диагностики" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Чтение: отдельные фазы и диагностики</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>true</ShowTitle>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ДиагностикиРасширеннаяПодсказка" id="16"/>
+			<ChildItems>
+				<Button name="ПоискНачальныхДублей" id="182">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПоискНачальныхДублей</CommandName>
+							<ExtendedTooltip name="ПоискНачальныхДублейПодсказка" id="183"/>
+						</Button>
+				<UsualGroup name="ДиагностикиСтрока1" id="99">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ДиагностикиСтрока1РасширеннаяПодсказка" id="100"/>
+					<ChildItems>
+						<Button name="ПроверитьПодключение" id="17">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПроверитьПодключение</CommandName>
+							<ExtendedTooltip name="ПроверитьПодключениеРасширеннаяПодсказка" id="18"/>
+						</Button>
+						<Button name="ПроверитьРасширения" id="82">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПроверитьРасширения</CommandName>
+							<ExtendedTooltip name="ПроверитьРасширенияРасширеннаяПодсказка" id="83"/>
+						</Button>
+						<Button name="АнализМетаданных" id="19">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.АнализМетаданных</CommandName>
+							<ExtendedTooltip name="АнализМетаданныхРасширеннаяПодсказка" id="20"/>
+						</Button>
+						<Button name="СтатическиеЗначения" id="29">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.СтатическиеЗначения</CommandName>
+							<ExtendedTooltip name="СтатическиеЗначенияРасширеннаяПодсказка" id="30"/>
+						</Button>
+						<Button name="ПредопределенныеСсылки" id="31">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПредопределенныеСсылки</CommandName>
+							<ExtendedTooltip name="ПредопределенныеСсылкиРасширеннаяПодсказка" id="32"/>
+						</Button>
+						<Button name="СистемныеДанные" id="87">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.СистемныеДанные</CommandName>
+							<ExtendedTooltip name="СистемныеДанныеРасширеннаяПодсказка" id="88"/>
+						</Button>
+						<Button name="СостояниеРегистров" id="93">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.СостояниеРегистров</CommandName>
+							<ExtendedTooltip name="СостояниеРегистровРасширеннаяПодсказка" id="94"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ДиагностикиСтрока2" id="101">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ДиагностикиСтрока2РасширеннаяПодсказка" id="102"/>
+					<ChildItems>
+						<Button name="РегистрацияИзменений" id="95">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.РегистрацияИзменений</CommandName>
+							<ExtendedTooltip name="РегистрацияИзмененийРасширеннаяПодсказка" id="96"/>
+						</Button>
+						<Button name="Нумерация" id="97">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.Нумерация</CommandName>
+							<ExtendedTooltip name="НумерацияРасширеннаяПодсказка" id="98"/>
+						</Button>
+						<Button name="АдминистративныеКаналы" id="103">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.АдминистративныеКаналы</CommandName>
+							<ExtendedTooltip name="АдминистративныеКаналыРасширеннаяПодсказка" id="104"/>
+						</Button>
+						<Button name="Инвентаризация" id="33">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.Инвентаризация</CommandName>
+							<ExtendedTooltip name="ИнвентаризацияРасширеннаяПодсказка" id="34"/>
+						</Button>
+						<Button name="ОблегченнаяПроверкаЗначений" id="78">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ОблегченнаяПроверкаЗначений</CommandName>
+							<ExtendedTooltip name="ОблегченнаяПроверкаЗначенийРасширеннаяПодсказка" id="79"/>
+						</Button>
+						<Button name="ПроверкаЗначений" id="35">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПроверкаЗначений</CommandName>
+							<ExtendedTooltip name="ПроверкаЗначенийРасширеннаяПодсказка" id="36"/>
+						</Button>
+						<Button name="ПолныйТест" id="27">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПолныйТест</CommandName>
+							<ExtendedTooltip name="ПолныйТестРасширеннаяПодсказка" id="28"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ФазыМиграции" id="37">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запись: отдельные фазы</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Representation>StrongSeparation</Representation>
+			<ShowTitle>true</ShowTitle>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ФазыМиграцииРасширеннаяПодсказка" id="38"/>
+			<ChildItems>
+				<UsualGroup name="ФазыМиграцииСтрока1" id="105">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ФазыМиграцииСтрока1РасширеннаяПодсказка" id="106"/>
+					<ChildItems>
+						<Button name="СозданиеСсылочныхОбъектов" id="39">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.СозданиеСсылочныхОбъектов</CommandName>
+							<ExtendedTooltip name="СозданиеСсылочныхОбъектовРасширеннаяПодсказка" id="40"/>
+						</Button>
+						<Button name="ЗаполнениеОбъектов" id="41">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ЗаполнениеОбъектов</CommandName>
+							<ExtendedTooltip name="ЗаполнениеОбъектовРасширеннаяПодсказка" id="42"/>
+						</Button>
+						<Button name="ПереносКонстант" id="43">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносКонстант</CommandName>
+							<ExtendedTooltip name="ПереносКонстантРасширеннаяПодсказка" id="44"/>
+						</Button>
+						<Button name="ПереносРегистров" id="45">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносРегистров</CommandName>
+							<ExtendedTooltip name="ПереносРегистровРасширеннаяПодсказка" id="46"/>
+						</Button>
+						<Button name="ПереносПерерасчетов" id="113">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносПерерасчетов</CommandName>
+							<ExtendedTooltip name="ПереносПерерасчетовРасширеннаяПодсказка" id="114"/>
+						</Button>
+						<Button name="ПересчетИтоговРегистров" id="107">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПересчетИтоговРегистров</CommandName>
+							<ExtendedTooltip name="ПересчетИтоговРегистровРасширеннаяПодсказка" id="108"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ФазыМиграцииСтрока2" id="109">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ФазыМиграцииСтрока2РасширеннаяПодсказка" id="110"/>
+					<ChildItems>
+						<Button name="ИнвентаризацияЗаписейРегистров" id="111">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ИнвентаризацияЗаписейРегистров</CommandName>
+							<ExtendedTooltip name="ИнвентаризацияЗаписейРегистровРасширеннаяПодсказка" id="112"/>
+						</Button>
+						<Button name="ПереносПоследовательностей" id="115">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносПоследовательностей</CommandName>
+							<ExtendedTooltip name="ПереносПоследовательностейРасширеннаяПодсказка" id="116"/>
+						</Button>
+						<Button name="ПереносРегистрацийИзменений" id="117">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносРегистрацийИзменений</CommandName>
+							<ExtendedTooltip name="ПереносРегистрацийИзмененийРасширеннаяПодсказка" id="118"/>
+						</Button>
+						<Button name="ВалидацияСостоянияНумерации" id="119">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ВалидацияСостоянияНумерации</CommandName>
+							<ExtendedTooltip name="ВалидацияСостоянияНумерацииРасширеннаяПодсказка" id="120"/>
+						</Button>
+						<Button name="ПереносСистемныхХранилищ" id="121">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносСистемныхХранилищ</CommandName>
+							<ExtendedTooltip name="ПереносСистемныхХранилищРасширеннаяПодсказка" id="122"/>
+						</Button>
+						<Button name="ПереносАдминистративныхДанных" id="123">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносАдминистративныхДанных</CommandName>
+							<ExtendedTooltip name="ПереносАдминистративныхДанныхРасширеннаяПодсказка" id="124"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ФазыМиграцииСтрока3" id="127">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ФазыМиграцииСтрока3РасширеннаяПодсказка" id="128"/>
+					<ChildItems>
+						<Button name="ИтоговаяВалидация" id="47">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ИтоговаяВалидация</CommandName>
+							<ExtendedTooltip name="ИтоговаяВалидацияРасширеннаяПодсказка" id="48"/>
+						</Button>
+						<Button name="ПереносПользователейИБ" id="125">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ПереносПользователейИБ</CommandName>
+							<ExtendedTooltip name="ПереносПользователейИБРасширеннаяПодсказка" id="126"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ИсходникиДампа" id="60">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сбор диффов и исходников</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Behavior>Collapsible</Behavior>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>true</ShowTitle>
+			<Collapsed>true</Collapsed>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ИсходникиДампаРасширеннаяПодсказка" id="61"/>
+			<ChildItems>
+				<UsualGroup name="КастомныйДамп" id="62">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="КастомныйДампРасширеннаяПодсказка" id="63"/>
+					<ChildItems>
+						<InputField name="КаталогКастомногоДампа" id="64">
+							<DataPath>КаталогКастомногоДампа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Каталог кастомного XML-дампа</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="КаталогКастомногоДампаКонтекстноеМеню" id="65"/>
+							<ExtendedTooltip name="КаталогКастомногоДампаРасширеннаяПодсказка" id="66"/>
+						</InputField>
+						<Button name="ВыбратьКаталогКастомногоДампа" id="67">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ВыбратьКаталогКастомногоДампа</CommandName>
+							<ExtendedTooltip name="ВыбратьКаталогКастомногоДампаРасширеннаяПодсказка" id="68"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ТиповойДамп" id="69">
+					<Group>Horizontal</Group>
+					<Behavior>Usual</Behavior>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ТиповойДампРасширеннаяПодсказка" id="70"/>
+					<ChildItems>
+						<InputField name="КаталогТиповогоДампа" id="71">
+							<DataPath>КаталогТиповогоДампа</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Каталог типового XML-дампа</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="КаталогТиповогоДампаКонтекстноеМеню" id="72"/>
+							<ExtendedTooltip name="КаталогТиповогоДампаРасширеннаяПодсказка" id="73"/>
+						</InputField>
+						<Button name="ВыбратьКаталогТиповогоДампа" id="74">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ВыбратьКаталогТиповогоДампа</CommandName>
+							<ExtendedTooltip name="ВыбратьКаталогТиповогоДампаРасширеннаяПодсказка" id="75"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<Button name="СканироватьДамп" id="76">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.СканироватьДамп</CommandName>
+					<ExtendedTooltip name="СканироватьДампРасширеннаяПодсказка" id="77"/>
+				</Button>
+				<Button name="СканироватьДампСИсходниками" id="80">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.СканироватьДампСИсходниками</CommandName>
+					<ExtendedTooltip name="СканироватьДампСИсходникамиРасширеннаяПодсказка" id="81"/>
+				</Button>
+				<Button name="ВыгрузитьЛогикуИДанные" id="89">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ВыгрузитьЛогикуИДанные</CommandName>
+					<ExtendedTooltip name="ВыгрузитьЛогикуИДанныеРасширеннаяПодсказка" id="90"/>
+				</Button>
+				<CheckBoxField name="ТолькоФормыОбъектовОУ" id="149">
+					<DataPath>ТолькоФормыОбъектовОУ</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Формы и макеты оригинальных объектов и объектов с реквизитами Рар_* ОУ</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ТолькоФормыОбъектовОУКонтекстноеМеню" id="150"/>
+					<ExtendedTooltip name="ТолькоФормыОбъектовОУРасширеннаяПодсказка" id="151"/>
+				</CheckBoxField>
+				<Button name="ВыгрузитьФормыИМакеты" id="147">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ВыгрузитьФормыИМакеты</CommandName>
+					<ExtendedTooltip name="ВыгрузитьФормыИМакетыРасширеннаяПодсказка" id="148"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<CheckBoxField name="ТолькоТекстПротокола" id="233">
+			<DataPath>ТолькоТекстПротокола</DataPath>
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Показать исходный текст для копирования</v8:content></v8:item></Title>
+			<ContextMenu name="ТолькоТекстПротоколаКонтекстноеМеню" id="234"/>
+			<ExtendedTooltip name="ТолькоТекстПротоколаПодсказка" id="235"/>
+			<Events><Event name="OnChange">ТолькоТекстПротоколаПриИзменении</Event></Events>
+		</CheckBoxField>
+		<HTMLDocumentField name="ПротоколHTML" id="230">
+			<DataPath>ПротоколHTML</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<Height>18</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<VerticalStretch>true</VerticalStretch>
+			<ContextMenu name="ПротоколHTMLКонтекстноеМеню" id="231"/>
+			<ExtendedTooltip name="ПротоколHTMLПодсказка" id="232"/>
+		</HTMLDocumentField>
+		<InputField name="Протокол" id="21">
+			<Visible>false</Visible>
+			<DataPath>Протокол</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Протокол</v8:content>
+				</v8:item>
+			</Title>
+			<MultiLine>true</MultiLine>
+			<Height>12</Height>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ПротоколКонтекстноеМеню" id="22"/>
+			<ExtendedTooltip name="ПротоколРасширеннаяПодсказка" id="23"/>
+		</InputField>
+</ChildItems></Page>
+<Page name="СтраницаНДС" id="304"><Visible>false</Visible><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностика НДС</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаНДСПодсказка" id="305"/><ChildItems>
+<InputField name="НДСРегламентнаяОперация" id="306"><DataPath>НДСРегламентнаяОперация</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Регламентная операция приёмника</v8:content></v8:item></Title><ContextMenu name="НДСРегламентнаяОперацияМеню" id="307"/><ExtendedTooltip name="НДСРегламентнаяОперацияПодсказка" id="308"/></InputField>
+<UsualGroup name="КомандыНДС" id="309"><Group>Horizontal</Group><ExtendedTooltip name="КомандыНДСПодсказка" id="310"/><ChildItems><Button name="СравнитьНДС" id="311"><Type>UsualButton</Type><CommandName>Form.Command.СравнитьНДС</CommandName><ExtendedTooltip name="СравнитьНДСПодсказка" id="312"/></Button><Button name="СохранитьОтчетНДС" id="313"><Type>UsualButton</Type><CommandName>Form.Command.СохранитьОтчетНДС</CommandName><ExtendedTooltip name="СохранитьОтчетНДСПодсказка" id="314"/></Button></ChildItems></UsualGroup>
+<HTMLDocumentField name="НДСОтчетHTML" id="315"><DataPath>НДСОтчетHTML</DataPath><TitleLocation>None</TitleLocation><Height>28</Height><HorizontalStretch>true</HorizontalStretch><VerticalStretch>true</VerticalStretch><ContextMenu name="НДСОтчетHTMLМеню" id="316"/><ExtendedTooltip name="НДСОтчетHTMLПодсказка" id="317"/></HTMLDocumentField>
+</ChildItems></Page>
+<Page name="СтраницаДополнительно" id="510"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дополнительно</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаДополнительноПодсказка" id="511"/><ChildItems>
+
+
+<InputField name="ПоискСтруктуры" id="512"><DataPath>ПоискСтруктуры</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поиск структуры ИБ (метаданные, таблица или поле)</v8:content></v8:item></Title><ContextMenu name="ПоискСтруктурыМеню" id="513"/><ExtendedTooltip name="ПоискСтруктурыПодсказка" id="514"/></InputField>
+<Button name="НайтиСтруктуруХранения" id="515"><Type>UsualButton</Type><CommandName>Form.Command.НайтиСтруктуруХранения</CommandName><ExtendedTooltip name="НайтиСтруктуруХраненияПодсказка" id="516"/></Button>
+<InputField name="ПоискUUID" id="523"><DataPath>ПоискUUID</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>UUID объекта (с тире или без)</v8:content></v8:item></Title><ContextMenu name="ПоискUUIDМеню" id="524"/><ExtendedTooltip name="ПоискUUIDПодсказка" id="525"/></InputField>
+<Button name="НайтиОбъектПоUUID" id="526"><Type>UsualButton</Type><CommandName>Form.Command.НайтиОбъектПоUUID</CommandName><ExtendedTooltip name="НайтиОбъектПоUUIDПодсказка" id="527"/></Button>
+<InputField name="РезультатПоискаСтруктуры" id="517"><DataPath>РезультатПоискаСтруктуры</DataPath><TitleLocation>None</TitleLocation><MultiLine>true</MultiLine><Height>25</Height><HorizontalStretch>true</HorizontalStretch><VerticalStretch>true</VerticalStretch><ReadOnly>true</ReadOnly><ContextMenu name="РезультатПоискаСтруктурыМеню" id="518"/><ExtendedTooltip name="РезультатПоискаСтруктурыПодсказка" id="519"/></InputField>
+</ChildItems></Page>
+</ChildItems></Pages>
 	</ChildItems>
 	<Attributes>
-		<Attribute name="ВосстанавливатьХозрасчетныйПослеИсправления" id="560">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ВосстанавливатьПВХПослеИсправления" id="561">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ОчищатьРегистрацииПлановОбмена" id="543">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ПоискUUID" id="528">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="РезультатПоискаСтруктуры" id="521">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="ПоискСтруктуры" id="520">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="НДСРегламентнаяОперация" id="300">
-			<Type>
-				<v8:Type>cfg:DocumentRef.РегламентнаяОперация</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="НДСОтчетHTML" id="301">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-		<Attribute name="НДСОтчетJSON" id="302">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
+<Attribute name="ВосстанавливатьХозрасчетныйПослеИсправления" id="560"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+<Attribute name="ВосстанавливатьПВХПослеИсправления" id="561"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+
+<Attribute name="ОчищатьРегистрацииПлановОбмена" id="543"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+<Attribute name="ПоискUUID" id="528"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+<Attribute name="РезультатПоискаСтруктуры" id="521"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+<Attribute name="ПоискСтруктуры" id="520"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+<Attribute name="НДСРегламентнаяОперация" id="300"><Type><v8:Type>cfg:DocumentRef.РегламентнаяОперация</v8:Type></Type></Attribute>
+<Attribute name="НДСОтчетHTML" id="301"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+<Attribute name="НДСОтчетJSON" id="302"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+
 		<Attribute name="ПротоколHTML" id="236">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
 		</Attribute>
-		<Attribute name="ТолькоТекстПротокола" id="237">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
+		<Attribute name="ТолькоТекстПротокола" id="237"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 		<Attribute name="Объект" id="8">
 			<Type>
 				<v8:Type>cfg:ExternalDataProcessorObject.COMМиграторДанных</v8:Type>
@@ -1229,10 +962,6 @@
 		<Attribute name="КаталогЖурналовПоУмолчанию" id="159">
 			<Type>
 				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
 		<Attribute name="ОбходитьСодержимоеХранилищаЗначения" id="163">
@@ -1266,74 +995,33 @@
 			</Type>
 		</Attribute>
 		<Attribute name="ПринудительноВключитьРабочийРежим" id="196">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 		<Attribute name="РазрешитьТиповоеНачальноеЗаполнение" id="200">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 		<Attribute name="КонтрольОшибокМиграции" id="204">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 		<Attribute name="ПродолжатьПриОшибкахПлановОбмена" id="208">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 		<Attribute name="КонтролироватьДублиПредопределенных" id="212">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 		<Attribute name="ЗавершитьСостояниеБСП" id="216">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
 		<Attribute name="СохранятьИсториюОбновленияБСП" id="220">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
+			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
-		<Attribute name="ПродолжатьПриОшибкахВариантовОтчетов" id="406">
-			<Type>
-				<v8:Type>xs:boolean</v8:Type>
-			</Type>
-		</Attribute>
-		<Attribute name="ПутьЖурналаРасхождений" id="600">
-			<Type>
-				<v8:Type>xs:string</v8:Type>
-				<v8:StringQualifiers>
-					<v8:Length>0</v8:Length>
-					<v8:AllowedLength>Variable</v8:AllowedLength>
-				</v8:StringQualifiers>
-			</Type>
-		</Attribute>
-	</Attributes>
+	<Attribute name="ПродолжатьПриОшибкахВариантовОтчетов" id="406"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+<Attribute name="ПутьЖурналаРасхождений" id="600"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+</Attributes>
 	<Commands>
-		<Command name="СравнитьНДС" id="300">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Сравнить НДС</v8:content>
-				</v8:item>
-			</Title>
-			<Action>СравнитьНДС</Action>
-		</Command>
-		<Command name="СохранитьОтчетНДС" id="301">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Сохранить отчёт и снимки</v8:content>
-				</v8:item>
-			</Title>
-			<Action>СохранитьОтчетНДС</Action>
-		</Command>
+<Command name="СравнитьНДС" id="300"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сравнить НДС</v8:content></v8:item></Title><Action>СравнитьНДС</Action></Command>
+<Command name="СохранитьОтчетНДС" id="301"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить отчёт и снимки</v8:content></v8:item></Title><Action>СохранитьОтчетНДС</Action></Command>
+
 		<Command name="ПроверитьПодключение" id="1">
 			<Title>
 				<v8:item>
@@ -1685,50 +1373,10 @@
 			</Title>
 			<Action>ПоискНачальныхДублей</Action>
 		</Command>
-		<Command name="ПроверкаПослеИсправления" id="402">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Проверка после исправления</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ПроверкаПослеИсправления</Action>
-		</Command>
-		<Command name="НайтиСтруктуруХранения" id="522">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Найти в структуре текущей ИБ</v8:content>
-				</v8:item>
-			</Title>
-			<Action>НайтиСтруктуруХранения</Action>
-		</Command>
-		<Command name="НайтиОбъектПоUUID" id="529">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Найти UUID во всех ссылочных типах</v8:content>
-				</v8:item>
-			</Title>
-			<Action>НайтиОбъектПоUUID</Action>
-		</Command>
-		<Command name="ВосстановлениеДанных" id="550">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Восстановить по журналу расхождений</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ВосстановлениеДанных</Action>
-		</Command>
-		<Command name="ВыбратьЖурналРасхождений" id="600">
-			<Title>
-				<v8:item>
-					<v8:lang>ru</v8:lang>
-					<v8:content>Выбрать журнал расхождений…</v8:content>
-				</v8:item>
-			</Title>
-			<Action>ВыбратьЖурналРасхождений</Action>
-		</Command>
-	</Commands>
+	<Command name="ПроверкаПослеИсправления" id="402"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверка после исправления</v8:content></v8:item></Title><Action>ПроверкаПослеИсправления</Action></Command>
+<Command name="НайтиСтруктуруХранения" id="522"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найти в структуре текущей ИБ</v8:content></v8:item></Title><Action>НайтиСтруктуруХранения</Action></Command>
+<Command name="НайтиОбъектПоUUID" id="529"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найти UUID во всех ссылочных типах</v8:content></v8:item></Title><Action>НайтиОбъектПоUUID</Action></Command>
+<Command name="ВосстановлениеДанных" id="550"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстановить по журналу расхождений</v8:content></v8:item></Title><Action>ВосстановлениеДанных</Action></Command>
+<Command name="ВыбратьЖурналРасхождений" id="600"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать журнал расхождений…</v8:content></v8:item></Title><Action>ВыбратьЖурналРасхождений</Action></Command>
+</Commands>
 </Form>
