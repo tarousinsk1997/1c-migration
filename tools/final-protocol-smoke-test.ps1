@@ -4,7 +4,7 @@ param(
     [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf')
 )
 $ErrorActionPreference = 'Stop'
-if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*' -and (Split-Path -Leaf $InfoBase) -notlike '.tmp-dual-init-*') { throw 'Dedicated test database required.' }
+if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*' -and (Split-Path -Leaf $InfoBase) -notlike '.tmp-dual-init-*' -and (Split-Path -Leaf $InfoBase) -notlike '.tmp-delivery-build-*') { throw 'Dedicated test database required.' }
 function M($t, $n, [object[]]$a = @()) {
     return ,$t.GetType().InvokeMember($n, [Reflection.BindingFlags]::InvokeMethod, $null, $t, $a)
 }
@@ -146,13 +146,31 @@ Add-Event $duplicates 'DuplicateCandidates' 'Ошибка' 'Справочник
 M $warningResult 'Insert' @('FinalValidation', $duplicates) | Out-Null
 $duplicatesReport = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$warningResult))
 Assert-Contains $duplicatesReport 'FinalValidation: hasErrors: false, fullCoverage: false, ErrorsCount=0 [предупреждения]'
-Assert-Contains $duplicatesReport 'Предупреждение: Справочник.Контрагенты: Кандидаты на дубли:'
+Assert-Contains $duplicatesReport 'Предупреждение: Кандидаты на дубли — справочная диагностика; поиск выполнен не полностью.'
+Assert-Contains $duplicatesReport 'duplicate-candidates-*.jsonl'
 if ((P $duplicates 'ОшибокЗаписи') -ne 1 -or -not (P $duplicates 'ЕстьОшибки')) { throw 'Duplicate presentation mutated diagnostics.' }
 Add-Event $duplicates 'FinalValidation' 'Ошибка' 'Справочник.Контрагенты' 'Не совпал UUID перенесенного объекта.'
 S $duplicates 'ОшибокЗаписи' 2
 $duplicatesMixedReport = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$warningResult))
 Assert-Contains $duplicatesMixedReport 'FinalValidation: hasErrors: true, fullCoverage: false, ErrorsCount=1'
 Assert-Contains $duplicatesMixedReport 'Не совпал UUID перенесенного объекта.'
+
+# A long candidate list remains in the diagnostic file, not in the final message.
+$manyCandidates = New-Phase $false $true 0
+for ($i=0; $i -lt 1000; $i++) {
+    Add-Event $manyCandidates 'DuplicateCandidates' 'Предупреждение' ('Справочник.ТестКандидатов'+$i) 'Совпадение поля у нескольких объектов.' ('Поле=Код; Участники=fixture-'+$i)
+}
+$candidateOnlyResult = M $c 'NewObject' @('Structure', 'ЕстьОшибки,ПокрытиеПолное', $false, $true)
+foreach ($phase in $phases) { M $candidateOnlyResult 'Insert' @($phase, (New-Phase $false $true 0)) | Out-Null }
+M (P $candidateOnlyResult 'InitializationFinalization') 'Insert' @('ИнициализацияРазрешена', $true) | Out-Null
+M (P $candidateOnlyResult 'InitializationFinalization') 'Insert' @('ГотовностьБСППодтверждена', $true) | Out-Null
+M $candidateOnlyResult 'Insert' @('FinalValidation', $manyCandidates) | Out-Null
+$manyReport = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$candidateOnlyResult))
+Assert-Contains $manyReport 'FinalValidation: hasErrors: false, fullCoverage: true, ErrorsCount=0 [предупреждения]'
+Assert-Contains $manyReport 'Миграция завершена. Есть предупреждения.'
+if ($manyReport.Contains('Есть ошибки, не покрытые допущениями')) { throw 'Candidates changed migration success status.' }
+if ([regex]::Matches($manyReport, 'Кандидаты на дубли — справочная диагностика').Count -ne 1) { throw 'Candidate summary was repeated.' }
+if ($manyReport.Contains('ТестКандидатов') -or $manyReport.Contains('fixture-')) { throw 'Candidate details leaked into the final message.' }
 
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 $success | Set-Content -LiteralPath (Join-Path $out 'success.txt') -Encoding utf8
