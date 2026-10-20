@@ -117,7 +117,7 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ОсновнаяМиграцияСПояснениемРасширеннаяПодсказка" id="185"/>
 					<ChildItems>
-						<Button name="ПродоваяМиграция" id="49">
+						<UsualGroup name="КнопкиМиграцииИПроверки" id="400"><Group>Horizontal</Group><ShowTitle>false</ShowTitle><ChildItems><Button name="ПродоваяМиграция" id="49">
 							<Type>UsualButton</Type>
 							<CommandName>Form.Command.ПродоваяМиграция</CommandName>
 							<Font ref="style:NormalTextFont" bold="true" kind="StyleItem"/>
@@ -125,6 +125,9 @@
 							<TextColor>#000000</TextColor>
 							<ExtendedTooltip name="ПродоваяМиграцияРасширеннаяПодсказка" id="50"/>
 						</Button>
+
+
+</ChildItems></UsualGroup>
 						<LabelDecoration name="ЗакрытьКонфигураторПередМиграцией" id="186">
 							<Title>
 								<v8:item>
@@ -142,6 +145,17 @@
 		</UsualGroup>
 		<Pages name="СтраницыМигратора" id="300"><ExtendedTooltip name="СтраницыМигратораПодсказка" id="301"/><ChildItems>
 <Page name="СтраницаМиграции" id="302"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Миграция</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаМиграцииПодсказка" id="303"/><ChildItems>
+<UsualGroup name="СверкаПослеИсправленияНастройки" id="560"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сверка и восстановление после миграции</v8:content></v8:item></Title><Group>Vertical</Group><Behavior>Collapsible</Behavior><Collapsed>true</Collapsed><ControlRepresentation>Picture</ControlRepresentation><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="СверкаПослеИсправленияНастройкиПодсказка" id="561"/><ChildItems>
+<Button name="ПроверкаПослеИсправления" id="401"><Type>UsualButton</Type><CommandName>Form.Command.ПроверкаПослеИсправления</CommandName><ExtendedTooltip name="ПроверкаПослеИсправленияПодсказка" id="402"/></Button>
+
+<CheckBoxField name="ВосстанавливатьХозрасчетныйПослеИсправления" id="562"><DataPath>ВосстанавливатьХозрасчетныйПослеИсправления</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстанавливать Хозрасчетный по журналу</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ВосстанавливатьХозрасчетныйПослеИсправленияМеню" id="563"/><ExtendedTooltip name="ВосстанавливатьХозрасчетныйПослеИсправленияПодсказка" id="564"/></CheckBoxField>
+<CheckBoxField name="ВосстанавливатьПВХПослеИсправления" id="565"><DataPath>ВосстанавливатьПВХПослеИсправления</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстанавливать ПВХ по журналу</v8:content></v8:item></Title><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ВосстанавливатьПВХПослеИсправленияМеню" id="566"/><ExtendedTooltip name="ВосстанавливатьПВХПослеИсправленияПодсказка" id="567"/></CheckBoxField>
+
+<InputField name="ПутьЖурналаРасхождений" id="600"><DataPath>ПутьЖурналаРасхождений</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Журнал расхождений JSONL</v8:content></v8:item></Title><ContextMenu name="ПутьЖурналаРасхожденийМеню" id="601"/><ExtendedTooltip name="ПутьЖурналаРасхожденийПодсказка" id="602"/></InputField>
+<Button name="ВыбратьЖурналРасхождений" id="603"><Type>UsualButton</Type><CommandName>Form.Command.ВыбратьЖурналРасхождений</CommandName><ExtendedTooltip name="ВыбратьЖурналРасхожденийПодсказка" id="604"/></Button>
+<Button name="ВосстановлениеДанных" id="550"><Type>UsualButton</Type><CommandName>Form.Command.ВосстановлениеДанных</CommandName><ExtendedTooltip name="ВосстановлениеДанныхПодсказка" id="551"/></Button>
+</ChildItems></UsualGroup>
+
 		<CheckBoxField name="ПродолжатьЗапись" id="132">
 			<DataPath>ПродолжатьЗапись</DataPath>
 			<Title>
@@ -239,7 +253,8 @@
 					<ContextMenu name="РучнойFallbackПользовательскихНастроекКонтекстноеМеню" id="190"/>
 					<ExtendedTooltip name="РучнойFallbackПользовательскихНастроекРасширеннаяПодсказка" id="191"/>
 				</CheckBoxField>
-				<CheckBoxField name="ПродолжатьПриОшибкахПлановОбмена" id="205">
+				<CheckBoxField name="ПродолжатьПриОшибкахВариантовОтчетов" id="403"><DataPath>ПродолжатьПриОшибкахВариантовОтчетов</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать при расхождениях вариантов отчётов БСП</v8:content></v8:item></Title><ContextMenu name="ПродолжатьПриОшибкахВариантовОтчетовМеню" id="404"/><ExtendedTooltip name="ПродолжатьПриОшибкахВариантовОтчетовПодсказка" id="405"/></CheckBoxField>
+<CheckBoxField name="ПродолжатьПриОшибкахПлановОбмена" id="205">
 					<DataPath>ПродолжатьПриОшибкахПлановОбмена</DataPath>
 					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Продолжать при ошибках планов обмена — переносить максимально возможные данные</v8:content></v8:item></Title>
 					<CheckBoxType>Auto</CheckBoxType>
@@ -274,7 +289,8 @@
 					<ContextMenu name="ЗавершитьСостояниеБСПКонтекстноеМеню" id="214"/>
 					<ExtendedTooltip name="ЗавершитьСостояниеБСПРасширеннаяПодсказка" id="215"/>
 				</CheckBoxField>
-				<CheckBoxField name="СохранятьИсториюОбновленияБСП" id="217">
+				<CheckBoxField name="ОчищатьРегистрацииПлановОбмена" id="540"><DataPath>ОчищатьРегистрацииПлановОбмена</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Очищать регистрации изменений всех перенесённых планов обмена при завершении</v8:content></v8:item></Title><ContextMenu name="ОчищатьРегистрацииПлановОбменаМеню" id="541"/><ExtendedTooltip name="ОчищатьРегистрацииПлановОбменаПодсказка" id="542"/></CheckBoxField>
+<CheckBoxField name="СохранятьИсториюОбновленияБСП" id="217">
 					<DataPath>СохранятьИсториюОбновленияБСП</DataPath>
 					<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранять историю обработчиков при завершении состояния БСП</v8:content></v8:item></Title>
 					<CheckBoxType>Auto</CheckBoxType>
@@ -695,9 +711,25 @@
 <UsualGroup name="КомандыНДС" id="309"><Group>Horizontal</Group><ExtendedTooltip name="КомандыНДСПодсказка" id="310"/><ChildItems><Button name="СравнитьНДС" id="311"><Type>UsualButton</Type><CommandName>Form.Command.СравнитьНДС</CommandName><ExtendedTooltip name="СравнитьНДСПодсказка" id="312"/></Button><Button name="СохранитьОтчетНДС" id="313"><Type>UsualButton</Type><CommandName>Form.Command.СохранитьОтчетНДС</CommandName><ExtendedTooltip name="СохранитьОтчетНДСПодсказка" id="314"/></Button></ChildItems></UsualGroup>
 <HTMLDocumentField name="НДСОтчетHTML" id="315"><DataPath>НДСОтчетHTML</DataPath><TitleLocation>None</TitleLocation><Height>28</Height><HorizontalStretch>true</HorizontalStretch><VerticalStretch>true</VerticalStretch><ContextMenu name="НДСОтчетHTMLМеню" id="316"/><ExtendedTooltip name="НДСОтчетHTMLПодсказка" id="317"/></HTMLDocumentField>
 </ChildItems></Page>
+<Page name="СтраницаДополнительно" id="510"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Дополнительно</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаДополнительноПодсказка" id="511"/><ChildItems>
+
+
+<InputField name="ПоискСтруктуры" id="512"><DataPath>ПоискСтруктуры</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поиск структуры ИБ (метаданные, таблица или поле)</v8:content></v8:item></Title><ContextMenu name="ПоискСтруктурыМеню" id="513"/><ExtendedTooltip name="ПоискСтруктурыПодсказка" id="514"/></InputField>
+<Button name="НайтиСтруктуруХранения" id="515"><Type>UsualButton</Type><CommandName>Form.Command.НайтиСтруктуруХранения</CommandName><ExtendedTooltip name="НайтиСтруктуруХраненияПодсказка" id="516"/></Button>
+<InputField name="ПоискUUID" id="523"><DataPath>ПоискUUID</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>UUID объекта (с тире или без)</v8:content></v8:item></Title><ContextMenu name="ПоискUUIDМеню" id="524"/><ExtendedTooltip name="ПоискUUIDПодсказка" id="525"/></InputField>
+<Button name="НайтиОбъектПоUUID" id="526"><Type>UsualButton</Type><CommandName>Form.Command.НайтиОбъектПоUUID</CommandName><ExtendedTooltip name="НайтиОбъектПоUUIDПодсказка" id="527"/></Button>
+<InputField name="РезультатПоискаСтруктуры" id="517"><DataPath>РезультатПоискаСтруктуры</DataPath><TitleLocation>None</TitleLocation><MultiLine>true</MultiLine><Height>25</Height><HorizontalStretch>true</HorizontalStretch><VerticalStretch>true</VerticalStretch><ReadOnly>true</ReadOnly><ContextMenu name="РезультатПоискаСтруктурыМеню" id="518"/><ExtendedTooltip name="РезультатПоискаСтруктурыПодсказка" id="519"/></InputField>
+</ChildItems></Page>
 </ChildItems></Pages>
 	</ChildItems>
 	<Attributes>
+<Attribute name="ВосстанавливатьХозрасчетныйПослеИсправления" id="560"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+<Attribute name="ВосстанавливатьПВХПослеИсправления" id="561"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+
+<Attribute name="ОчищатьРегистрацииПлановОбмена" id="543"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+<Attribute name="ПоискUUID" id="528"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+<Attribute name="РезультатПоискаСтруктуры" id="521"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+<Attribute name="ПоискСтруктуры" id="520"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
 <Attribute name="НДСРегламентнаяОперация" id="300"><Type><v8:Type>cfg:DocumentRef.РегламентнаяОперация</v8:Type></Type></Attribute>
 <Attribute name="НДСОтчетHTML" id="301"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
 <Attribute name="НДСОтчетJSON" id="302"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
@@ -983,7 +1015,9 @@
 		<Attribute name="СохранятьИсториюОбновленияБСП" id="220">
 			<Type><v8:Type>xs:boolean</v8:Type></Type>
 		</Attribute>
-	</Attributes>
+	<Attribute name="ПродолжатьПриОшибкахВариантовОтчетов" id="406"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+<Attribute name="ПутьЖурналаРасхождений" id="600"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+</Attributes>
 	<Commands>
 <Command name="СравнитьНДС" id="300"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сравнить НДС</v8:content></v8:item></Title><Action>СравнитьНДС</Action></Command>
 <Command name="СохранитьОтчетНДС" id="301"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить отчёт и снимки</v8:content></v8:item></Title><Action>СохранитьОтчетНДС</Action></Command>
@@ -1339,5 +1373,10 @@
 			</Title>
 			<Action>ПоискНачальныхДублей</Action>
 		</Command>
-	</Commands>
+	<Command name="ПроверкаПослеИсправления" id="402"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Проверка после исправления</v8:content></v8:item></Title><Action>ПроверкаПослеИсправления</Action></Command>
+<Command name="НайтиСтруктуруХранения" id="522"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найти в структуре текущей ИБ</v8:content></v8:item></Title><Action>НайтиСтруктуруХранения</Action></Command>
+<Command name="НайтиОбъектПоUUID" id="529"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найти UUID во всех ссылочных типах</v8:content></v8:item></Title><Action>НайтиОбъектПоUUID</Action></Command>
+<Command name="ВосстановлениеДанных" id="550"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстановить по журналу расхождений</v8:content></v8:item></Title><Action>ВосстановлениеДанных</Action></Command>
+<Command name="ВыбратьЖурналРасхождений" id="600"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать журнал расхождений…</v8:content></v8:item></Title><Action>ВыбратьЖурналРасхождений</Action></Command>
+</Commands>
 </Form>
