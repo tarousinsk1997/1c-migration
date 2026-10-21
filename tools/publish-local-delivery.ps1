@@ -6,6 +6,12 @@ param(
 
     [string]$ExternalProcessor = '',
 
+    [string]$ExtensionRoot = '',
+
+    [string]$A1sRoot = '',
+
+    [ValidateSet('no-init','dual-init')][string]$PreparationMode = 'no-init',
+
     [switch]$CreateArchive
 )
 
@@ -34,10 +40,10 @@ function Remove-GeneratedDeliveryDirectory {
 }
 
 $migratorRootPath = [System.IO.Path]::GetFullPath($MigratorRoot)
-$extensionRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $migratorRootPath '..\buh_migration'))
-$a1sRoot = [System.IO.Path]::GetFullPath(
-    (Join-Path $migratorRootPath '..\A1s_package'))
+if ([string]::IsNullOrWhiteSpace($ExtensionRoot)) { $ExtensionRoot = Join-Path $migratorRootPath '..\buh_migration' }
+if ([string]::IsNullOrWhiteSpace($A1sRoot)) { $A1sRoot = Join-Path $migratorRootPath '..\A1s_package' }
+$extensionRoot = [System.IO.Path]::GetFullPath($ExtensionRoot)
+$a1sRoot = [System.IO.Path]::GetFullPath($A1sRoot)
 $objectModule = Join-Path $migratorRootPath 'src\COMМиграторДанных\Ext\ObjectModule.bsl'
 if (-not (Test-Path -LiteralPath $objectModule -PathType Leaf)) {
     throw "Модуль объекта мигратора не найден: $objectModule"
@@ -74,7 +80,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить ве�
 $branchName = ([string]$branchOutput).Trim()
 if ([string]::IsNullOrWhiteSpace($branchName)) { throw 'Сборка поставки требует именованную ветку Git.' }
 $branchSuffix = [regex]::Replace($branchName, '[^a-zA-Z0-9._-]+', '-')
-$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))-no-init-$branchSuffix"
+$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))-$PreparationMode-$branchSuffix"
 $packagePath = Join-Path $deliveryRoot $packageName
 $stagingName = '.staging-' + [System.Guid]::NewGuid().ToString('N')
 $stagingPath = Join-Path $deliveryRoot $stagingName
@@ -85,12 +91,15 @@ $extensionArtifacts = @(
 )
 # Поставка содержит только основные документы и исполняемые артефакты.
 # Отчёты проверок, исторические аудиты и проектные материалы остаются в репозиториях.
+$preparationGuide = if ($PreparationMode -eq 'dual-init') { 'DUAL-INITIALIZATION-GUIDE.md' } else { 'DEFERRED-INITIALIZATION-PLAN-20260922.md' }
+$releaseDocument = "RELEASE-$MigratorVersion-$($PreparationMode.ToUpperInvariant()).md"
 $migratorDocuments = @(
-    'DEFERRED-INITIALIZATION-PLAN-20260922.md',
+    $preparationGuide,
     'USER-GUIDE.md',
     'OPEN-MIGRATION-ISSUES.md',
     'WRITE-EQUIVALENCE-RULES.md',
-    "RELEASE-$MigratorVersion-NO-INIT.md"
+    'docs/INITIALIZED-TARGET-MAPPING-KEYS-20261020.md',
+    $releaseDocument
 )
 $extensionDocuments = @(
     'BORROWED-REGISTER-STORAGE-LIMITATIONS.md',
@@ -142,6 +151,7 @@ try {
             $documentText = $documentText.Replace("(../buh_migration/build/research-deferred-initialization/$artifactName)", "(../artifacts/$artifactName)")
             $documentText = $documentText.Replace("(../A1s_package/build/$artifactName)", "(../artifacts/$artifactName)")
         }
+        $documentText = $documentText.Replace('(docs/INITIALIZED-TARGET-MAPPING-KEYS-20261020.md)', '(INITIALIZED-TARGET-MAPPING-KEYS-20261020.md)')
         foreach ($documentName in $extensionDocuments) {
             $documentText = $documentText.Replace("(../buh_migration/docs/$documentName)", "($documentName)")
         }
@@ -149,13 +159,13 @@ try {
     }
 
     $packageReadme = @"
-# COMМиграторДанных $MigratorVersion — комплект no-init
+# COMМиграторДанных $MigratorVersion — комплект $PreparationMode
 
 Дата упаковки: **$((Get-Date).ToString('yyyy-MM-dd'))**.
 
-- [Подготовка чистого приёмника и запуск](DEFERRED-INITIALIZATION-PLAN-20260922.md).
+- [Подготовка чистого приёмника и запуск]($preparationGuide).
 - [Руководство оператора](USER-GUIDE.md).
-- [Изменения текущей версии](RELEASE-$MigratorVersion-NO-INIT.md).
+- [Изменения текущей версии]($releaseDocument).
 - [Открытые вопросы](OPEN-MIGRATION-ISSUES.md).
 - [Согласованные правила эквивалентности](WRITE-EQUIVALENCE-RULES.md).
 - [Ограничения полей регистров](BORROWED-REGISTER-STORAGE-LIMITATIONS.md).

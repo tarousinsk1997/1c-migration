@@ -4,7 +4,7 @@ param(
     [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf')
 )
 $ErrorActionPreference = 'Stop'
-if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*') {
+if ((Split-Path -Leaf $InfoBase) -notlike '.tmp-deferred-init-*' -and (Split-Path -Leaf $InfoBase) -notlike '.tmp-dual-init-*') {
     throw 'Тест разрешен только в отдельной тестовой ИБ с подавленной инициализацией.'
 }
 function P($t, $n) {
