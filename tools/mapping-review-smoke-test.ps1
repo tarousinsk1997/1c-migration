@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$InfoBase,
     [string]$ExternalProcessor=(Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf'),
@@ -20,6 +20,8 @@ try {
     . (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
     Assert-MigratorVersion -Processor $processor
     M $processor 'ВключитьВозвратЖурналовНаКлиент'|Out-Null
+    $keys=M $processor 'ВыполнитьСамопроверкуИсправленныхНачальныхКлючей'
+    if (-not (P $keys 'Выполнено') -or (P $keys 'Ключей') -ne 6 -or (P $keys 'ЗаписейИБ') -ne 0) { throw 'Initial key fixes regression failed.' }
     $review=M $processor 'ВыполнитьСамопроверкуСбораПроблемСопоставления' (,$source)
     if (-not (P $review 'Выполнено') -or (P $review 'Типов') -ne 3 -or (P $review 'ЗаписейИБ') -ne 0) { throw 'Mapping review regression failed.' }
     $strict=M $processor 'ВыполнитьСамопроверкуСтрогостиObjectData'
