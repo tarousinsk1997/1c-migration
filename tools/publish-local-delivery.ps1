@@ -10,7 +10,7 @@ param(
 
     [string]$A1sRoot = '',
 
-    [ValidateSet('no-init','dual-init')][string]$PreparationMode = 'no-init',
+    [ValidateSet('no-init','dual-init')][string]$PreparationMode = 'dual-init',
 
     [switch]$CreateArchive
 )
@@ -73,13 +73,24 @@ if (-not (Test-Path -LiteralPath $externalProcessorPath -PathType Leaf)) {
 }
 
 $deliveryRoot = Join-Path $migratorRootPath 'delivery-local'
-# Текущий сценарий master сохраняет исторический суффикс no-init.
+# Имя комплекта отражает ветки обоих проектов, если они различаются.
 $gitRoot = $migratorRootPath.Replace('\', '/')
 $branchOutput = & git -c "safe.directory=$gitRoot" -C $migratorRootPath branch --show-current
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить ветку Git для имени поставки.' }
 $branchName = ([string]$branchOutput).Trim()
 if ([string]::IsNullOrWhiteSpace($branchName)) { throw 'Сборка поставки требует именованную ветку Git.' }
 $branchSuffix = [regex]::Replace($branchName, '[^a-zA-Z0-9._-]+', '-')
+$extensionGitRoot = $extensionRoot.Replace('\', '/')
+$extensionBranch = ([string](& git -c "safe.directory=$extensionGitRoot" -C $extensionRoot branch --show-current)).Trim()
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($extensionBranch)) { throw 'Не удалось определить ветку расширения.' }
+if ($extensionBranch -ne $branchName) {
+    $branchSuffix += '-ext-' + [regex]::Replace($extensionBranch, '[^a-zA-Z0-9._-]+', '-')
+}
+$migratorCommit = ([string](& git -c "safe.directory=$gitRoot" -C $migratorRootPath rev-parse HEAD)).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит мигратора.' }
+$extensionCommit = ([string](& git -c "safe.directory=$extensionGitRoot" -C $extensionRoot rev-parse HEAD)).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит расширения.' }
+
 $packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))-$PreparationMode-$branchSuffix"
 $packagePath = Join-Path $deliveryRoot $packageName
 $stagingName = '.staging-' + [System.Guid]::NewGuid().ToString('N')
@@ -162,6 +173,9 @@ try {
 # COMМиграторДанных $MigratorVersion — комплект $PreparationMode
 
 Дата упаковки: **$((Get-Date).ToString('yyyy-MM-dd'))**.
+
+Исходники мигратора: $branchName, коммит $migratorCommit.
+Исходники расширения: $extensionBranch, коммит $extensionCommit.
 
 - [Подготовка чистого приёмника и запуск]($preparationGuide).
 - [Руководство оператора](USER-GUIDE.md).
