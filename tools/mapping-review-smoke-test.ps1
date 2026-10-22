@@ -20,8 +20,12 @@ try {
     . (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
     Assert-MigratorVersion -Processor $processor
     M $processor 'ВключитьВозвратЖурналовНаКлиент'|Out-Null
+    $expanded=M $processor 'ВыполнитьСамопроверкуРасширенногоОбзора' (,$source)
+    if (-not (P $expanded 'Выполнено') -or (P $expanded 'ТиповРегистров') -ne 9 -or (P $expanded 'ЗаписейИБ') -ne 0) { throw 'Expanded mapping diagnosis failed.' }
+    $admission=M $processor 'ВыполнитьСамопроверкуДопускаНачальныхСсылок'
+    if (-not (P $admission 'Выполнено') -or (P $admission 'Проверено') -ne 64 -or (P $admission 'ЗаписейИБ') -ne 0) { throw 'Initial reference admission flags regression failed.' }
     $keys=M $processor 'ВыполнитьСамопроверкуИсправленныхНачальныхКлючей'
-    if (-not (P $keys 'Выполнено') -or (P $keys 'Ключей') -ne 6 -or (P $keys 'ЗаписейИБ') -ne 0) { throw 'Initial key fixes regression failed.' }
+    if (-not (P $keys 'Выполнено') -or (P $keys 'Ключей') -ne 9 -or (P $keys 'ЗаписейИБ') -ne 0) { throw 'Initial key fixes regression failed.' }
     $review=M $processor 'ВыполнитьСамопроверкуСбораПроблемСопоставления' (,$source)
     if (-not (P $review 'Выполнено') -or (P $review 'Типов') -ne 3 -or (P $review 'ЗаписейИБ') -ne 0) { throw 'Mapping review regression failed.' }
     $strict=M $processor 'ВыполнитьСамопроверкуСтрогостиObjectData'
@@ -29,7 +33,7 @@ try {
     $frozen=M $processor 'ВыполнитьСамопроверкуФиксированнойКарты'
     $frozenResult=M $c ValueFromStringInternal @($frozen)
     if (-not (P $frozenResult 'CheckpointПроверен')) { throw 'Frozen map regression failed.' }
-    [ordered]@{passed=$true;problemTypes=(P $review 'Типов');queries=(P $review 'Запросов');duplicatesRejected=(P $review 'Конфликты');strictScenarios=(P $strict 'Проверено');checkpoint=$true;databaseWrites=(P $review 'ЗаписейИБ')}|ConvertTo-Json
+    [ordered]@{passed=$true;expandedDiagnosis=$true;diagnosedRegisterTypes=(P $expanded 'ТиповРегистров');initialAdmissionScenarios=(P $admission 'Проверено');problemTypes=(P $review 'Типов');queries=(P $review 'Запросов');duplicatesRejected=(P $review 'Конфликты');strictScenarios=(P $strict 'Проверено');checkpoint=$true;databaseWrites=(P $review 'ЗаписейИБ')}|ConvertTo-Json
 } finally {
     foreach($item in @($processor,$source,$c,$connector)) {
         if($null -ne $item -and [Runtime.InteropServices.Marshal]::IsComObject($item)){[Runtime.InteropServices.Marshal]::FinalReleaseComObject($item)|Out-Null}

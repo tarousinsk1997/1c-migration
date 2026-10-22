@@ -110,6 +110,7 @@ $migratorDocuments = @(
     'OPEN-MIGRATION-ISSUES.md',
     'WRITE-EQUIVALENCE-RULES.md',
     'docs/INITIALIZED-TARGET-MAPPING-KEYS-20261020.md',
+    'docs/INITIALIZED-TARGET-DECISIONS-20261022.md',
     $releaseDocument
 )
 $extensionDocuments = @(
@@ -163,6 +164,7 @@ try {
             $documentText = $documentText.Replace("(../A1s_package/build/$artifactName)", "(../artifacts/$artifactName)")
         }
         $documentText = $documentText.Replace('(docs/INITIALIZED-TARGET-MAPPING-KEYS-20261020.md)', '(INITIALIZED-TARGET-MAPPING-KEYS-20261020.md)')
+        $documentText = $documentText.Replace('(docs/INITIALIZED-TARGET-DECISIONS-20261022.md)', '(INITIALIZED-TARGET-DECISIONS-20261022.md)')
         foreach ($documentName in $extensionDocuments) {
             $documentText = $documentText.Replace("(../buh_migration/docs/$documentName)", "($documentName)")
         }
