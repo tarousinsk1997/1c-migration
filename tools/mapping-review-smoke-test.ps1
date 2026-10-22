@@ -20,6 +20,12 @@ try {
     . (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
     Assert-MigratorVersion -Processor $processor
     M $processor 'ВключитьВозвратЖурналовНаКлиент'|Out-Null
+    $nativeExtras=M $processor 'ВыполнитьСамопроверкуНачальныхДопущений'
+    if (-not (P $nativeExtras 'Выполнено') -or (P $nativeExtras 'Типов') -ne 10 -or (P $nativeExtras 'ЗаписейЗафиксировано') -ne 0) { throw 'Frozen initial extras regression failed.' }
+    $exactRegisters=M $processor 'ВыполнитьСамопроверкуТочныхНачальныхРегистров' (,$source)
+    if (-not (P $exactRegisters 'Выполнено') -or (P $exactRegisters 'Регистров') -ne 7 -or (P $exactRegisters 'ЗаписейЗафиксировано') -ne 0) { throw 'Exact initial registers regression failed.' }
+    $exactGuard=M $processor 'ВыполнитьСамопроверкуТочнойКопииКорреспонденций'
+    if (-not (P $exactGuard 'Выполнено') -or -not (P $exactGuard 'Откат')) { throw 'Incomplete source cleanup guard failed.' }
     $expanded=M $processor 'ВыполнитьСамопроверкуРасширенногоОбзора' (,$source)
     if (-not (P $expanded 'Выполнено') -or (P $expanded 'ТиповРегистров') -ne 9 -or (P $expanded 'ЗаписейИБ') -ne 0) { throw 'Expanded mapping diagnosis failed.' }
     $admission=M $processor 'ВыполнитьСамопроверкуДопускаНачальныхСсылок'
@@ -33,7 +39,7 @@ try {
     $frozen=M $processor 'ВыполнитьСамопроверкуФиксированнойКарты'
     $frozenResult=M $c ValueFromStringInternal @($frozen)
     if (-not (P $frozenResult 'CheckpointПроверен')) { throw 'Frozen map regression failed.' }
-    [ordered]@{passed=$true;expandedDiagnosis=$true;diagnosedRegisterTypes=(P $expanded 'ТиповРегистров');initialAdmissionScenarios=(P $admission 'Проверено');problemTypes=(P $review 'Типов');queries=(P $review 'Запросов');duplicatesRejected=(P $review 'Конфликты');strictScenarios=(P $strict 'Проверено');checkpoint=$true;databaseWrites=(P $review 'ЗаписейИБ')}|ConvertTo-Json
+    [ordered]@{passed=$true;nativeExtraTypes=(P $nativeExtras 'Типов');exactInitialRegisters=(P $exactRegisters 'Регистров');incompleteCopyRejected=$true;rolledBack=$true;expandedDiagnosis=$true;diagnosedRegisterTypes=(P $expanded 'ТиповРегистров');initialAdmissionScenarios=(P $admission 'Проверено');problemTypes=(P $review 'Типов');queries=(P $review 'Запросов');duplicatesRejected=(P $review 'Конфликты');strictScenarios=(P $strict 'Проверено');checkpoint=$true;databaseWrites=(P $review 'ЗаписейИБ')}|ConvertTo-Json
 } finally {
     foreach($item in @($processor,$source,$c,$connector)) {
         if($null -ne $item -and [Runtime.InteropServices.Marshal]::IsComObject($item)){[Runtime.InteropServices.Marshal]::FinalReleaseComObject($item)|Out-Null}
