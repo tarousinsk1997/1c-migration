@@ -24,7 +24,7 @@ function New-Phase($hasErrors, $coverage, $errors) {
     return ,(M $c 'NewObject' @('Structure', 'ЕстьОшибки,ПокрытиеФазыПолное,ОшибокЗаписи,ОбъектовОтложено,ОшибкаЗапуска,Журнал',
         $hasErrors, $coverage, $errors, 0, '', $journal))
 }
-$phases = 'ReferenceShells,ObjectData,Constants,Registers,Recalculations,RegisterTotals,Sequences,ExchangeRegistrations,NumberingState,SystemStorages,AdministrativeData,PlatformUsers,FinalValidation,InitializationFinalization'.Split(',')
+$phases = 'ReferenceShells,ObjectData,Constants,Registers,Recalculations,RegisterTotals,Sequences,ExchangeRegistrations,NumberingState,AdministrativeData,PlatformUsers,SystemStorages,FinalValidation,InitializationFinalization'.Split(',')
 $result = M $c 'NewObject' @('Structure', 'ЕстьОшибки,ПокрытиеПолное', $false, $true)
 foreach ($phase in $phases) { M $result 'Insert' @($phase, (New-Phase $false $true 0)) | Out-Null }
 M (P $result 'InitializationFinalization') 'Insert' @('ИнициализацияРазрешена', $true) | Out-Null
@@ -72,7 +72,14 @@ $stopped = [string](M $epf 'СформироватьИтоговыйПроток
 Assert-Contains $stopped 'Миграция остановлена.'
 if (-not $stopped.StartsWith('База не переведена в рабочий режим.')) { throw 'Stopped migration has a false working-mode header.' }
 Assert-Contains $stopped 'Причина остановки: Соединение с источником прервано.'
+Assert-Contains $stopped 'Краткая причина остановки: Соединение с источником прервано.'
 Assert-Contains $stopped 'InitializationFinalization: hasErrors: false, fullCoverage: false, ErrorsCount=0 [не запускалась]'
+
+$failedFinalResult = M $c 'NewObject' @('Structure', 'ЕстьОшибки,ПокрытиеПолное', $true, $false)
+M $failedFinalResult 'Insert' @('InitializationFinalization', (New-Phase $true $false 1)) | Out-Null
+$failedFinalText = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$failedFinalResult))
+Assert-Contains $failedFinalText 'Краткая причина остановки:'
+Assert-Contains $failedFinalText 'перевод базы в рабочий режим'
 
 function Add-Event($context, $phase, $level, $metadata, $message, $details = '') {
     $row = M (P $context 'Журнал') 'Add'
@@ -92,6 +99,7 @@ M $final 'Insert' @('СостояниеБСПЗавершеноПринудит�
 $allWarnings = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$warningResult))
 foreach ($phase in $phases) { Assert-Contains $allWarnings ($phase + ': hasErrors: false, fullCoverage: true, ErrorsCount=0 [предупреждения]') }
 Assert-Contains $allWarnings 'Миграция завершена. Есть предупреждения.'
+if ($allWarnings.Contains('Краткая причина остановки:')) { throw 'Accepted warnings were presented as a stop.' }
 M $final 'Insert' @('ИсторияБСПСохранена', $true) | Out-Null
 M $final 'Insert' @('ПравилоЗавершенияБСП', 'BSP_TARGET_PRESERVE_HISTORY_COMPLETION_V1') | Out-Null
 $historyReport = [string](M $epf 'СформироватьИтоговыйПротоколМиграции' (,$warningResult))

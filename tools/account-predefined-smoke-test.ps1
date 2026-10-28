@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([string]$Platform='C:\Program Files\1cv8\8.5.1.1343\bin\1cv8.exe', [switch]$SkipBuild)
+param([Parameter(Mandatory=$true)][string]$InfoBase, [string]$Platform='C:\Program Files\1cv8\8.5.1.1343\bin\1cv8.exe', [switch]$SkipBuild, [switch]$PolicyOnly)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $probe=Join-Path $root 'build\account-predefined-probe'
@@ -10,7 +10,8 @@ $text=[IO.File]::ReadAllText($module)+[IO.File]::ReadAllText((Join-Path $PSScrip
 [IO.File]::WriteAllText($module,$text,[Text.UTF8Encoding]::new($true))
 $epf=Join-Path $probe 'probe.epf'
 $log=Join-Path $probe 'build.log'
-$base='C:\1c-dbs\.tmp-deferred-init-history-source-20260929'
+$base=[IO.Path]::GetFullPath($InfoBase)
+if((Split-Path -Leaf $base) -notlike '.tmp-*'){throw 'Isolated temporary database required.'}
 $dbFile=Join-Path $base '1Cv8.1CD'
 if(-not (Test-Path -LiteralPath $dbFile) -or (Get-Item -LiteralPath $dbFile).Length -lt 20MB){throw 'Prepared BP test database with extensions is required; refusing an absent or empty database.'}
 $args1c=@('DESIGNER','/F',$base,'/LoadExternalDataProcessorOrReportFromFiles',(Join-Path $probe 'src\COMМиграторДанных.xml'),$epf,'/Out',$log,'/DisableStartupMessages','/DisableStartupDialogs')
@@ -31,8 +32,10 @@ try {
  $manager=P $target ExternalDataProcessors
  $processor=$manager.Create([IO.Path]::GetFullPath($epf),$false,$protection)
  M $processor TestAccountPredefinedPolicy @($target)
+ if (-not $PolicyOnly) {
  M $processor TestPostRepairXDTO @($target)
  M $processor TestPostRepairRegressions @($target)
+ }
 } catch {
  Write-Output $_.ScriptStackTrace
  throw

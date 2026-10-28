@@ -73,25 +73,21 @@ if (-not (Test-Path -LiteralPath $externalProcessorPath -PathType Leaf)) {
 }
 
 $deliveryRoot = Join-Path $migratorRootPath 'delivery-local'
-# Имя комплекта отражает ветки обоих проектов, если они различаются.
+# Ветки и коммиты записываются в README; имя комплекта содержит префикс COMMigratorData, версию и дату.
 $gitRoot = $migratorRootPath.Replace('\', '/')
 $branchOutput = & git -c "safe.directory=$gitRoot" -C $migratorRootPath branch --show-current
-if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить ветку Git для имени поставки.' }
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить ветку Git для README поставки.' }
 $branchName = ([string]$branchOutput).Trim()
 if ([string]::IsNullOrWhiteSpace($branchName)) { throw 'Сборка поставки требует именованную ветку Git.' }
-$branchSuffix = [regex]::Replace($branchName, '[^a-zA-Z0-9._-]+', '-')
 $extensionGitRoot = $extensionRoot.Replace('\', '/')
 $extensionBranch = ([string](& git -c "safe.directory=$extensionGitRoot" -C $extensionRoot branch --show-current)).Trim()
 if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($extensionBranch)) { throw 'Не удалось определить ветку расширения.' }
-if ($extensionBranch -ne $branchName) {
-    $branchSuffix += '-ext-' + [regex]::Replace($extensionBranch, '[^a-zA-Z0-9._-]+', '-')
-}
 $migratorCommit = ([string](& git -c "safe.directory=$gitRoot" -C $migratorRootPath rev-parse HEAD)).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит мигратора.' }
 $extensionCommit = ([string](& git -c "safe.directory=$extensionGitRoot" -C $extensionRoot rev-parse HEAD)).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит расширения.' }
 
-$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))-$PreparationMode-$branchSuffix"
+$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))"
 $packagePath = Join-Path $deliveryRoot $packageName
 $stagingName = '.staging-' + [System.Guid]::NewGuid().ToString('N')
 $stagingPath = Join-Path $deliveryRoot $stagingName
@@ -252,6 +248,7 @@ Write-Output $packagePath
 
 if ($CreateArchive) {
     $archivePath = Join-Path $deliveryRoot "$packageName.zip"
-    Compress-Archive -LiteralPath $packagePath -DestinationPath $archivePath -Force
+    $archiveSources = @((Join-Path $packagePath 'artifacts'), (Join-Path $packagePath 'docs'))
+    Compress-Archive -LiteralPath $archiveSources -DestinationPath $archivePath -Force
     Write-Output $archivePath
 }
