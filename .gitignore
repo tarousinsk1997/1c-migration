@@ -2,3 +2,6 @@ build/
 *.epf
 *.log
 Journals/
+
+# Local Codex configuration and skills
+.codex/
