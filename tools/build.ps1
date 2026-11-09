@@ -11,6 +11,8 @@ param(
 
     [switch]$SkipLocalDelivery,
 
+    [string]$ProviderVersion = '',
+
     [switch]$OnlyLocalDelivery
 )
 
@@ -294,6 +296,7 @@ if ($OnlyLocalDelivery) {
     $deliveryPath = & $deliveryScript `
         -MigratorRoot $projectRoot `
         -MigratorVersion $migratorVersion `
+        -ProviderVersion $ProviderVersion `
         -ExternalProcessor $output
     Write-Output "Локальный комплект поставки: $deliveryPath"
     return
@@ -731,6 +734,7 @@ if (-not $SkipLocalDelivery) {
     $deliveryPath = & $deliveryScript `
         -MigratorRoot $projectRoot `
         -MigratorVersion $migratorVersion `
+        -ProviderVersion $ProviderVersion `
         -ExternalProcessor $output
     Write-Output "Локальный комплект поставки: $deliveryPath"
 }

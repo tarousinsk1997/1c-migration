@@ -1,6 +1,6 @@
 """Compare predefined account analytics in the source and delivered metadata.
 
-Generates the reviewed, version-bound exceptions used by the migrator. No database
+Generates the reviewed exceptions used by the migrator. No database
 data is read. Native extension accounts retain their own predefined analytics.
 """
 from pathlib import Path

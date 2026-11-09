@@ -4,6 +4,8 @@ param(
 
     [string]$MigratorVersion = '',
 
+    [string]$ProviderVersion = '',
+
     [string]$ExternalProcessor = '',
 
     [string]$ExtensionRoot = '',
@@ -72,6 +74,10 @@ if (-not (Test-Path -LiteralPath $externalProcessorPath -PathType Leaf)) {
     throw "Собранная обработка для поставки не найдена: $externalProcessorPath"
 }
 
+if ($ProviderVersion -notmatch '^\d+\.\d+\.\d+\.\d+$') {
+    throw 'Укажите полную версию БП поставщика: -ProviderVersion 3.0.210.11.'
+}
+
 $deliveryRoot = Join-Path $migratorRootPath 'delivery-local'
 # Ветки и коммиты записываются в README; имя комплекта содержит префикс COMMigratorData, версию и дату.
 $gitRoot = $migratorRootPath.Replace('\', '/')
@@ -87,7 +93,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить ко�
 $extensionCommit = ([string](& git -c "safe.directory=$extensionGitRoot" -C $extensionRoot rev-parse HEAD)).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит расширения.' }
 
-$packageName = "COMMigratorData-$MigratorVersion-$((Get-Date).ToString('yyyyMMdd'))"
+$packageName = "COMMigratorData-$MigratorVersion-BP-$ProviderVersion-$((Get-Date).ToString('yyyyMMdd'))"
 $packagePath = Join-Path $deliveryRoot $packageName
 $stagingName = '.staging-' + [System.Guid]::NewGuid().ToString('N')
 $stagingPath = Join-Path $deliveryRoot $stagingName
@@ -171,6 +177,7 @@ try {
 # COMМиграторДанных $MigratorVersion — комплект $PreparationMode
 
 Дата упаковки: **$((Get-Date).ToString('yyyy-MM-dd'))**.
+Версия БП поставщика: **$ProviderVersion**.
 
 Исходники мигратора: $branchName, коммит $migratorCommit.
 Исходники расширения: $extensionBranch, коммит $extensionCommit.
