@@ -689,6 +689,9 @@
 			<VerticalStretch>true</VerticalStretch>
 			<ContextMenu name="ПротоколHTMLКонтекстноеМеню" id="231"/>
 			<ExtendedTooltip name="ПротоколHTMLПодсказка" id="232"/>
+			<Events>
+				<Event name="OnClick">ПротоколHTMLПриНажатии</Event>
+			</Events>
 		</HTMLDocumentField>
 		<InputField name="Протокол" id="21">
 			<Visible>false</Visible>
@@ -738,6 +741,16 @@
 			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
 		</Attribute>
 		<Attribute name="ТолькоТекстПротокола" id="237"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ПутьИтоговогоHTMLОтчета" id="612">
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="КаталогИтоговыхЖурналов" id="613">
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="ПутьАрхиваИтоговыхЖурналов" id="614">
+			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
+		</Attribute>
+		<Attribute name="АвтооткрытиеИтоговогоОтчетаРазрешено" id="615"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 		<Attribute name="Объект" id="8">
 			<Type>
 				<v8:Type>cfg:ExternalDataProcessorObject.COMМиграторДанных</v8:Type>
