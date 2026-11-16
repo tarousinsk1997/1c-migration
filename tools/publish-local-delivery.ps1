@@ -92,6 +92,11 @@ $migratorCommit = ([string](& git -c "safe.directory=$gitRoot" -C $migratorRootP
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит мигратора.' }
 $extensionCommit = ([string](& git -c "safe.directory=$extensionGitRoot" -C $extensionRoot rev-parse HEAD)).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит расширения.' }
+$a1sGitRoot = $a1sRoot.Replace('\', '/')
+$a1sBranch = ([string](& git -c "safe.directory=$a1sGitRoot" -C $a1sRoot branch --show-current)).Trim()
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($a1sBranch)) { throw 'Не удалось определить ветку A1s.' }
+$a1sCommit = ([string](& git -c "safe.directory=$a1sGitRoot" -C $a1sRoot rev-parse HEAD)).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось определить коммит A1s.' }
 
 $packageName = "COMMigratorData-$MigratorVersion-BP-$ProviderVersion-$((Get-Date).ToString('yyyyMMdd'))"
 $packagePath = Join-Path $deliveryRoot $packageName
@@ -181,6 +186,7 @@ try {
 
 Исходники мигратора: $branchName, коммит $migratorCommit.
 Исходники расширения: $extensionBranch, коммит $extensionCommit.
+Исходники A1s: $a1sBranch, коммит $a1sCommit.
 
 - [Подготовка чистого приёмника и запуск]($preparationGuide).
 - [Руководство оператора](USER-GUIDE.md).
