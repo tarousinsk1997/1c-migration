@@ -117,6 +117,21 @@
 					<ShowTitle>false</ShowTitle>
 					<ExtendedTooltip name="ОсновнаяМиграцияСПояснениемРасширеннаяПодсказка" id="185"/>
 					<ChildItems>
+						<LabelDecoration name="БаннерБлокировкиМиграции" id="620">
+							<Visible>false</Visible>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>true</HorizontalStretch>
+							<TextColor>#A32D2D</TextColor>
+							<Font ref="style:NormalTextFont" bold="true" kind="StyleItem"/>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Миграция заблокирована: не выполнены требования к пользователю платформы.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="БаннерБлокировкиМиграцииКонтекстноеМеню" id="621"/>
+							<ExtendedTooltip name="БаннерБлокировкиМиграцииРасширеннаяПодсказка" id="622"/>
+						</LabelDecoration>
 						<UsualGroup name="КнопкиМиграцииИПроверки" id="400"><ExtendedTooltip name="КнопкиМиграцииИПроверкиРасширеннаяПодсказка" id="611"/><Group>Horizontal</Group><ShowTitle>false</ShowTitle><ChildItems><Button name="ПродоваяМиграция" id="49">
 							<Type>UsualButton</Type>
 							<CommandName>Form.Command.ПродоваяМиграция</CommandName>
@@ -751,6 +766,10 @@
 			<Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type>
 		</Attribute>
 		<Attribute name="АвтооткрытиеИтоговогоОтчетаРазрешено" id="615"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="МиграцияЗаблокированаПользователемСеанса" id="620"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="КраткийТекстБлокировкиПользователяСеанса" id="621"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="ТекстБлокировкиПользователяСеанса" id="622"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="ПодавитьМодальноеПредупреждениеБлокировки" id="623"><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
 		<Attribute name="Объект" id="8">
 			<Type>
 				<v8:Type>cfg:ExternalDataProcessorObject.COMМиграторДанных</v8:Type>
