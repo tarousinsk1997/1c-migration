@@ -169,6 +169,7 @@
 <InputField name="ПутьЖурналаРасхождений" id="600"><DataPath>ПутьЖурналаРасхождений</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Журнал расхождений JSONL</v8:content></v8:item></Title><ContextMenu name="ПутьЖурналаРасхожденийМеню" id="601"/><ExtendedTooltip name="ПутьЖурналаРасхожденийПодсказка" id="602"/></InputField>
 <Button name="ВыбратьЖурналРасхождений" id="603"><Type>UsualButton</Type><CommandName>Form.Command.ВыбратьЖурналРасхождений</CommandName><ExtendedTooltip name="ВыбратьЖурналРасхожденийПодсказка" id="604"/></Button>
 <Button name="ВосстановлениеДанных" id="550"><Type>UsualButton</Type><CommandName>Form.Command.ВосстановлениеДанных</CommandName><ExtendedTooltip name="ВосстановлениеДанныхПодсказка" id="551"/></Button>
+<Button name="ВосстановитьНастройкиПользователей" id="630"><Type>UsualButton</Type><CommandName>Form.Command.ВосстановитьНастройкиПользователей</CommandName><ExtendedTooltip name="ВосстановитьНастройкиПользователейПодсказка" id="631"/></Button>
 </ChildItems></UsualGroup>
 
 		<CheckBoxField name="ПродолжатьЗапись" id="132">
@@ -1410,5 +1411,6 @@
 <Command name="НайтиОбъектПоUUID" id="529"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найти UUID во всех ссылочных типах</v8:content></v8:item></Title><Action>НайтиОбъектПоUUID</Action></Command>
 <Command name="ВосстановлениеДанных" id="550"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстановить по журналу расхождений</v8:content></v8:item></Title><Action>ВосстановлениеДанных</Action></Command>
 <Command name="ВыбратьЖурналРасхождений" id="600"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать журнал расхождений…</v8:content></v8:item></Title><Action>ВыбратьЖурналРасхождений</Action></Command>
+<Command name="ВосстановитьНастройкиПользователей" id="630"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Восстановить настройки пользователей из источника</v8:content></v8:item></Title><Action>ВосстановитьНастройкиПользователей</Action></Command>
 </Commands>
 </Form>
