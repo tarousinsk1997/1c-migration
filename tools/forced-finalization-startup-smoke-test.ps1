@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$SourceInfoBase = 'C:\1c-dbs\.tmp-deferred-init-first-start-20260922',
     [string]$TemplateInfoBase = 'C:\1c-dbs\.tmp-deferred-init-first-start-20260922',
@@ -62,7 +62,7 @@ try {
     . (Join-Path $PSScriptRoot 'assert-migrator-version.ps1')
     Assert-MigratorVersion -Processor $epf
     $contexts = M $target 'NewObject' @('Structure')
-    foreach ($phase in @('КонтрольСостава','ReferenceShells','ObjectData','Constants','Registers','Recalculations','RegisterTotals','Sequences','ExchangeRegistrations','NumberingState')) {
+    foreach ($phase in @('КонтрольСостава','ReferenceShells','Constants','ObjectData','Registers','Recalculations','RegisterTotals','Sequences','ExchangeRegistrations','NumberingState')) {
         $bad = $phase -eq 'NumberingState'
         M $contexts 'Insert' @($phase,(M $target 'NewObject' @('Structure','ЕстьОшибки,ПокрытиеФазыПолное',$bad,(-not $bad)))) | Out-Null
     }

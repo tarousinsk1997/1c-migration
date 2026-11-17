@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
     [string]$SourceInfoBase,
@@ -19,7 +19,7 @@ param(
 
     [string]$TargetPassword = '',
 
-    [ValidateSet('ReferenceShells', 'ObjectData', 'Constants', 'Registers', 'RegisterInventory', 'Recalculations', 'RegisterTotals', 'Sequences', 'ExchangeRegistrations', 'NumberingState', 'SystemStorages', 'AdministrativeData', 'FinalValidation', 'PlatformUsers', 'Full')]
+    [ValidateSet('ReferenceShells', 'Constants', 'ObjectData', 'Registers', 'RegisterInventory', 'Recalculations', 'RegisterTotals', 'Sequences', 'ExchangeRegistrations', 'NumberingState', 'SystemStorages', 'AdministrativeData', 'FinalValidation', 'PlatformUsers', 'Full')]
     [string]$Phase = 'ReferenceShells',
 
     [switch]$SeedSyntheticCatalog,

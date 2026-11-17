@@ -503,15 +503,15 @@
 							<CommandName>Form.Command.СозданиеСсылочныхОбъектов</CommandName>
 							<ExtendedTooltip name="СозданиеСсылочныхОбъектовРасширеннаяПодсказка" id="40"/>
 						</Button>
-						<Button name="ЗаполнениеОбъектов" id="41">
-							<Type>UsualButton</Type>
-							<CommandName>Form.Command.ЗаполнениеОбъектов</CommandName>
-							<ExtendedTooltip name="ЗаполнениеОбъектовРасширеннаяПодсказка" id="42"/>
-						</Button>
 						<Button name="ПереносКонстант" id="43">
 							<Type>UsualButton</Type>
 							<CommandName>Form.Command.ПереносКонстант</CommandName>
 							<ExtendedTooltip name="ПереносКонстантРасширеннаяПодсказка" id="44"/>
+						</Button>
+						<Button name="ЗаполнениеОбъектов" id="41">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.ЗаполнениеОбъектов</CommandName>
+							<ExtendedTooltip name="ЗаполнениеОбъектовРасширеннаяПодсказка" id="42"/>
 						</Button>
 						<Button name="ПереносРегистров" id="45">
 							<Type>UsualButton</Type>
@@ -1130,7 +1130,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>2. Данные объектов</v8:content>
+					<v8:content>3. Данные объектов</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ЗаполнениеОбъектов</Action>
@@ -1139,7 +1139,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>3. Константы</v8:content>
+					<v8:content>2. Константы</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ПереносКонстант</Action>

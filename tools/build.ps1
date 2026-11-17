@@ -414,7 +414,7 @@ $allModuleText = (Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src') -Rec
 $requiredWriteFixMarkers = @(
     'СовпадаетЗанятыйМаксимум',
     'ОжидаемоеСубконто.Количество() = 0',
-    'phaseOrderVersion", 6',
+    'phaseOrderVersion", 7',
     'Результат.Добавить("InitializationFinalization")',
     '22-platform-users'
 )

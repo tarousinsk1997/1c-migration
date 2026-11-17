@@ -74,7 +74,7 @@
 
 ## Порядок фаз записи
 
-`ReferenceShells → ObjectData → Constants → Registers → Recalculations →
+`ReferenceShells → Constants → ObjectData → Registers → Recalculations →
 RegisterTotals → Sequences → ExchangeRegistrations → NumberingState →
 SystemStorages → AdministrativeData → PlatformUsers → FinalValidation → InitializationFinalization`.
 
@@ -120,7 +120,7 @@ SystemStorages → AdministrativeData → PlatformUsers → FinalValidation → 
 ## InitializationFinalization
 
 Вход разрешён только после результатов обязательных фаз: ReferenceShells,
-ObjectData, Constants, Registers, Recalculations, RegisterTotals, Sequences,
+Constants, ObjectData, Registers, Recalculations, RegisterTotals, Sequences,
 ExchangeRegistrations, NumberingState, SystemStorages, AdministrativeData,
 PlatformUsers, а также свежей проверки UUID и количеств данных из FinalValidation.
 Незавершённая проверка не считается успешной. Принудительное переключение константы

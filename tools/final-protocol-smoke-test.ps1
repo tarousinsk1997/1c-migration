@@ -24,7 +24,7 @@ function New-Phase($hasErrors, $coverage, $errors) {
     return ,(M $c 'NewObject' @('Structure', 'ЕстьОшибки,ПокрытиеФазыПолное,ОшибокЗаписи,ОбъектовОтложено,ОшибкаЗапуска,Журнал',
         $hasErrors, $coverage, $errors, 0, '', $journal))
 }
-$phases = 'ReferenceShells,ObjectData,Constants,Registers,Recalculations,RegisterTotals,Sequences,ExchangeRegistrations,NumberingState,AdministrativeData,PlatformUsers,SystemStorages,FinalValidation,InitializationFinalization'.Split(',')
+$phases = 'ReferenceShells,Constants,ObjectData,Registers,Recalculations,RegisterTotals,Sequences,ExchangeRegistrations,NumberingState,AdministrativeData,PlatformUsers,SystemStorages,FinalValidation,InitializationFinalization'.Split(',')
 $result = M $c 'NewObject' @('Structure', 'ЕстьОшибки,ПокрытиеПолное', $false, $true)
 foreach ($phase in $phases) { M $result 'Insert' @($phase, (New-Phase $false $true 0)) | Out-Null }
 M (P $result 'InitializationFinalization') 'Insert' @('ИнициализацияРазрешена', $true) | Out-Null
