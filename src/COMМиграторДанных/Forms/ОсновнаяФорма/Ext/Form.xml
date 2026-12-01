@@ -250,7 +250,7 @@
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Обходить ХранилищеЗначения и переназначать вложенные ссылки (отключать только для отладки)</v8:content>
+							<v8:content>Обходить ХранилищеЗначения и преобразовывать вложенные ссылки</v8:content>
 						</v8:item>
 					</Title>
 					<CheckBoxType>Auto</CheckBoxType>
@@ -727,11 +727,53 @@
 </ChildItems></Page>
 <Page name="ИнвентаризацияПредопределенных" id="801"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Предопределённые данные</v8:content></v8:item></Title><ExtendedTooltip name="ИнвентаризацияПредопределенныхПодсказка" id="802"/><ChildItems>
 <Button name="НайтиКандидатовПредопределенных" id="803"><Type>UsualButton</Type><CommandName>Form.Command.НайтиКандидатовПредопределенных</CommandName><ExtendedTooltip name="НайтиКандидатовПредопределенныхПодсказка" id="804"/></Button>
-<Table name="КандидатыПредопределенных" id="805"><Representation>List</Representation><ChangeRowSet>false</ChangeRowSet><ChangeRowOrder>false</ChangeRowOrder><DataPath>КандидатыПредопределенных</DataPath><ContextMenu name="КандидатыПредопределенныхМеню" id="834"/><AutoCommandBar name="КандидатыПредопределенныхКоманднаяПанель" id="806"/><ExtendedTooltip name="КандидатыПредопределенныхПодсказка" id="807"/><SearchStringAddition name="КандидатыПредопределенныхПоиск" id="835"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchStringRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПоискМеню" id="836"/><ExtendedTooltip name="КандидатыПредопределенныхПоискПодсказка" id="837"/></SearchStringAddition><ViewStatusAddition name="КандидатыПредопределенныхПросмотр" id="838"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>ViewStatusRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПросмотрМеню" id="839"/><ExtendedTooltip name="КандидатыПредопределенныхПросмотрПодсказка" id="840"/></ViewStatusAddition><SearchControlAddition name="КандидатыПредопределенныхУправлениеПоиском" id="841"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchControl</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхУправлениеПоискомМеню" id="842"/><ExtendedTooltip name="КандидатыПредопределенныхУправлениеПоискомПодсказка" id="843"/></SearchControlAddition><ChildItems><CheckBoxField name="КандидатыПредопределенныхВыбран" id="810"><DataPath>КандидатыПредопределенных.Выбран</DataPath><ContextMenu name="КандидатыПредопределенныхВыбранМеню" id="811"/><ExtendedTooltip name="КандидатыПредопределенныхВыбранПодсказка" id="812"/>
+<Table name="КандидатыПредопределенных" id="805"><Representation>List</Representation><ChangeRowSet>false</ChangeRowSet><ChangeRowOrder>false</ChangeRowOrder><DataPath>КандидатыПредопределенных</DataPath><ContextMenu name="КандидатыПредопределенныхМеню" id="834"/><AutoCommandBar name="КандидатыПредопределенныхКоманднаяПанель" id="806"/><ExtendedTooltip name="КандидатыПредопределенныхПодсказка" id="807"/><SearchStringAddition name="КандидатыПредопределенныхПоиск" id="835"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchStringRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПоискМеню" id="836"/><ExtendedTooltip name="КандидатыПредопределенныхПоискПодсказка" id="837"/></SearchStringAddition><ViewStatusAddition name="КандидатыПредопределенныхПросмотр" id="838"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>ViewStatusRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПросмотрМеню" id="839"/><ExtendedTooltip name="КандидатыПредопределенныхПросмотрПодсказка" id="840"/></ViewStatusAddition><SearchControlAddition name="КандидатыПредопределенныхУправлениеПоиском" id="841"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchControl</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхУправлениеПоискомМеню" id="842"/><ExtendedTooltip name="КандидатыПредопределенныхУправлениеПоискомПодсказка" id="843"/></SearchControlAddition><ChildItems><CheckBoxField name="КандидатыПредопределенныхВыбран" id="810"><DataPath>КандидатыПредопределенных.Выбран</DataPath><Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Выбрать</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="КандидатыПредопределенныхВыбранМеню" id="811"/><ExtendedTooltip name="КандидатыПредопределенныхВыбранПодсказка" id="812"/>
 									<Events>
 										<Event name="OnChange">КандидатыПредопределенныхВыбранПриИзменении</Event>
 									</Events>
-								</CheckBoxField><InputField name="КандидатыПредопределенныхСправочник" id="813"><DataPath>КандидатыПредопределенных.ТипОбъекта</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхСправочникМеню" id="814"/><ExtendedTooltip name="КандидатыПредопределенныхСправочникПодсказка" id="815"/></InputField><InputField name="КандидатыПредопределенныхИмяЦели" id="816"><DataPath>КандидатыПредопределенных.ИмяЦели</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхИмяЦелиМеню" id="817"/><ExtendedTooltip name="КандидатыПредопределенныхИмяЦелиПодсказка" id="818"/></InputField><InputField name="КандидатыПредопределенныхНаименование" id="819"><DataPath>КандидатыПредопределенных.Наименование</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхНаименованиеМеню" id="820"/><ExtendedTooltip name="КандидатыПредопределенныхНаименованиеПодсказка" id="821"/></InputField><InputField name="КандидатыПредопределенныхИсходнаяПривязка" id="845"><DataPath>КандидатыПредопределенных.ИсходнаяПривязка</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхИсходнаяПривязкаМеню" id="846"/><ExtendedTooltip name="КандидатыПредопределенныхИсходнаяПривязкаПодсказка" id="847"/></InputField><InputField name="КандидатыПредопределенныхКод" id="822"><DataPath>КандидатыПредопределенных.Код</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхКодМеню" id="823"/><ExtendedTooltip name="КандидатыПредопределенныхКодПодсказка" id="824"/></InputField><InputField name="КандидатыПредопределенныхИдентификатор" id="825"><DataPath>КандидатыПредопределенных.Идентификатор</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхИдентификаторМеню" id="826"/><ExtendedTooltip name="КандидатыПредопределенныхИдентификаторПодсказка" id="827"/></InputField><InputField name="КандидатыПредопределенныхНайденоСсылок" id="848"><DataPath>КандидатыПредопределенных.НайденоСсылок</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхНайденоСсылокМеню" id="849"/><ExtendedTooltip name="КандидатыПредопределенныхНайденоСсылокПодсказка" id="850"/></InputField><CheckBoxField name="КандидатыПредопределенныхПомечен" id="828"><DataPath>КандидатыПредопределенных.Помечен</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхПомеченМеню" id="829"/><ExtendedTooltip name="КандидатыПредопределенныхПомеченПодсказка" id="830"/></CheckBoxField></ChildItems></Table></ChildItems></Page>
+								</CheckBoxField><InputField name="КандидатыПредопределенныхСправочник" id="813"><DataPath>КандидатыПредопределенных.ТипОбъекта</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхСправочникМеню" id="814"/><ExtendedTooltip name="КандидатыПредопределенныхСправочникПодсказка" id="815"/></InputField><InputField name="КандидатыПредопределенныхИмяЦели" id="816"><DataPath>КандидатыПредопределенных.ИмяЦели</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхИмяЦелиМеню" id="817"/><ExtendedTooltip name="КандидатыПредопределенныхИмяЦелиПодсказка" id="818"/></InputField><InputField name="КандидатыПредопределенныхНаименованиеЦели" id="851">
+									<DataPath>КандидатыПредопределенных.НаименованиеЦели</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="КандидатыПредопределенныхНаименованиеЦелиКонтекстноеМеню" id="852"/>
+									<ExtendedTooltip name="КандидатыПредопределенныхНаименованиеЦелиРасширеннаяПодсказка" id="853"/>
+								</InputField>
+								<InputField name="КандидатыПредопределенныхСпособПодбора" id="854">
+									<DataPath>КандидатыПредопределенных.СпособПодбора</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="КандидатыПредопределенныхСпособПодбораКонтекстноеМеню" id="855"/>
+									<ExtendedTooltip name="КандидатыПредопределенныхСпособПодбораРасширеннаяПодсказка" id="856"/>
+								</InputField>
+								<InputField name="КандидатыПредопределенныхНаименование" id="819"><DataPath>КандидатыПредопределенных.Наименование</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхНаименованиеМеню" id="820"/><ExtendedTooltip name="КандидатыПредопределенныхНаименованиеПодсказка" id="821"/></InputField><InputField name="КандидатыПредопределенныхВидСтатьиИсточника" id="857">
+									<DataPath>КандидатыПредопределенных.ВидСтатьиИсточника</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="КандидатыПредопределенныхВидСтатьиИсточникаКонтекстноеМеню" id="858"/>
+									<ExtendedTooltip name="КандидатыПредопределенныхВидСтатьиИсточникаРасширеннаяПодсказка" id="859"/>
+								</InputField>
+								<InputField name="КандидатыПредопределенныхВидСтатьиЦели" id="860">
+									<DataPath>КандидатыПредопределенных.ВидСтатьиЦели</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="КандидатыПредопределенныхВидСтатьиЦелиКонтекстноеМеню" id="861"/>
+									<ExtendedTooltip name="КандидатыПредопределенныхВидСтатьиЦелиРасширеннаяПодсказка" id="862"/>
+								</InputField>
+								<InputField name="КандидатыПредопределенныхНУИсточника" id="863">
+									<DataPath>КандидатыПредопределенных.НУИсточника</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="КандидатыПредопределенныхНУИсточникаКонтекстноеМеню" id="864"/>
+									<ExtendedTooltip name="КандидатыПредопределенныхНУИсточникаРасширеннаяПодсказка" id="865"/>
+								</InputField>
+								<InputField name="КандидатыПредопределенныхНУЦели" id="866">
+									<DataPath>КандидатыПредопределенных.НУЦели</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<ContextMenu name="КандидатыПредопределенныхНУЦелиКонтекстноеМеню" id="867"/>
+									<ExtendedTooltip name="КандидатыПредопределенныхНУЦелиРасширеннаяПодсказка" id="868"/>
+								</InputField>
+								<InputField name="КандидатыПредопределенныхИсходнаяПривязка" id="845"><DataPath>КандидатыПредопределенных.ИсходнаяПривязка</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхИсходнаяПривязкаМеню" id="846"/><ExtendedTooltip name="КандидатыПредопределенныхИсходнаяПривязкаПодсказка" id="847"/></InputField><InputField name="КандидатыПредопределенныхКод" id="822"><DataPath>КандидатыПредопределенных.Код</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхКодМеню" id="823"/><ExtendedTooltip name="КандидатыПредопределенныхКодПодсказка" id="824"/></InputField><InputField name="КандидатыПредопределенныхИдентификатор" id="825"><DataPath>КандидатыПредопределенных.Идентификатор</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхИдентификаторМеню" id="826"/><ExtendedTooltip name="КандидатыПредопределенныхИдентификаторПодсказка" id="827"/></InputField><InputField name="КандидатыПредопределенныхНайденоСсылок" id="848"><DataPath>КандидатыПредопределенных.НайденоСсылок</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхНайденоСсылокМеню" id="849"/><ExtendedTooltip name="КандидатыПредопределенныхНайденоСсылокПодсказка" id="850"/></InputField><CheckBoxField name="КандидатыПредопределенныхПомечен" id="828"><DataPath>КандидатыПредопределенных.Помечен</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="КандидатыПредопределенныхПомеченМеню" id="829"/><ExtendedTooltip name="КандидатыПредопределенныхПомеченПодсказка" id="830"/></CheckBoxField></ChildItems></Table></ChildItems></Page>
 <Page name="СтраницаНДС" id="304"><Visible>false</Visible><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Диагностика НДС</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаНДСПодсказка" id="305"/><ChildItems>
 <InputField name="НДСРегламентнаяОперация" id="306"><DataPath>НДСРегламентнаяОперация</DataPath><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Регламентная операция приёмника</v8:content></v8:item></Title><ContextMenu name="НДСРегламентнаяОперацияМеню" id="307"/><ExtendedTooltip name="НДСРегламентнаяОперацияПодсказка" id="308"/></InputField>
 <UsualGroup name="КомандыНДС" id="309"><Group>Horizontal</Group><ExtendedTooltip name="КомандыНДСПодсказка" id="310"/><ChildItems><Button name="СравнитьНДС" id="311"><Type>UsualButton</Type><CommandName>Form.Command.СравнитьНДС</CommandName><ExtendedTooltip name="СравнитьНДСПодсказка" id="312"/></Button><Button name="СохранитьОтчетНДС" id="313"><Type>UsualButton</Type><CommandName>Form.Command.СохранитьОтчетНДС</CommandName><ExtendedTooltip name="СохранитьОтчетНДСПодсказка" id="314"/></Button></ChildItems></UsualGroup>
@@ -1117,6 +1159,96 @@
 						</v8:NumberQualifiers>
 					</Type>
 				</Column>
+				<Column name="НаименованиеЦели" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приёмник: наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СпособПодбора" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Вариант выбора</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидСтатьиИсточника" id="13">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Источник: вид статьи</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ВидСтатьиЦели" id="14">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приёмник: вид статьи</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НУИсточника" id="15">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Источник: НУ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НУЦели" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Приёмник: НУ</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
 			</Columns></Attribute>
 <Attribute name="БазаИнвентаризации" id="802"><Type><v8:Type>xs:string</v8:Type></Type></Attribute>
 		<ConditionalAppearance>
@@ -1145,6 +1277,12 @@
 					</dcsset:item>
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНайденоСсылок</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
@@ -1191,6 +1329,12 @@
 					</dcsset:item>
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНайденоСсылок</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
@@ -1237,6 +1381,12 @@
 					</dcsset:item>
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНайденоСсылок</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
@@ -1283,6 +1433,12 @@
 					</dcsset:item>
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНайденоСсылок</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
@@ -1329,6 +1485,12 @@
 					</dcsset:item>
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНайденоСсылок</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
@@ -1375,6 +1537,12 @@
 					</dcsset:item>
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНайденоСсылок</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
@@ -1399,7 +1567,13 @@
 		</ConditionalAppearance>
 </Attributes>
 	<Commands>
-<Command name="НайтиКандидатовПредопределенных" id="801"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найти одноимённые карточки в источнике</v8:content></v8:item></Title><Action>НайтиКандидатовПредопределенных</Action></Command>
+<Command name="НайтиКандидатовПредопределенных" id="801"><Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Найти карточки для сопоставления</v8:content>
+				</v8:item>
+			</Title>
+			<Action>НайтиКандидатовПредопределенных</Action></Command>
 <Command name="СравнитьНДС" id="300"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сравнить НДС</v8:content></v8:item></Title><Action>СравнитьНДС</Action></Command>
 <Command name="СохранитьОтчетНДС" id="301"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить отчёт и снимки</v8:content></v8:item></Title><Action>СохранитьОтчетНДС</Action></Command>
 
