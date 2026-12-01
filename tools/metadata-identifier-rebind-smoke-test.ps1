@@ -3,7 +3,8 @@ param(
     [string]$InfoBase = 'C:\1c-dbs\.tmp-business-forms-20261001',
     [string]$SourceBase = 'C:\1c-dbs\.tmp-deferred-init-session-20260923',
     [string]$User = 'UIFormsProbe',
-    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf')
+    [string]$ExternalProcessor = (Join-Path $PSScriptRoot '..\build\research-deferred-initialization\COMМиграторДанных.epf'),
+    [switch]$OnlyReferenceRebind
 )
 $ErrorActionPreference = 'Stop'
 foreach ($database in @($InfoBase, $SourceBase)) {
@@ -53,7 +54,8 @@ try {
     $protection = M $connection NewObject @('UnsafeOperationProtectionDescription')
     S $protection UnsafeOperationWarnings $false
     $processor = M (P $connection ExternalDataProcessors) Create @([IO.Path]::GetFullPath($ExternalProcessor),$false,$protection)
-    $result = M $processor 'ВыполнитьСамопроверкуИдентификаторовМетаданных' @($source)
+    M $processor 'УстановитьОбходСодержимогоХранилищ' @($false) | Out-Null
+    $result = M $processor 'ВыполнитьСамопроверкуИдентификаторовМетаданных' @($source,(-not $OnlyReferenceRebind))
     if (-not (P $result 'Выполнено') -or (P $result 'ЗаписейИБ') -ne 0) { throw 'Native identifier rebind test failed.' }
     @{passed=$true;fixturesRolledBack=$true;checked=(P $result 'Проверено');strictRejections=(P $result 'ОтказовПроверено')} | ConvertTo-Json
 } finally {
