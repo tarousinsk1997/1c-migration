@@ -25,6 +25,7 @@
 		</Properties>
 		<ChildObjects>
 			<Form>ОсновнаяФорма</Form>
+			<Template>ОписаниеПредопределенных</Template>
 		</ChildObjects>
 	</ExternalDataProcessor>
 </MetaDataObject>
