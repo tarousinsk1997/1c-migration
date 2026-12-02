@@ -6,6 +6,7 @@
 			<v8:content>COM-мигратор данных</v8:content>
 		</v8:item>
 	</Title>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<Autofill>false</Autofill>
 	</AutoCommandBar>
@@ -158,7 +159,9 @@
 				</UsualGroup>
 			</ChildItems>
 		</UsualGroup>
-		<Pages name="СтраницыМигратора" id="300"><ExtendedTooltip name="СтраницыМигратораПодсказка" id="301"/><ChildItems>
+		<Pages name="СтраницыМигратора" id="300"><Height>6</Height>
+			<VerticalStretch>true</VerticalStretch>
+			<ExtendedTooltip name="СтраницыМигратораПодсказка" id="301"/><ChildItems>
 <Page name="СтраницаМиграции" id="302"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Миграция</v8:content></v8:item></Title><ExtendedTooltip name="СтраницаМиграцииПодсказка" id="303"/><ChildItems>
 <UsualGroup name="СверкаПослеИсправленияНастройки" id="560"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сверка и восстановление после миграции</v8:content></v8:item></Title><Group>Vertical</Group><Behavior>Collapsible</Behavior><Collapsed>true</Collapsed><ControlRepresentation>Picture</ControlRepresentation><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle><ExtendedTooltip name="СверкаПослеИсправленияНастройкиПодсказка" id="561"/><ChildItems>
 <Button name="ПроверкаПослеИсправления" id="401"><Type>UsualButton</Type><CommandName>Form.Command.ПроверкаПослеИсправления</CommandName><ExtendedTooltip name="ПроверкаПослеИсправленияПодсказка" id="402"/></Button>
@@ -713,7 +716,10 @@
 			<ExtendedTooltip name="ПротоколРасширеннаяПодсказка" id="23"/>
 		</InputField>
 </ChildItems></Page>
-<Page name="ИнвентаризацияПредопределенных" id="801"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Предопределённые данные</v8:content></v8:item></Title><ExtendedTooltip name="ИнвентаризацияПредопределенныхПодсказка" id="802"/><ChildItems>
+<Page name="ИнвентаризацияПредопределенных" id="801"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Предопределённые данные</v8:content></v8:item></Title><Height>5</Height>
+					<VerticalStretch>true</VerticalStretch>
+					<ScrollOnCompress>false</ScrollOnCompress>
+					<ExtendedTooltip name="ИнвентаризацияПредопределенныхПодсказка" id="802"/><ChildItems>
 						<UsualGroup name="ДействияПоПредопределенным" id="906">
 							<Group>AlwaysHorizontal</Group>
 							<ShowTitle>false</ShowTitle>
@@ -810,12 +816,11 @@
 								</Table>
 							</ChildItems>
 						</UsualGroup>
-						<Table name="КандидатыПредопределенных" id="805"><Representation>List</Representation><ChangeRowSet>false</ChangeRowSet><ChangeRowOrder>false</ChangeRowOrder><HeightInTableRows>8</HeightInTableRows>
+						<Table name="КандидатыПредопределенных" id="805"><Representation>List</Representation><ChangeRowSet>false</ChangeRowSet><ChangeRowOrder>false</ChangeRowOrder>
+							<HeightInTableRows>1</HeightInTableRows>
 							<HeightControlVariant>UseHeightInTableRows</HeightControlVariant>
-							<AutoMaxRowsCount>false</AutoMaxRowsCount>
-							<MaxRowsCount>8</MaxRowsCount>
 							<VerticalScrollBar>UseAlways</VerticalScrollBar>
-							<VerticalStretch>false</VerticalStretch>
+							<VerticalStretch>true</VerticalStretch>
 							<DataPath>КандидатыПредопределенных</DataPath><ContextMenu name="КандидатыПредопределенныхМеню" id="834"/><AutoCommandBar name="КандидатыПредопределенныхКоманднаяПанель" id="806"/><ExtendedTooltip name="КандидатыПредопределенныхПодсказка" id="807"/><SearchStringAddition name="КандидатыПредопределенныхПоиск" id="835"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchStringRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПоискМеню" id="836"/><ExtendedTooltip name="КандидатыПредопределенныхПоискПодсказка" id="837"/></SearchStringAddition><ViewStatusAddition name="КандидатыПредопределенныхПросмотр" id="838"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>ViewStatusRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПросмотрМеню" id="839"/><ExtendedTooltip name="КандидатыПредопределенныхПросмотрПодсказка" id="840"/></ViewStatusAddition><SearchControlAddition name="КандидатыПредопределенныхУправлениеПоиском" id="841"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchControl</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхУправлениеПоискомМеню" id="842"/><ExtendedTooltip name="КандидатыПредопределенныхУправлениеПоискомПодсказка" id="843"/></SearchControlAddition><ChildItems><CheckBoxField name="КандидатыПредопределенныхВыбран" id="810"><DataPath>КандидатыПредопределенных.Выбран</DataPath><Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
