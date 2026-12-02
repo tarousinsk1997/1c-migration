@@ -804,18 +804,24 @@
 								<InputField name="КандидатыПредопределенныхСправочник" id="813"><DataPath>КандидатыПредопределенных.ТипОбъекта</DataPath><ReadOnly>true</ReadOnly><Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Тип объекта</v8:content>
+											<v8:content>Тип в приёмнике</v8:content>
 										</v8:item>
 									</Title>
 									<Width>30</Width>
-									<ContextMenu name="КандидатыПредопределенныхСправочникМеню" id="814"/><ExtendedTooltip name="КандидатыПредопределенныхСправочникПодсказка" id="815"/></InputField><InputField name="КандидатыПредопределенныхНаименование" id="819"><DataPath>КандидатыПредопределенных.Наименование</DataPath><ReadOnly>true</ReadOnly><Title>
+									<ContextMenu name="КандидатыПредопределенныхСправочникМеню" id="814"/><ExtendedTooltip name="КандидатыПредопределенныхСправочникПодсказка" id="815"/></InputField>
+								<InputField name="КандидатыПредопределенныхИмяЦели" id="899">
+									<DataPath>КандидатыПредопределенных.ИмяЦели</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
-											<v8:content>Наименование в источнике</v8:content>
+											<v8:content>Имя предопределённых данных в приёмнике</v8:content>
 										</v8:item>
 									</Title>
-									<Width>30</Width>
-									<ContextMenu name="КандидатыПредопределенныхНаименованиеМеню" id="820"/><ExtendedTooltip name="КандидатыПредопределенныхНаименованиеПодсказка" id="821"/></InputField>
+									<Width>35</Width>
+									<ContextMenu name="КандидатыПредопределенныхИмяЦелиКонтекстноеМеню" id="900"/>
+									<ExtendedTooltip name="КандидатыПредопределенныхИмяЦелиРасширеннаяПодсказка" id="901"/>
+								</InputField>
 								<InputField name="КандидатыПредопределенныхНаименованиеЦели" id="851">
 																	<DataPath>КандидатыПредопределенных.НаименованиеЦели</DataPath>
 																	<ReadOnly>true</ReadOnly>
@@ -829,6 +835,14 @@
 																	<ContextMenu name="КандидатыПредопределенныхНаименованиеЦелиКонтекстноеМеню" id="852"/>
 																	<ExtendedTooltip name="КандидатыПредопределенныхНаименованиеЦелиРасширеннаяПодсказка" id="853"/>
 																</InputField>
+								<InputField name="КандидатыПредопределенныхНаименование" id="819"><DataPath>КандидатыПредопределенных.Наименование</DataPath><ReadOnly>true</ReadOnly><Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Наименование в источнике</v8:content>
+										</v8:item>
+									</Title>
+									<Width>30</Width>
+									<ContextMenu name="КандидатыПредопределенныхНаименованиеМеню" id="820"/><ExtendedTooltip name="КандидатыПредопределенныхНаименованиеПодсказка" id="821"/></InputField>
 								<InputField name="КандидатыПредопределенныхСпособПодбора" id="854">
 									<DataPath>КандидатыПредопределенных.СпособПодбора</DataPath>
 									<ReadOnly>true</ReadOnly>
@@ -1473,6 +1487,7 @@
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхИмяЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
@@ -1514,6 +1529,7 @@
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхИмяЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
@@ -1555,6 +1571,7 @@
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхИмяЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
@@ -1596,6 +1613,7 @@
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхИмяЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
@@ -1637,6 +1655,7 @@
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхИмяЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
@@ -1678,6 +1697,7 @@
 					<dcsset:item>
 						<dcsset:field>КандидатыПредопределенныхПомечен</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНаименованиеЦели</dcsset:field></dcsset:item>
+					<dcsset:item><dcsset:field>КандидатыПредопределенныхИмяЦели</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхСпособПодбора</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхВидСтатьиИсточника</dcsset:field></dcsset:item>
 					<dcsset:item><dcsset:field>КандидатыПредопределенныхНУИсточника</dcsset:field></dcsset:item>
