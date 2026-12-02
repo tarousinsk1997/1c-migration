@@ -714,7 +714,34 @@
 		</InputField>
 </ChildItems></Page>
 <Page name="ИнвентаризацияПредопределенных" id="801"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Предопределённые данные</v8:content></v8:item></Title><ExtendedTooltip name="ИнвентаризацияПредопределенныхПодсказка" id="802"/><ChildItems>
-<Button name="НайтиКандидатовПредопределенных" id="803"><Type>UsualButton</Type><CommandName>Form.Command.НайтиКандидатовПредопределенных</CommandName><ExtendedTooltip name="НайтиКандидатовПредопределенныхПодсказка" id="804"/></Button>
+						<UsualGroup name="ДействияПоПредопределенным" id="906">
+							<Group>AlwaysHorizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ДействияПоПредопределеннымРасширеннаяПодсказка" id="907"/>
+							<ChildItems>
+								<Button name="НайтиКандидатовПредопределенных" id="803"><Type>UsualButton</Type><CommandName>Form.Command.НайтиКандидатовПредопределенных</CommandName><ExtendedTooltip name="НайтиКандидатовПредопределенныхПодсказка" id="804"/></Button>
+								<Button name="СохранитьРешенияПоПредопределенным" id="902">
+									<Type>UsualButton</Type>
+									<Representation>Picture</Representation>
+									<CommandName>Form.Command.СохранитьРешенияПоПредопределенным</CommandName>
+									<Picture>
+										<xr:Ref>StdPicture.SaveFile</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="СохранитьРешенияПоПредопределеннымРасширеннаяПодсказка" id="903"/>
+								</Button>
+								<Button name="ЗагрузитьРешенияПоПредопределенным" id="904">
+									<Type>UsualButton</Type>
+									<Representation>Picture</Representation>
+									<CommandName>Form.Command.ЗагрузитьРешенияПоПредопределенным</CommandName>
+									<Picture>
+										<xr:Ref>StdPicture.OpenFile</xr:Ref>
+										<xr:LoadTransparent>true</xr:LoadTransparent>
+									</Picture>
+									<ExtendedTooltip name="ЗагрузитьРешенияПоПредопределеннымРасширеннаяПодсказка" id="905"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
 <UsualGroup name="НастройкаКолонокКандидатов" id="881">
 							<Title>
 								<v8:item>
@@ -783,7 +810,13 @@
 								</Table>
 							</ChildItems>
 						</UsualGroup>
-						<Table name="КандидатыПредопределенных" id="805"><Representation>List</Representation><ChangeRowSet>false</ChangeRowSet><ChangeRowOrder>false</ChangeRowOrder><DataPath>КандидатыПредопределенных</DataPath><ContextMenu name="КандидатыПредопределенныхМеню" id="834"/><AutoCommandBar name="КандидатыПредопределенныхКоманднаяПанель" id="806"/><ExtendedTooltip name="КандидатыПредопределенныхПодсказка" id="807"/><SearchStringAddition name="КандидатыПредопределенныхПоиск" id="835"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchStringRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПоискМеню" id="836"/><ExtendedTooltip name="КандидатыПредопределенныхПоискПодсказка" id="837"/></SearchStringAddition><ViewStatusAddition name="КандидатыПредопределенныхПросмотр" id="838"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>ViewStatusRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПросмотрМеню" id="839"/><ExtendedTooltip name="КандидатыПредопределенныхПросмотрПодсказка" id="840"/></ViewStatusAddition><SearchControlAddition name="КандидатыПредопределенныхУправлениеПоиском" id="841"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchControl</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхУправлениеПоискомМеню" id="842"/><ExtendedTooltip name="КандидатыПредопределенныхУправлениеПоискомПодсказка" id="843"/></SearchControlAddition><ChildItems><CheckBoxField name="КандидатыПредопределенныхВыбран" id="810"><DataPath>КандидатыПредопределенных.Выбран</DataPath><Title>
+						<Table name="КандидатыПредопределенных" id="805"><Representation>List</Representation><ChangeRowSet>false</ChangeRowSet><ChangeRowOrder>false</ChangeRowOrder><HeightInTableRows>8</HeightInTableRows>
+							<HeightControlVariant>UseHeightInTableRows</HeightControlVariant>
+							<AutoMaxRowsCount>false</AutoMaxRowsCount>
+							<MaxRowsCount>8</MaxRowsCount>
+							<VerticalScrollBar>UseAlways</VerticalScrollBar>
+							<VerticalStretch>false</VerticalStretch>
+							<DataPath>КандидатыПредопределенных</DataPath><ContextMenu name="КандидатыПредопределенныхМеню" id="834"/><AutoCommandBar name="КандидатыПредопределенныхКоманднаяПанель" id="806"/><ExtendedTooltip name="КандидатыПредопределенныхПодсказка" id="807"/><SearchStringAddition name="КандидатыПредопределенныхПоиск" id="835"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchStringRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПоискМеню" id="836"/><ExtendedTooltip name="КандидатыПредопределенныхПоискПодсказка" id="837"/></SearchStringAddition><ViewStatusAddition name="КандидатыПредопределенныхПросмотр" id="838"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>ViewStatusRepresentation</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхПросмотрМеню" id="839"/><ExtendedTooltip name="КандидатыПредопределенныхПросмотрПодсказка" id="840"/></ViewStatusAddition><SearchControlAddition name="КандидатыПредопределенныхУправлениеПоиском" id="841"><AdditionSource><Item>КандидатыПредопределенных</Item><Type>SearchControl</Type></AdditionSource><ContextMenu name="КандидатыПредопределенныхУправлениеПоискомМеню" id="842"/><ExtendedTooltip name="КандидатыПредопределенныхУправлениеПоискомПодсказка" id="843"/></SearchControlAddition><ChildItems><CheckBoxField name="КандидатыПредопределенныхВыбран" id="810"><DataPath>КандидатыПредопределенных.Выбран</DataPath><Title>
 										<v8:item>
 											<v8:lang>ru</v8:lang>
 											<v8:content>Выбрать</v8:content>
@@ -2109,6 +2142,36 @@
 				</v8:item>
 			</Title>
 			<Action>ПоказатьПланДозаполненияПредопределенных</Action>
+		</Command>
+		<Command name="СохранитьРешенияПоПредопределенным" id="804">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить решения в файл</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить выбранные решения в JSON-файл</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СохранитьРешенияПоПредопределенным</Action>
+		</Command>
+		<Command name="ЗагрузитьРешенияПоПредопределенным" id="805">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить решения из файла</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список кандидатов и отметить сохранённые решения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗагрузитьРешенияПоПредопределенным</Action>
 		</Command>
 </Commands>
 </Form>
