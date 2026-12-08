@@ -107,7 +107,7 @@ $extensionArtifacts = @(
     'IT_ОсновноеРасширение.cfe',
     'A1s.cfe'
 )
-# Поставка содержит только основные документы и исполняемые артефакты.
+# Поставка содержит основные документы, исполняемые артефакты и средство обновления баз.
 # Отчёты проверок, исторические аудиты и проектные материалы остаются в репозиториях.
 $preparationGuide = if ($PreparationMode -eq 'dual-init') { 'DUAL-INITIALIZATION-GUIDE.md' } else { 'DEFERRED-INITIALIZATION-PLAN-20260922.md' }
 $releaseDocument = "RELEASE-$MigratorVersion-$($PreparationMode.ToUpperInvariant()).md"
@@ -125,6 +125,7 @@ $extensionDocuments = @(
     'PROPERTY-TAX-SHADOW-20260918.md',
     'DATA-STORAGE-COVERAGE.md'
 )
+$deliveryTools = @('tools/Update-1CBases.ps1')
 New-Item -ItemType Directory -Path $deliveryRoot -Force | Out-Null
 New-Item -ItemType Directory -Path $stagingPath -Force | Out-Null
 try {
@@ -160,6 +161,15 @@ try {
         }
         Copy-Item -LiteralPath $documentSource -Destination $docsRoot -Force
     }
+    $toolsRoot = Join-Path $stagingPath 'tools'
+    New-Item -ItemType Directory -Path $toolsRoot -Force | Out-Null
+    foreach ($toolName in $deliveryTools) {
+        $toolSource = Join-Path $extensionRoot $toolName
+        if (-not (Test-Path -LiteralPath $toolSource -PathType Leaf)) {
+            throw "Инструмент для поставки не найден: $toolSource"
+        }
+        Copy-Item -LiteralPath $toolSource -Destination $toolsRoot -Force
+    }
 
     # Перенаправляем ссылки на файлы, реально входящие в переносимый комплект.
     foreach ($documentFile in Get-ChildItem -LiteralPath $docsRoot -File) {
@@ -191,6 +201,7 @@ try {
 - [Подготовка чистого приёмника и запуск]($preparationGuide).
 - [Руководство оператора](USER-GUIDE.md).
 - [Изменения текущей версии]($releaseDocument).
+- [Пакетное обновление мигрированных баз](../tools/Update-1CBases.ps1).
 - [Открытые вопросы](OPEN-MIGRATION-ISSUES.md).
 - [Согласованные правила эквивалентности](WRITE-EQUIVALENCE-RULES.md).
 - [Ограничения полей регистров](BORROWED-REGISTER-STORAGE-LIMITATIONS.md).
@@ -200,6 +211,10 @@ IT_ОсновноеРасширение и A1s. В чистом приёмник
 запуска Предприятия. A1s вынесен из основного расширения; эти версии нужны вместе.
 Для уже заполненной базы переход со встроенного A1s требует отдельного переноса
 данных A1sMC_Macros, A1sDONNodes и A1sDONEdges.
+
+Для пакетного обновления скопируйте нужный CFE в каталог tools рядом со скриптом.
+Чтобы обновить A1s, выберите A1s.cfe и укажите внутреннее имя A1s. Скрипт обновляет
+только уже установленное расширение; отсутствующее расширение он не создаёт.
 
 До первого запуска Предприятия создайте admin в Конфигураторе с ролями
 АдминистраторСистемы, ПолныеПрава, ИнтерактивноеОткрытиеВнешнихОтчетовИОбработок
@@ -222,7 +237,7 @@ IT_ОсновноеРасширение и A1s. В чистом приёмник
     if ($artifactCount -ne 4) {
         throw "В комплекте должно быть четыре артефакта, получено: $artifactCount"
     }
-    if ($packageFileCount -ne (4 + $migratorDocuments.Count + $extensionDocuments.Count + 1)) {
+    if ($packageFileCount -ne (4 + $migratorDocuments.Count + $extensionDocuments.Count + $deliveryTools.Count + 1)) {
         throw "Комплект поставки неожиданно разросся: файлов=$packageFileCount"
     }
 
@@ -261,7 +276,11 @@ Write-Output $packagePath
 
 if ($CreateArchive) {
     $archivePath = Join-Path $deliveryRoot "$packageName.zip"
-    $archiveSources = @((Join-Path $packagePath 'artifacts'), (Join-Path $packagePath 'docs'))
+    $archiveSources = @(
+        (Join-Path $packagePath 'artifacts'),
+        (Join-Path $packagePath 'docs'),
+        (Join-Path $packagePath 'tools')
+    )
     Compress-Archive -LiteralPath $archiveSources -DestinationPath $archivePath -Force
     Write-Output $archivePath
 }
