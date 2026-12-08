@@ -31,7 +31,15 @@ $summary = [ordered]@{}
 foreach ($field in @('Выполнено', 'ВложенныеСсылки', 'COMFallback', 'КоллизияКлючей', 'ЗаписейИБ')) {
     $summary[$field] = Get-COMProperty $result $field
 }
-if (-not $summary['Выполнено'] -or $summary['ЗаписейИБ'] -ne 0) {
-    throw 'Проверка составных значений не завершена успешно.'
+$mapDiagnostics = Invoke-COMMethod $processor 'ВыполнитьДиагностикуСоответствийXDTOБезЗаписи' @($connection)
+$summary['СоответствияБезСсылок'] = Get-COMProperty $mapDiagnostics 'Успешно'
+$summary['ДиагностикаСоответствий'] = Get-COMProperty $mapDiagnostics 'Текст'
+$exchangeDiagnostics = Invoke-COMMethod $processor 'ВыполнитьДиагностикуПравилОбменаXDTOДляФормы' @(
+    ('File="' + $InfoBase.Replace('"', '""') + '";'), '', '', $COMConnector)
+$summary['ПравилаОбменаБезЗаписи'] = Get-COMProperty $exchangeDiagnostics 'Успешно'
+$summary['ДиагностикаПравилОбмена'] = Get-COMProperty $exchangeDiagnostics 'Текст'
+if (-not $summary['Выполнено'] -or -not $summary['СоответствияБезСсылок'] -or
+    -not $summary['ПравилаОбменаБезЗаписи'] -or $summary['ЗаписейИБ'] -ne 0) {
+    throw "Проверка составных значений не завершена успешно. $($summary['ДиагностикаСоответствий']) $($summary['ДиагностикаПравилОбмена'])"
 }
 $summary | ConvertTo-Json -Compress
