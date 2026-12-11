@@ -262,7 +262,8 @@ $singlePhaseAdministrativeChannels = Get-COMProperty $singlePhaseAdministrativeS
 if ((Get-COMProperty $singlePhasePreflight 'ЕстьОшибки') -or
     (Get-COMProperty $singlePhaseSystemData 'ЕстьОшибки') -or
     (Get-COMProperty $singlePhaseSystemData 'Проверено') -ne 7 -or
-    (Invoke-COMMethod $singlePhaseAdministrativeChannels 'Count') -ne 17) {
+    # Канал 2FA исключён по правилу UNUSED_2FA_V1.
+    (Invoke-COMMethod $singlePhaseAdministrativeChannels 'Count') -ne 16) {
     $administrativeJournal = Get-COMProperty $singlePhaseAdministrativeState 'Журнал'
     $administrativeLogArguments = [object[]]::new(1)
     $administrativeLogArguments[0] = $administrativeJournal
