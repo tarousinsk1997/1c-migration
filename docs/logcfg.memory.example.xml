@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://v8.1c.ru/v8/tech-log">
+  <log location="C:\1C-logs\migration" history="48">
+    <event><eq property="Name" value="PROC"/></event>
+    <event><eq property="Name" value="ATTN"/></event>
+    <event><eq property="Name" value="EXCP"/></event>
+    <property name="process"/>
+    <property name="p:processName"/>
+    <property name="t:applicationName"/>
+    <property name="t:connectID"/>
+    <property name="SessionID"/>
+    <property name="Event"/>
+    <property name="Reason"/>
+    <property name="Exception"/>
+    <property name="Descr"/>
+    <property name="Txt"/>
+  </log>
+</config>

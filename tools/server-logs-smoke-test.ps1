@@ -43,7 +43,7 @@ function Read-LogRows {
 }
 $before = @(Read-LogRows)
 $events = @($before | Where-Object { $_.Row.type -eq 'event' })
-if ($events.Count -ne 3) { throw 'Events not flushed before completion packet' }
+if ($events.Count -ne 24) { throw 'Events not flushed before completion packet' }
 $structureFiles = @()
 foreach ($marker in @('SERVER_REFERENCE_STRUCTURE_TEST','SERVER_REGISTER_STRUCTURE_TEST')) {
     $found = @($before | Where-Object { ($_.Row | ConvertTo-Json -Compress) -like "*$marker*" })
@@ -56,8 +56,15 @@ if (-not $packet.ЗаписаноНаСервере -or -not $packet.Ошибк�
     throw 'Invalid server completion packet; client must not write files'
 }
 $after = @(Read-LogRows)
+$compact = @($after | Where-Object { $_.File -like '00-diagnostic-compact-*' })
+$footer = @($compact | Where-Object { $_.Row.type -eq 'footer' })
+$structure = @($compact | Where-Object { $_.Row.type -eq 'structure_file_summary' -and $_.Row.eventCount -eq 21 })
+if ($footer.Count -ne 1 -or $footer[0].Row.eventOccurrenceCount -ne 25 -or
+    $footer[0].Row.totalErrorCount -ne 4 -or $structure.Count -ne 1 -or $structure[0].Row.errorCount -ne 1) {
+    throw 'Server compact totals or structural counters changed'
+}
 $eventsAfter = @($after | Where-Object { $_.Row.type -eq 'event' -and -not $_.Row.PSObject.Properties['occurrences'] })
-if ($eventsAfter.Count -ne 4) { throw 'Incomplete server exception journal' }
+if ($eventsAfter.Count -ne 25) { throw 'Incomplete server exception journal' }
 foreach ($marker in @('SERVER_REFERENCE_STRUCTURE_TEST','SERVER_REGISTER_STRUCTURE_TEST')) {
     $found = @($after | Where-Object { ($_.Row | ConvertTo-Json -Compress) -like "*$marker*" })
     if ($found.Count -ne 1) { throw "Structural error duplicated in compact log: $marker" }

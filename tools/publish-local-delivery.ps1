@@ -114,6 +114,8 @@ $releaseDocument = "RELEASE-$MigratorVersion-$($PreparationMode.ToUpperInvariant
 $migratorDocuments = @(
     $preparationGuide,
     'USER-GUIDE.md',
+    'docs/MIGRATION-MEMORY.md',
+    'docs/logcfg.memory.example.xml',
     'OPEN-MIGRATION-ISSUES.md',
     'WRITE-EQUIVALENCE-RULES.md',
     'docs/INITIALIZED-TARGET-MAPPING-KEYS-20261020.md',
@@ -190,6 +192,7 @@ try {
 
 - [Подготовка чистого приёмника и запуск]($preparationGuide).
 - [Руководство оператора](USER-GUIDE.md).
+- [Диагностика памяти файловой базы](MIGRATION-MEMORY.md).
 - [Изменения текущей версии]($releaseDocument).
 - [Открытые вопросы](OPEN-MIGRATION-ISSUES.md).
 - [Согласованные правила эквивалентности](WRITE-EQUIVALENCE-RULES.md).

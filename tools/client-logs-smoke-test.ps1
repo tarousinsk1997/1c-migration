@@ -42,7 +42,8 @@ foreach ($file in $packet.Файлы) {
         if ($row.type -eq 'phase_completed') { $checkpoint += $row }
     }
 }
-if ($events.Count -ne 6 -or $checkpoint.Count -ne 2) {
+# Six synthetic events plus the storage policy recorded when the log opens.
+if ($events.Count -ne 7 -or $checkpoint.Count -ne 2) {
     throw 'Incomplete exception packet or checkpoint'
 }
 [ordered]@{
