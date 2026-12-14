@@ -37,15 +37,13 @@ foreach ($client in @($false, $true)) {
             if ($events.Count -ne $expectedCount -or ($events.seq -join ',') -ne ((1..$expectedCount) -join ',')) { throw 'Lost, duplicated, or renumbered events.' }
             if ($rows[-1].eventCount -ne $expectedCount) { throw 'Wrong total.' }
             if ($prefix -eq 'metadata-identifier-map-') {
-                $snapshots = @($events | Where-Object message -eq 'Состояние главного узла РИБ приёмника.')
+                $snapshots = @($events | Where-Object message -eq 'Этап подготовки идентификаторов приёмника.')
                 $errors = @($events | Where-Object message -eq 'UNIFIED_METADATA_TEST')
-                if ($snapshots.Count -ne 3 -or $errors.Count -ne 3) { throw 'Missing RIB snapshots or metadata errors.' }
+                if ($snapshots.Count -ne 3 -or $errors.Count -ne 3) { throw 'Missing preparation events or metadata errors.' }
                 foreach ($snapshot in $snapshots) {
-                    if ($snapshot.details -notmatch '^stage=BeforeIdentifierRefresh; targetFingerprint=sha256:[A-Za-z0-9+/]{43}=; platformMainNodeSet=(true|false); savedMainNodeSet=(true|false); savedMainNodeType=[^;]+; bspDetachPending=(true|false)$') {
-                        throw 'Incomplete RIB snapshot.'
+                    if ($snapshot.details -notmatch '^stage=BeforeIdentifierRefresh; targetFingerprint=sha256:[A-Za-z0-9+/]{43}=$') {
+                        throw 'Expected only the stage and target fingerprint.'
                     }
-                    $pending = $Matches[1] -eq 'false' -and $Matches[2] -eq 'true'
-                    if (($Matches[3] -eq 'true') -ne $pending) { throw 'Incorrect pending-detach status.' }
                 }
                 foreach ($event in $errors) {
                     if ($event.details -notlike '*Справочник "Идентификаторы объектов метаданных"*' -or
